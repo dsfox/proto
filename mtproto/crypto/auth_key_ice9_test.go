@@ -1,16 +1,24 @@
 package crypto
 
 import (
+	"encoding/hex"
+	"strings"
 	"testing"
 )
 
-// A short ciphertext whose length field passes but whose msg key is wrong is
-// an error, not a panic: the gateway copies a frame to exactly its length and
-// has no recover, so reading past it ended the gateway for every user (#315).
-func TestAShortCiphertextUnderAWrongMsgKeyIsAnError(t *testing.T) {
-	key := NewAuthKey(1, make([]byte, 256))
+// A ciphertext whose length field passes but whose msg key is wrong is an
+// error that names no key material, and a short one is not a panic (#315).
+// The gateway logs the error, and anybody can provoke it under somebody's
+// auth key id; it copies a frame to exactly its length and has no recover,
+// so reading past a short one ended the gateway for every user.
+func TestAWrongMsgKeyIsAnErrorWithoutTheKey(t *testing.T) {
+	authKey := make([]byte, 256)
+	for i := range authKey {
+		authKey[i] = byte(i)
+	}
+	key := NewAuthKey(1, authKey)
 	msgKey := make([]byte, 16)
-	for _, length := range []int{32, 48} {
+	for _, length := range []int{32, 48, 96} {
 		for name, decrypt := range map[string]func([]byte, []byte) ([]byte, error){
 			"v2": key.AesIgeDecrypt,
 			"v1": key.AesIgeDecryptV1,
@@ -31,8 +39,15 @@ func TestAShortCiphertextUnderAWrongMsgKeyIsAnError(t *testing.T) {
 						t.Errorf("%s, %d bytes: panicked: %v", name, length, r)
 					}
 				}()
-				if _, err := decrypt(msgKey, exact); err == nil {
+				_, err := decrypt(msgKey, exact)
+				if err == nil {
 					t.Errorf("%s, %d bytes: a wrong msg key was let through", name, length)
+					return
+				}
+				for what, secret := range map[string][]byte{"auth key": authKey[88 : 88+32], "aes key": aesKey, "aes iv": aesIV} {
+					if strings.Contains(err.Error(), hex.EncodeToString(secret)) {
+						t.Errorf("%s, %d bytes: the error names the %s: %v", name, length, what, err)
+					}
 				}
 			}()
 		}

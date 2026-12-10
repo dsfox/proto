@@ -23,7 +23,6 @@ import (
 	"crypto/sha1"
 	"crypto/sha256"
 	"encoding/binary"
-	"encoding/hex"
 	"fmt"
 )
 
@@ -289,14 +288,7 @@ func (k *AuthKey) AesIgeDecryptV1(msgKey, rawData []byte) ([]byte, error) {
 	copy(calcMsgKey[4:], sha1Sum[:])
 
 	if !bytes.Equal(calcMsgKey[8:8+16], msgKey[:16]) {
-		err = fmt.Errorf("aesIgeDecrypt data error - (data: %s, aesKey: %s, aseIV: %s, authKeyId: %d, authKey: %s), msgKey verify error, sign: %s, msgKey: %s",
-			hex.EncodeToString(rawData[:min(len(rawData), 64)]), // ice9: a short ciphertext no longer panics the gateway (#315)
-			hex.EncodeToString(aesKey),
-			hex.EncodeToString(aesIV),
-			k.authKeyId,
-			hex.EncodeToString(k.authKey[88:88+32]),
-			hex.EncodeToString(calcMsgKey[8:8+16]),
-			hex.EncodeToString(msgKey[:16]))
+		err = fmt.Errorf("aesIgeDecrypt data(%d) error - msgKey verify error, authKeyId: %d", dataLen, k.authKeyId) // ice9: no key material, no read past a short ciphertext (#315)
 		return nil, err
 	}
 
@@ -326,14 +318,7 @@ func (k *AuthKey) AesIgeDecrypt(msgKey, rawData []byte) ([]byte, error) {
 	sha256Dig.Sum(calcMsgKey[:0])
 
 	if !bytes.Equal(calcMsgKey[8:8+16], msgKey[:16]) {
-		err = fmt.Errorf("aesIgeDecrypt data error - (data: %s, aesKey: %s, aseIV: %s, authKeyId: %d, authKey: %s), msgKey verify error, sign: %s, msgKey: %s",
-			hex.EncodeToString(rawData[:min(len(rawData), 64)]), // ice9: a short ciphertext no longer panics the gateway (#315)
-			hex.EncodeToString(aesKey),
-			hex.EncodeToString(aesIV),
-			k.authKeyId,
-			hex.EncodeToString(k.authKey[88:88+32]),
-			hex.EncodeToString(calcMsgKey[8:8+16]),
-			hex.EncodeToString(msgKey[:16]))
+		err = fmt.Errorf("aesIgeDecrypt data(%d) error - msgKey verify error, authKeyId: %d", dataLen, k.authKeyId) // ice9: no key material, no read past a short ciphertext (#315)
 		return nil, err
 	}
 
