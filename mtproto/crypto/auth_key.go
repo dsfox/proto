@@ -290,7 +290,7 @@ func (k *AuthKey) AesIgeDecryptV1(msgKey, rawData []byte) ([]byte, error) {
 
 	if !bytes.Equal(calcMsgKey[8:8+16], msgKey[:16]) {
 		err = fmt.Errorf("aesIgeDecrypt data error - (data: %s, aesKey: %s, aseIV: %s, authKeyId: %d, authKey: %s), msgKey verify error, sign: %s, msgKey: %s",
-			hex.EncodeToString(rawData[:64]),
+			hex.EncodeToString(rawData[:min(len(rawData), 64)]), // ice9: a short ciphertext no longer panics the gateway (#315)
 			hex.EncodeToString(aesKey),
 			hex.EncodeToString(aesIV),
 			k.authKeyId,
@@ -327,7 +327,7 @@ func (k *AuthKey) AesIgeDecrypt(msgKey, rawData []byte) ([]byte, error) {
 
 	if !bytes.Equal(calcMsgKey[8:8+16], msgKey[:16]) {
 		err = fmt.Errorf("aesIgeDecrypt data error - (data: %s, aesKey: %s, aseIV: %s, authKeyId: %d, authKey: %s), msgKey verify error, sign: %s, msgKey: %s",
-			hex.EncodeToString(rawData[:64]),
+			hex.EncodeToString(rawData[:min(len(rawData), 64)]), // ice9: a short ciphertext no longer panics the gateway (#315)
 			hex.EncodeToString(aesKey),
 			hex.EncodeToString(aesIV),
 			k.authKeyId,
