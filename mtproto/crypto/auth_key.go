@@ -278,7 +278,7 @@ func (k *AuthKey) AesIgeDecryptV1(msgKey, rawData []byte) ([]byte, error) {
 
 	var dataLen = uint32(len(rawData))
 	messageLen := binary.LittleEndian.Uint32(x[28:])
-	if messageLen+32 > dataLen {
+	if uint64(messageLen)+32 > uint64(dataLen) { // ice9: a length near 2^32 no longer wraps past the check (#315)
 		err = fmt.Errorf("aesIgeDecrypt data(%d) error - Wrong message length %d", dataLen, messageLen)
 		return nil, err
 	}
@@ -306,7 +306,7 @@ func (k *AuthKey) AesIgeDecrypt(msgKey, rawData []byte) ([]byte, error) {
 	var dataLen = uint32(len(rawData))
 	messageLen := binary.LittleEndian.Uint32(x[28:])
 
-	if messageLen+32 > dataLen {
+	if uint64(messageLen)+32 > uint64(dataLen) { // ice9: a length near 2^32 no longer wraps past the check (#315)
 		err = fmt.Errorf("aesIgeDecrypt data(%d) error - Wrong message length %d", dataLen, messageLen)
 		return nil, err
 	}

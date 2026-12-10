@@ -145,7 +145,7 @@ func (m *DecodeBuf) Bytes(size int) []byte {
 	if m.err != nil {
 		return nil
 	}
-	if m.off+size > m.size {
+	if size < 0 || m.off+size > m.size { // ice9: a negative length is an error, not a panic (#315)
 		m.err = errDecodeBytes
 		return nil
 	}
@@ -162,7 +162,7 @@ func (m *DecodeBuf) BytesNoCopy(size int) []byte {
 	if m.err != nil {
 		return nil
 	}
-	if m.off+size > m.size {
+	if size < 0 || m.off+size > m.size { // ice9: a negative length is an error, not a panic (#315)
 		m.err = errDecodeBytes
 		return nil
 	}
@@ -319,7 +319,7 @@ func (m *DecodeBuf) VectorInt() []int32 {
 	if m.err != nil {
 		return nil
 	}
-	if size < 0 {
+	if size < 0 || int(size) > (m.size-m.off)/4 { // ice9: no more elements than the bytes left can hold (#315)
 		m.err = errDecodeVectorInt
 		return nil
 	}
@@ -349,7 +349,7 @@ func (m *DecodeBuf) VectorLong() []int64 {
 	if m.err != nil {
 		return nil
 	}
-	if size < 0 {
+	if size < 0 || int(size) > (m.size-m.off)/4 { // ice9: no more elements than the bytes left can hold (#315)
 		m.err = errDecodeVectorLong
 		return nil
 	}
@@ -379,7 +379,7 @@ func (m *DecodeBuf) VectorString() []string {
 	if m.err != nil {
 		return nil
 	}
-	if size < 0 {
+	if size < 0 || int(size) > (m.size-m.off)/4 { // ice9: no more elements than the bytes left can hold (#315)
 		m.err = errDecodeVectorStr
 		return nil
 	}
@@ -409,7 +409,7 @@ func (m *DecodeBuf) VectorBytes() [][]byte {
 	if m.err != nil {
 		return nil
 	}
-	if size < 0 {
+	if size < 0 || int(size) > (m.size-m.off)/4 { // ice9: no more elements than the bytes left can hold (#315)
 		m.err = errDecodeVectorBytes
 		return nil
 	}

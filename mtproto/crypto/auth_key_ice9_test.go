@@ -1,6 +1,8 @@
 package crypto
 
 import (
+	"crypto/sha256"
+	"encoding/binary"
 	"encoding/hex"
 	"strings"
 	"testing"
@@ -51,5 +53,27 @@ func TestAWrongMsgKeyIsAnErrorWithoutTheKey(t *testing.T) {
 				}
 			}()
 		}
+	}
+}
+
+// A length field near 2^32 under a correct msg key is refused: messageLen+32
+// wrapped in uint32 and let a 32-byte message claim four gigabytes (#315).
+func TestALengthNear2To32IsRefused(t *testing.T) {
+	authKey := make([]byte, 256)
+	for i := range authKey {
+		authKey[i] = byte(i)
+	}
+	key := NewAuthKey(1, authKey)
+	plain := make([]byte, 32)
+	binary.LittleEndian.PutUint32(plain[28:], 0xfffffff0)
+	digest := sha256.Sum256(append(append([]byte(nil), key.partForMsgKey(false)...), plain...))
+	msgKey := digest[8 : 8+16]
+	aesKey, aesIV := key.prepareAES(msgKey, false)
+	ciphertext, err := NewAES256IGECryptor(aesKey, aesIV).Encrypt(plain)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if x, err := key.AesIgeDecrypt(msgKey, ciphertext); err == nil {
+		t.Errorf("a %d-byte message claiming %d bytes was let through", len(x), binary.LittleEndian.Uint32(x[28:]))
 	}
 }
