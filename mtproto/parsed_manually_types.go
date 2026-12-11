@@ -167,9 +167,9 @@ func (m *TLMessage2) Decode(dBuf *DecodeBuf) error {
 	m.Seqno = dBuf.Int()
 	m.Bytes = dBuf.Int()
 	// log.Debugf("message2: {msg_id: %d, seqno: %d, bytes: %d}", m.MsgId, m.Seqno, m.Bytes)
-	b := dBuf.Bytes(int(m.Bytes))
+	b := dBuf.BytesNoCopy(int(m.Bytes)) // ice9: read where it lies, not copied once per level of nesting (#315)
 
-	dBuf2 := NewDecodeBuf(b)
+	dBuf2 := dBuf.nested(b) // ice9: inherits the depth and what was unpacked (#315)
 	m.Object = dBuf2.Object()
 	if m.Object == nil {
 		hexLen := len(b)
@@ -328,7 +328,7 @@ func (m *TLGzipPacked) Decode(dbuf *DecodeBuf) error {
 		buf.Reset()
 		gzipBufPool.Put(buf)
 	}()
-	_, err = io.Copy(buf, gz)
+	err = dbuf.unpack(gz, buf) // ice9: no more than maxUnpacked under one message (#315)
 	clErr := gz.Close()
 	if err != nil {
 		dbuf.err = err
@@ -339,7 +339,7 @@ func (m *TLGzipPacked) Decode(dbuf *DecodeBuf) error {
 		return clErr
 	}
 	m.PackedData = append([]byte(nil), buf.Bytes()...)
-	dbuf2 := NewDecodeBuf(m.PackedData)
+	dbuf2 := dbuf.nested(m.PackedData) // ice9: inherits the depth and what was unpacked (#315)
 	m.Obj = dbuf2.Object()
 	dbuf.err = dbuf2.err
 	return dbuf.err

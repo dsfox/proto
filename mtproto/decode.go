@@ -46,6 +46,9 @@ type DecodeBuf struct {
 	off  int
 	size int
 	err  error
+
+	depth    int  // ice9: how deep Object() is, nested buffers included (#315)
+	unpacked *int // ice9: what gzip_packed has unpacked under this message (#315)
 }
 
 var decodeBufPool = sync.Pool{
@@ -59,6 +62,7 @@ func GetDecodeBuf(b []byte) *DecodeBuf {
 	m.off = 0
 	m.size = len(b)
 	m.err = nil
+	m.depth, m.unpacked = 0, nil // ice9: a pooled buffer starts a new message (#315)
 	return m
 }
 
@@ -70,7 +74,7 @@ func PutDecodeBuf(m *DecodeBuf) {
 }
 
 func NewDecodeBuf(b []byte) *DecodeBuf {
-	return &DecodeBuf{b, 0, len(b), nil}
+	return &DecodeBuf{buf: b, size: len(b)} // ice9: named, since DecodeBuf has more fields (#315)
 }
 
 func (m *DecodeBuf) GetOffset() int {
@@ -473,6 +477,10 @@ func (m *DecodeBuf) Vector() []TLObject {
 */
 
 func (m *DecodeBuf) Object() (r TLObject) {
+	if !m.enter() { // ice9: nesting is bounded (#315)
+		return nil
+	}
+	defer m.leave() // ice9: (#315)
 	classID := m.Int()
 	if m.err != nil {
 		return nil

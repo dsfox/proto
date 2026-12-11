@@ -1,7 +1,10 @@
 package mtproto
 
 import (
+	"bytes"
+	"compress/gzip"
 	"encoding/binary"
+	"errors"
 	"runtime"
 	"testing"
 )
@@ -24,6 +27,12 @@ func words(values ...uint32) []byte {
 // allocates as if the lie were true.
 func lying(t *testing.T, name string, b []byte, decode func(*DecodeBuf) error) {
 	t.Helper()
+	lyingWithin(t, name, b, 1<<20, decode)
+}
+
+// lyingWithin is lying with room for limit bytes of allocation.
+func lyingWithin(t *testing.T, name string, b []byte, limit uint64, decode func(*DecodeBuf) error) {
+	t.Helper()
 	var before, after runtime.MemStats
 	runtime.GC()
 	runtime.ReadMemStats(&before)
@@ -39,7 +48,7 @@ func lying(t *testing.T, name string, b []byte, decode func(*DecodeBuf) error) {
 	if err == nil {
 		t.Errorf("%s: decoded without an error", name)
 	}
-	if grew := after.TotalAlloc - before.TotalAlloc; grew > 1<<20 {
+	if grew := after.TotalAlloc - before.TotalAlloc; grew > limit {
 		t.Errorf("%s: allocated %d bytes for a %d-byte input", name, grew, len(b))
 	}
 }
@@ -67,4 +76,78 @@ func TestACountOrLengthIsBelievedOnlyAsFarAsTheBytesGo(t *testing.T) {
 	lying(t, "a message of -1 bytes", words(1, 1, 0, 0xffffffff, 1, 2), func(d *DecodeBuf) error {
 		return new(TLMessage2).Decode(d)
 	})
+}
+
+// message2 is a msg_container's or msg_copy's message holding body.
+func message2(body []byte) []byte {
+	b := binary.LittleEndian.AppendUint64(nil, 1)
+	b = binary.LittleEndian.AppendUint32(b, 0)
+	b = binary.LittleEndian.AppendUint32(b, uint32(len(body)))
+	return append(b, body...)
+}
+
+// containers is levels msg_containers, each holding the next, around a ping
+// padded to pad bytes.
+func containers(levels, pad int) []byte {
+	body := words(uint32(CRC32_ping), 1, 2)
+	body = append(body, make([]byte, pad)...)
+	for i := 0; i < levels; i++ {
+		body = append(words(uint32(CRC32_msg_container), 1), message2(body)...)
+	}
+	return body
+}
+
+func gzipPacked(t *testing.T, plain []byte) []byte {
+	var packed bytes.Buffer
+	gz := gzip.NewWriter(&packed)
+	if _, err := gz.Write(plain); err != nil {
+		t.Fatal(err)
+	}
+	if err := gz.Close(); err != nil {
+		t.Fatal(err)
+	}
+	x := NewEncodeBuf(packed.Len() + 16)
+	x.Int(int32(CRC32_gzip_packed))
+	x.StringBytes(packed.Bytes())
+	return x.GetBuf()
+}
+
+func decodeObject(d *DecodeBuf) error {
+	if d.Object() == nil && d.GetError() == nil {
+		return errors.New("nothing decoded")
+	}
+	return d.GetError()
+}
+
+// Nesting is bounded, so a frame of msg_container in msg_container cannot
+// run the decoder out of stack ("fatal error: stack overflow", beyond any
+// recover); and a nested message is read where it lies, not copied once per
+// level, so a deep one cannot run it out of memory either (#315).
+func TestNestingIsBoundedAndNotCopiedPerLevel(t *testing.T) {
+	lying(t, "1000 nested containers", containers(1000, 0), decodeObject)
+	lying(t, "60 nested containers around 1 MB", containers(60, 1<<20), func(d *DecodeBuf) error {
+		if err := decodeObject(d); err != nil {
+			t.Errorf("60 nested containers: %v", err)
+		}
+		return errors.New("decoded, as it should be")
+	})
+}
+
+// gzip_packed unpacks no more than a message can honestly hold (#315).
+func TestAGzipBombIsRefused(t *testing.T) {
+	// Up to maxUnpacked is unpacked before the refusal, and the buffer
+	// grows by doubling on the way.
+	lyingWithin(t, "256 MB of zeros", gzipPacked(t, make([]byte, 256<<20)), 8*maxUnpacked, decodeObject)
+}
+
+// What clients really send still decodes: a container of messages, and a
+// packed object.
+func TestHonestNestingStillDecodes(t *testing.T) {
+	if err := decodeObject(NewDecodeBuf(containers(3, 0))); err != nil {
+		t.Errorf("3 nested containers: %v", err)
+	}
+	packed := NewDecodeBuf(gzipPacked(t, append(words(uint32(CRC32_ping), 1, 2), make([]byte, 1<<20)...)))
+	if err := decodeObject(packed); err != nil {
+		t.Errorf("a packed ping: %v", err)
+	}
 }
