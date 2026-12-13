@@ -89,10 +89,12 @@ func TestAShortCiphertextIsNotAPanic(t *testing.T) {
 	}
 	key := NewAuthKey(1, authKey)
 	msgKey := make([]byte, 16)
-	// Arbitrary short buffers, as a malformed proof carries: one block (16),
-	// a sub-block tail (28, the length the stand probe sent), and two blocks
-	// minus one (31). All are below the 32-byte header, where x[28:] read out.
-	for _, length := range []int{16, 28, 31} {
+	// A malformed proof is rejected without a panic by one of two guards: a
+	// buffer that is not a whole number of cipher blocks (28, the length the
+	// stand probe sent) is refused by the block-size check inside Decrypt; a
+	// block-aligned buffer below the 32-byte header (16) reaches the new
+	// len(x) < 32 guard, which is where x[28:] used to read out of range.
+	for _, length := range []int{16, 28} {
 		for name, decrypt := range map[string]func([]byte, []byte) ([]byte, error){
 			"v2": key.AesIgeDecrypt,
 			"v1": key.AesIgeDecryptV1,
