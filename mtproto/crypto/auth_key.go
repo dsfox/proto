@@ -276,8 +276,7 @@ func (k *AuthKey) AesIgeDecryptV1(msgKey, rawData []byte) ([]byte, error) {
 		return nil, err
 	}
 
-	// ice9: a ciphertext too short to hold the 32-byte header no longer reads
-	// out of range at x[28:]; a malformed bind proof reaches this path (#315)
+	// ice9: refuse a ciphertext too short for the 32-byte header before x[28:] reads out of range (#315)
 	if len(x) < 32 {
 		return nil, fmt.Errorf("aesIgeDecrypt data(%d) error - too short for a message header", len(x))
 	}
@@ -309,8 +308,7 @@ func (k *AuthKey) AesIgeDecrypt(msgKey, rawData []byte) ([]byte, error) {
 		return nil, err
 	}
 
-	// ice9: a ciphertext too short to hold the 32-byte header no longer reads
-	// out of range at x[28:] (#315)
+	// ice9: refuse a ciphertext too short for the 32-byte header before x[28:] reads out of range (#315)
 	if len(x) < 32 {
 		return nil, fmt.Errorf("aesIgeDecrypt data(%d) error - too short for a message header", len(x))
 	}
