@@ -98,14 +98,16 @@ func containers(levels, pad int) []byte {
 }
 
 func gzipPacked(t *testing.T, plain []byte) []byte {
+	t.Helper()
+	return gzipPackedBytes(plain)
+}
+
+// gzipPackedBytes is plain packed as gzip_packed.
+func gzipPackedBytes(plain []byte) []byte {
 	var packed bytes.Buffer
 	gz := gzip.NewWriter(&packed)
-	if _, err := gz.Write(plain); err != nil {
-		t.Fatal(err)
-	}
-	if err := gz.Close(); err != nil {
-		t.Fatal(err)
-	}
+	_, _ = gz.Write(plain)
+	_ = gz.Close()
 	x := NewEncodeBuf(packed.Len() + 16)
 	x.Int(int32(CRC32_gzip_packed))
 	x.StringBytes(packed.Bytes())

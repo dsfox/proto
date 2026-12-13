@@ -77,3 +77,37 @@ func TestALengthNear2To32IsRefused(t *testing.T) {
 		t.Errorf("a %d-byte message claiming %d bytes was let through", len(x), binary.LittleEndian.Uint32(x[28:]))
 	}
 }
+
+// A ciphertext too short to hold the 32-byte message header is an error, not a
+// panic. A malformed auth.bindTempAuthKey proof reaches AesIgeDecryptV1 with
+// such a buffer; before the guard, reading messageLen at x[28:] ran out of
+// range and only the recover interceptor kept authsession alive (#315).
+func TestAShortCiphertextIsNotAPanic(t *testing.T) {
+	authKey := make([]byte, 256)
+	for i := range authKey {
+		authKey[i] = byte(i)
+	}
+	key := NewAuthKey(1, authKey)
+	msgKey := make([]byte, 16)
+	// Arbitrary short buffers, as a malformed proof carries: one block (16),
+	// a sub-block tail (28, the length the stand probe sent), and two blocks
+	// minus one (31). All are below the 32-byte header, where x[28:] read out.
+	for _, length := range []int{16, 28, 31} {
+		for name, decrypt := range map[string]func([]byte, []byte) ([]byte, error){
+			"v2": key.AesIgeDecrypt,
+			"v1": key.AesIgeDecryptV1,
+		} {
+			buf := make([]byte, length)
+			func() {
+				defer func() {
+					if r := recover(); r != nil {
+						t.Errorf("%s, %d bytes: panicked: %v", name, length, r)
+					}
+				}()
+				if _, err := decrypt(msgKey, buf); err == nil {
+					t.Errorf("%s, %d bytes: a short ciphertext was let through", name, length)
+				}
+			}()
+		}
+	}
+}

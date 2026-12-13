@@ -276,6 +276,12 @@ func (k *AuthKey) AesIgeDecryptV1(msgKey, rawData []byte) ([]byte, error) {
 		return nil, err
 	}
 
+	// ice9: a ciphertext too short to hold the 32-byte header no longer reads
+	// out of range at x[28:]; a malformed bind proof reaches this path (#315)
+	if len(x) < 32 {
+		return nil, fmt.Errorf("aesIgeDecrypt data(%d) error - too short for a message header", len(x))
+	}
+
 	var dataLen = uint32(len(rawData))
 	messageLen := binary.LittleEndian.Uint32(x[28:])
 	if uint64(messageLen)+32 > uint64(dataLen) { // ice9: a length near 2^32 no longer wraps past the check (#315)
@@ -301,6 +307,12 @@ func (k *AuthKey) AesIgeDecrypt(msgKey, rawData []byte) ([]byte, error) {
 	x, err := d.Decrypt(rawData)
 	if err != nil {
 		return nil, err
+	}
+
+	// ice9: a ciphertext too short to hold the 32-byte header no longer reads
+	// out of range at x[28:] (#315)
+	if len(x) < 32 {
+		return nil, fmt.Errorf("aesIgeDecrypt data(%d) error - too short for a message header", len(x))
 	}
 
 	var dataLen = uint32(len(rawData))
