@@ -6,6 +6,7 @@ import (
 	"encoding/binary"
 	"errors"
 	"runtime"
+	"strings"
 	"testing"
 )
 
@@ -224,24 +225,57 @@ func TestAVectorOfBadElementsIsRefusedNotWalked(t *testing.T) {
 	}
 }
 
-// Bytes bound the count of one vector, but a four-byte object on the wire
-// becomes a far larger struct on the heap, so gzip_packed full of honest,
-// min-size objects still amplified. One message decodes into no more than
-// maxObjects objects, across its nested buffers (#340). enter counts every
-// object and leave does not give the count back, so a wide flat vector hits
-// the bound as surely as deep nesting does.
-func TestObjectCountIsBoundedPerMessage(t *testing.T) {
-	d := NewDecodeBuf(nil)
-	for i := 0; i < maxObjects; i++ {
-		if !d.enter() {
-			t.Fatalf("refused object %d, below the bound of %d", i, maxObjects)
-		}
-		d.leave() // keep depth low, so this tests the object bound, not the depth bound
+// The review's amplification, end to end: updates#74ae4240 carries a
+// Vector<Update>, and every element, whatever its constructor, decodes into
+// one 2344-byte Update struct. A vector of updateConfig (four bytes each on
+// the wire) passes maxVectorLen and vectorFits, yet enough of them would
+// allocate past the container's memory limit. The heap budget refuses the
+// vector partway, so the decode stays inside the budget rather than running
+// the process out of memory (#340). A count-of-objects bound did not: 230000
+// is well under maxObjects, so the old bound let this frame through.
+func TestAFatStructVectorStaysWithinTheHeapBudget(t *testing.T) {
+	const updateConfig = 0xa229dd06
+	const count = 230000 // past maxHeapBytes/sizeof(Update), four wire bytes each
+	frame := words(uint32(CRC32_vector), uint32(count))
+	elem := words(uint32(updateConfig))
+	for i := 0; i < count; i++ {
+		frame = append(frame, elem...)
 	}
-	if d.enter() {
-		t.Errorf("allowed object %d, past the bound of %d", maxObjects+1, maxObjects)
+	obj := MakeTLUpdates(&Updates{Constructor: 0x74ae4240})
+	err := obj.Decode(NewDecodeBuf(frame))
+	// The budget must stop the vector partway, not let it run to the claimed
+	// count. len < count proves the loop stopped; a count bound or an infinite
+	// budget would decode all of them and only then fail on the next field.
+	if got := len(obj.GetUpdates()); got >= count {
+		t.Fatalf("decoded all %d elements; the heap budget did not stop the vector", got)
+	}
+	if err == nil || !strings.Contains(err.Error(), "bytes of objects") {
+		t.Errorf("want a heap-budget refusal, got %v", err)
+	}
+}
+
+// A count of objects does not bound memory: a four-byte object on the wire
+// becomes a far larger struct on the heap (mtproto.Update is one 2344-byte
+// struct for every update constructor), so a vector of a million min-size
+// objects that passes maxVectorLen and vectorFits still allocates gigabytes.
+// One message charges each object its struct size and decodes into no more
+// than maxHeapBytes of them, across its nested buffers (#340). enter adds the
+// size and leave does not give it back, so a wide flat vector of large structs
+// hits the budget as surely as deep nesting does.
+func TestHeapBytesAreBoundedPerMessage(t *testing.T) {
+	const size = 2344 // one mtproto.Update struct
+	d := NewDecodeBuf(nil)
+	allowed := maxHeapBytes / size
+	for i := 0; i < allowed; i++ {
+		if !d.enter(size) {
+			t.Fatalf("refused object %d at %d bytes, below the budget of %d", i, i*size, maxHeapBytes)
+		}
+		d.leave() // keep depth low, so this tests the byte budget, not the depth bound
+	}
+	if d.enter(size) {
+		t.Errorf("allowed a %d-byte object past the budget of %d bytes", size, maxHeapBytes)
 	}
 	if d.GetError() == nil {
-		t.Errorf("past the bound, no error was set")
+		t.Errorf("past the budget, no error was set")
 	}
 }

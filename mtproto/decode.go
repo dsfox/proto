@@ -49,7 +49,7 @@ type DecodeBuf struct {
 
 	depth    int  // ice9: how deep Object() is, nested buffers included (#315)
 	unpacked *int // ice9: what gzip_packed has unpacked under this message (#315)
-	objects  *int // ice9: how many objects this message has decoded into (#340)
+	heapBytes *int // ice9: struct-heap bytes this message has decoded into; a count bounds objects but not memory, since one small wire object becomes a large struct (#340)
 }
 
 var decodeBufPool = sync.Pool{
@@ -63,7 +63,7 @@ func GetDecodeBuf(b []byte) *DecodeBuf {
 	m.off = 0
 	m.size = len(b)
 	m.err = nil
-	m.depth, m.unpacked, m.objects = 0, nil, nil // ice9: a pooled buffer starts a new message (#315, #340)
+	m.depth, m.unpacked, m.heapBytes = 0, nil, nil // ice9: a pooled buffer starts a new message (#315, #340)
 	return m
 }
 
@@ -478,7 +478,7 @@ func (m *DecodeBuf) Vector() []TLObject {
 */
 
 func (m *DecodeBuf) Object() (r TLObject) {
-	if !m.enter() { // ice9: nesting is bounded (#315)
+	if !m.enter(0) { // ice9: nesting is bounded; the object itself charges its size in its own Decode (#315, #340)
 		return nil
 	}
 	defer m.leave() // ice9: (#315)

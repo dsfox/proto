@@ -499,6 +499,14 @@ func (m *Model) writeType(w *codecWriter, t *protoType) {
 	w.line("}")
 	w.line("")
 	w.line("func (m *%s) Decode(dBuf *DecodeBuf) error {", typeName)
+	// ice9: this dispatcher is where the abstract struct is allocated (the
+	// vector loop does e := &<abstract>{}), and that struct, not the thin
+	// concrete wrapper it dispatches to, is the heap cost a lie amplifies
+	// (mtproto.Update is 2344 bytes), so charge its size here (#339, #340).
+	w.line("\tif !dBuf.enter(unsafe.Sizeof(*m)) {")
+	w.line("\t\treturn dBuf.GetError()")
+	w.line("\t}")
+	w.line("\tdefer dBuf.leave()")
 	w.line("\tm.Constructor = TLConstructor(dBuf.Int())")
 	w.line("\tswitch uint32(m.Constructor) {")
 	for _, e := range t.constructors {
@@ -643,7 +651,7 @@ func (m *Model) writeConstructor(w *codecWriter, t *protoType, typeName string, 
 	w.line("}")
 	w.line("")
 	w.line("func (m *TL%s) Decode(dBuf *DecodeBuf) error {", name)
-	w.line("\tif !dBuf.enter() { // ice9: bound nesting on the typed decode path too (#339)")
+	w.line("\tif !dBuf.enter(unsafe.Sizeof(*m)) { // ice9: charge the struct size, bound nesting, on the typed decode path too (#339, #340)")
 	w.line("\t\treturn dBuf.GetError()")
 	w.line("\t}")
 	w.line("\tdefer dBuf.leave() // ice9: (#339)")
@@ -726,7 +734,7 @@ func (m *Model) writeMethod(w *codecWriter, e *schema.Entity) {
 	w.line("}")
 	w.line("")
 	w.line("func (m *%s) Decode(dBuf *DecodeBuf) error {", name)
-	w.line("\tif !dBuf.enter() { // ice9: bound nesting on the typed decode path too (#339)")
+	w.line("\tif !dBuf.enter(unsafe.Sizeof(*m)) { // ice9: charge the struct size, bound nesting, on the typed decode path too (#339, #340)")
 	w.line("\t\treturn dBuf.GetError()")
 	w.line("\t}")
 	w.line("\tdefer dBuf.leave() // ice9: (#339)")
@@ -842,6 +850,7 @@ package mtproto
 
 import (
 	"fmt"
+	"unsafe"
 
 	"google.golang.org/protobuf/types/known/wrapperspb"
 )

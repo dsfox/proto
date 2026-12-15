@@ -21,32 +21,39 @@ const (
 	// The most gzip_packed may unpack under one message: the largest frame
 	// the gateway accepts.
 	maxUnpacked = 16 << 20
-	// The most objects one message may decode into. maxUnpacked bounds the
-	// bytes, but a four-byte object on the wire becomes a struct many times
-	// larger on the heap, so 16 MB of min-size objects inside gzip_packed
-	// allocated hundreds of megabytes. No real message holds anywhere near a
-	// million objects; a count past this is an amplification attempt (#340).
-	maxObjects = 1 << 20
+	// The most struct-heap bytes one message may decode into. Counting objects
+	// does not bound memory: a four-byte object on the wire becomes a struct
+	// many times larger on the heap (mtproto.Update is one 2344-byte struct for
+	// every update constructor), so a vector of a million min-size objects that
+	// passes maxVectorLen and vectorFits still allocates gigabytes. Each object
+	// charges its own struct size as it decodes, and a message past this budget
+	// is an amplification attempt. The budget leaves a single message's decode
+	// inside the container's memory limit with the rest of the server (#340).
+	maxHeapBytes = 512 << 20
 	// The capacity a vector of objects starts with, before appending what it
 	// actually decodes. Pre-sizing to the claimed count let a nested lie
 	// allocate the backing array for millions of pointers at every level
 	// before a single element was read, so the refusal came too late to stop
 	// the memory. Growing from a small start keeps the allocation to what was
-	// really decoded, which maxObjects bounds (#340).
+	// really decoded, which the heap budget bounds (#340).
 	initialVectorCap = 64
 )
 
-// enter starts decoding one more level of objects, or refuses one too deep.
-func (m *DecodeBuf) enter() bool {
+// enter starts decoding one more level of objects, charging size for the
+// struct this object will occupy on the heap, or refuses one too deep or past
+// the heap budget. size is the object's own struct size (unsafe.Sizeof of the
+// concrete type on the typed path); the dynamic Object() path passes 0, since
+// the object it dispatches to charges its real size in its own Decode.
+func (m *DecodeBuf) enter(size uintptr) bool {
 	if m.err != nil {
 		return false
 	}
-	if m.objects == nil {
-		m.objects = new(int)
+	if m.heapBytes == nil {
+		m.heapBytes = new(int)
 	}
-	*m.objects++
-	if *m.objects > maxObjects {
-		m.err = fmt.Errorf("more than %d objects decoded under one message", maxObjects)
+	*m.heapBytes += int(size)
+	if *m.heapBytes > maxHeapBytes {
+		m.err = fmt.Errorf("more than %d bytes of objects decoded under one message", maxHeapBytes)
 		return false
 	}
 	if m.depth >= maxObjectDepth {
@@ -74,7 +81,7 @@ func (m *DecodeBuf) nested(b []byte) *DecodeBuf {
 	if m.unpacked == nil {
 		m.unpacked = new(int)
 	}
-	return &DecodeBuf{buf: b, size: len(b), depth: m.depth, unpacked: m.unpacked, objects: m.objects}
+	return &DecodeBuf{buf: b, size: len(b), depth: m.depth, unpacked: m.unpacked, heapBytes: m.heapBytes}
 }
 
 // unpack copies what gz holds into out, refusing to unpack more than is left
