@@ -42,7 +42,8 @@ func (m *FutureSalts) Decode(dBuf *DecodeBuf) error {
 		m2.Decode(dBuf)
 
 	default:
-		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+		dBuf.err = fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor)) // ice9: set dBuf.err so a parent loop stops (#340)
+		return dBuf.err
 	}
 	return dBuf.GetError()
 }
@@ -133,16 +134,19 @@ func (m *TLFutureSalts) Decode(dBuf *DecodeBuf) error {
 			dBuf.err = fmt.Errorf("invalid vector length: %d", l2) // ice9: propagate via dBuf.err (#339)
 			return dBuf.err
 		}
-		v2 := make([]*TLFutureSalt, l2)
-		for i := int32(0); i < l2; i++ {
-			v2[i] = &TLFutureSalt{}
-			v2[i].Decode(dBuf)
+		// ice9: start small and append, and stop on error (#340); see codec.go.
+		v2 := make([]*TLFutureSalt, 0, min(l2, initialVectorCap))
+		for i := int32(0); i < l2 && dBuf.err == nil; i++ {
+			e2 := &TLFutureSalt{}
+			e2.Decode(dBuf)
+			v2 = append(v2, e2)
 		}
 		m.SetSalts(v2)
 
 		return dBuf.GetError()
 	default:
-		return fmt.Errorf("invalid constructor: %x", uint32(m.Data2.Constructor))
+		dBuf.err = fmt.Errorf("invalid constructor: %x", uint32(m.Data2.Constructor)) // ice9: set dBuf.err so a parent loop stops (#340)
+		return dBuf.err
 	}
 }
 
@@ -182,7 +186,8 @@ func (m *FutureSalt) Decode(dBuf *DecodeBuf) error {
 		m2.Decode(dBuf)
 
 	default:
-		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+		dBuf.err = fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor)) // ice9: set dBuf.err so a parent loop stops (#340)
+		return dBuf.err
 	}
 	return dBuf.GetError()
 }
@@ -260,7 +265,8 @@ func (m *TLFutureSalt) Decode(dBuf *DecodeBuf) error {
 		m.SetSalt(dBuf.Long())
 		return dBuf.GetError()
 	default:
-		return fmt.Errorf("invalid constructor: %x", uint32(m.Data2.Constructor))
+		dBuf.err = fmt.Errorf("invalid constructor: %x", uint32(m.Data2.Constructor)) // ice9: set dBuf.err so a parent loop stops (#340)
+		return dBuf.err
 	}
 }
 `

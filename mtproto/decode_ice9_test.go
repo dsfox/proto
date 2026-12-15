@@ -200,6 +200,30 @@ func TestANestedVectorLieIsRefused(t *testing.T) {
 	lying(t, "a jsonArray holding a jsonArray that claims a million", frame, decodeObject)
 }
 
+// A vector of objects stops at the first element that will not decode, and the
+// refusal reaches the caller. An element's Decode is called with its return
+// discarded, so an invalid constructor that only returned an error - as the
+// generated default did - left dBuf.err nil: the loop walked the whole claimed
+// count allocating an element each time, and the frame decoded "successfully"
+// into a vector of broken elements. The default now sets dBuf.err and the loop
+// stops on it, so a count of a thousand backed by zeros is refused at element
+// zero, not walked to the end (#340, found reviewing the bound).
+func TestAVectorOfBadElementsIsRefusedNotWalked(t *testing.T) {
+	const jsonArray = 0xf7444763
+	const count = 1000
+	frame := append(words(jsonArray), words(uint32(CRC32_vector), count)...)
+	frame = append(frame, make([]byte, 4*count+64)...) // zeros: enough to pass vectorFits, every element invalid
+	v := &JSONValue{}
+	err := v.Decode(NewDecodeBuf(frame))
+	if err == nil {
+		t.Fatalf("a vector of %d invalid elements decoded without an error", count)
+	}
+	if got := len(v.To_JsonArray().GetValue_VECTORJSONVALUE()); got > initialVectorCap {
+		t.Errorf("decoded %d elements before stopping; the loop did not stop at the first bad one (want <= %d)",
+			got, initialVectorCap)
+	}
+}
+
 // Bytes bound the count of one vector, but a four-byte object on the wire
 // becomes a far larger struct on the heap, so gzip_packed full of honest,
 // min-size objects still amplified. One message decodes into no more than

@@ -27,6 +27,13 @@ const (
 	// allocated hundreds of megabytes. No real message holds anywhere near a
 	// million objects; a count past this is an amplification attempt (#340).
 	maxObjects = 1 << 20
+	// The capacity a vector of objects starts with, before appending what it
+	// actually decodes. Pre-sizing to the claimed count let a nested lie
+	// allocate the backing array for millions of pointers at every level
+	// before a single element was read, so the refusal came too late to stop
+	// the memory. Growing from a small start keeps the allocation to what was
+	// really decoded, which maxObjects bounds (#340).
+	initialVectorCap = 64
 )
 
 // enter starts decoding one more level of objects, or refuses one too deep.

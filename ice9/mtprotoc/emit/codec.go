@@ -380,10 +380,15 @@ func (w *codecWriter) decodeField(f *codecField, set string, method bool) {
 		w.line("\tdBuf.err = fmt.Errorf(\"invalid vector length: %%d\", l%d)", n)
 		w.line("\treturn dBuf.err")
 		w.line("}")
-		w.line("v%d := make([]*%s, l%d)", n, f.elementGo(), n)
-		w.line("for i := int32(0); i < l%d; i++ {", n)
-		w.line("\tv%d[i] = &%s{}", n, f.elementGo())
-		w.line("\tv%d[i].Decode(dBuf)", n)
+		// ice9: start small and append, and stop on error: pre-sizing to the
+		// claimed count let a nested lie allocate millions of pointers per level
+		// before a byte was read, and the loop ran on past a refusal set deeper
+		// down, so the refusal could not stop the memory (#340).
+		w.line("v%d := make([]*%s, 0, min(l%d, initialVectorCap))", n, f.elementGo(), n)
+		w.line("for i := int32(0); i < l%d && dBuf.err == nil; i++ {", n)
+		w.line("\te%d := &%s{}", n, f.elementGo())
+		w.line("\te%d.Decode(dBuf)", n)
+		w.line("\tv%d = append(v%d, e%d)", n, n, n)
 		w.line("}")
 		w.line(store(fmt.Sprintf("v%d", n)))
 		if f.optional() {
@@ -508,7 +513,12 @@ func (m *Model) writeType(w *codecWriter, t *protoType) {
 	}
 	w.line("")
 	w.line("\tdefault:")
-	w.line("\t\treturn fmt.Errorf(\"invalid constructorId: 0x%%x\", uint32(m.Constructor))")
+	// ice9: set dBuf.err, not only return it: this Decode is called as
+	// m2.Decode(dBuf) with the return discarded, so a parent vector loop that
+	// stops on dBuf.err would otherwise read the bad constructor as an element
+	// and keep allocating (#340).
+	w.line("\t\tdBuf.err = fmt.Errorf(\"invalid constructorId: 0x%%x\", uint32(m.Constructor))")
+	w.line("\t\treturn dBuf.err")
 	w.line("\t}")
 	w.line("\treturn dBuf.GetError()")
 	w.line("}")
@@ -650,7 +660,9 @@ func (m *Model) writeConstructor(w *codecWriter, t *protoType, typeName string, 
 	}
 	w.line("")
 	w.line("\tdefault:")
-	w.line("\t\treturn fmt.Errorf(\"invalid constructor: %%x\", uint32(m.Data2.Constructor))")
+	// ice9: set dBuf.err, not only return it (#340); see invalid constructorId.
+	w.line("\t\tdBuf.err = fmt.Errorf(\"invalid constructor: %%x\", uint32(m.Data2.Constructor))")
+	w.line("\t\treturn dBuf.err")
 	w.line("\t}")
 	w.line("}")
 }
@@ -795,10 +807,13 @@ func (m *Model) writeVector(w *codecWriter, name, elem string) {
 		w.line("\t\tdBuf.err = fmt.Errorf(\"invalid vector length: %%d\", l1)") // ice9: propagate via dBuf.err (#339)
 		w.line("\t\treturn dBuf.err")
 		w.line("\t}")
-		w.line("\tm.Datas = make([]*%s, l1)", f.elementGo())
-		w.line("\tfor i := int32(0); i < l1; i++ {")
-		w.line("\t\tm.Datas[i] = new(%s)", f.elementGo())
-		w.line("\t\t(*m.Datas[i]).Decode(dBuf)")
+		// ice9: start small and append, and stop on error (#340); see the boxed
+		// vector above.
+		w.line("\tm.Datas = make([]*%s, 0, min(l1, initialVectorCap))", f.elementGo())
+		w.line("\tfor i := int32(0); i < l1 && dBuf.err == nil; i++ {")
+		w.line("\t\te := new(%s)", f.elementGo())
+		w.line("\t\t(*e).Decode(dBuf)")
+		w.line("\t\tm.Datas = append(m.Datas, e)")
 		w.line("\t}")
 		w.line("")
 		w.line("\treturn dBuf.GetError()")
