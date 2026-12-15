@@ -49,6 +49,7 @@ type DecodeBuf struct {
 
 	depth    int  // ice9: how deep Object() is, nested buffers included (#315)
 	unpacked *int // ice9: what gzip_packed has unpacked under this message (#315)
+	objects  *int // ice9: how many objects this message has decoded into (#340)
 }
 
 var decodeBufPool = sync.Pool{
@@ -62,7 +63,7 @@ func GetDecodeBuf(b []byte) *DecodeBuf {
 	m.off = 0
 	m.size = len(b)
 	m.err = nil
-	m.depth, m.unpacked = 0, nil // ice9: a pooled buffer starts a new message (#315)
+	m.depth, m.unpacked, m.objects = 0, nil, nil // ice9: a pooled buffer starts a new message (#315, #340)
 	return m
 }
 

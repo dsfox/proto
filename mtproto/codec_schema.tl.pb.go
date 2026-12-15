@@ -146,7 +146,8 @@ func (m *TLFutureSalts) Decode(dBuf *DecodeBuf) error {
 		// }
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2) // ice9: propagate via dBuf.err (#339)
+			return dBuf.err
 		}
 		v2 := make([]*TLFutureSalt, l2)
 		for i := int32(0); i < l2; i++ {
@@ -2132,7 +2133,8 @@ func (m *TLAccessPointRule) Decode(dBuf *DecodeBuf) error {
 		// }
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*IpPort, l2)
 		for i := int32(0); i < l2; i++ {
@@ -2672,7 +2674,8 @@ func (m *TLHelpConfigSimple) Decode(dBuf *DecodeBuf) error {
 		// }
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*AccessPointRule, l2)
 		for i := int32(0); i < l2; i++ {
@@ -4980,7 +4983,8 @@ func (m *TLTlsBlockScope) Decode(dBuf *DecodeBuf) error {
 		}
 		l3 := dBuf.Int()
 		if l3 < 0 || l3 > maxVectorLen || !dBuf.vectorFits(l3) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l3)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l3)
+			return dBuf.err
 		}
 		v3 := make([]*TlsBlock, l3)
 		for i := int32(0); i < l3; i++ {
@@ -5111,7 +5115,8 @@ func (m *TLTlsClientHello) Decode(dBuf *DecodeBuf) error {
 		// }
 		l0 := dBuf.Int()
 		if l0 < 0 || l0 > maxVectorLen || !dBuf.vectorFits(l0) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l0)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l0)
+			return dBuf.err
 		}
 		v0 := make([]*TlsBlock, l0)
 		for i := int32(0); i < l0; i++ {
@@ -5456,7 +5461,8 @@ func (m *TLAccountAuthorizationForm) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*SecureRequiredType, l1)
 		for i := int32(0); i < l1; i++ {
@@ -5472,7 +5478,8 @@ func (m *TLAccountAuthorizationForm) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*SecureValue, l2)
 		for i := int32(0); i < l2; i++ {
@@ -5488,7 +5495,8 @@ func (m *TLAccountAuthorizationForm) Decode(dBuf *DecodeBuf) error {
 		}
 		l3 := dBuf.Int()
 		if l3 < 0 || l3 > maxVectorLen || !dBuf.vectorFits(l3) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l3)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l3)
+			return dBuf.err
 		}
 		v3 := make([]*SecureValueError, l3)
 		for i := int32(0); i < l3; i++ {
@@ -5504,7 +5512,8 @@ func (m *TLAccountAuthorizationForm) Decode(dBuf *DecodeBuf) error {
 		}
 		l4 := dBuf.Int()
 		if l4 < 0 || l4 > maxVectorLen || !dBuf.vectorFits(l4) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l4)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l4)
+			return dBuf.err
 		}
 		v4 := make([]*User, l4)
 		for i := int32(0); i < l4; i++ {
@@ -5657,7 +5666,8 @@ func (m *TLAccountAuthorizations) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*Authorization, l1)
 		for i := int32(0); i < l1; i++ {
@@ -6003,7 +6013,8 @@ func (m *TLAccountAutoSaveSettings) Decode(dBuf *DecodeBuf) error {
 		}
 		l3 := dBuf.Int()
 		if l3 < 0 || l3 > maxVectorLen || !dBuf.vectorFits(l3) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l3)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l3)
+			return dBuf.err
 		}
 		v3 := make([]*AutoSaveException, l3)
 		for i := int32(0); i < l3; i++ {
@@ -6019,7 +6030,8 @@ func (m *TLAccountAutoSaveSettings) Decode(dBuf *DecodeBuf) error {
 		}
 		l4 := dBuf.Int()
 		if l4 < 0 || l4 > maxVectorLen || !dBuf.vectorFits(l4) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l4)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l4)
+			return dBuf.err
 		}
 		v4 := make([]*Chat, l4)
 		for i := int32(0); i < l4; i++ {
@@ -6035,7 +6047,8 @@ func (m *TLAccountAutoSaveSettings) Decode(dBuf *DecodeBuf) error {
 		}
 		l5 := dBuf.Int()
 		if l5 < 0 || l5 > maxVectorLen || !dBuf.vectorFits(l5) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l5)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l5)
+			return dBuf.err
 		}
 		v5 := make([]*User, l5)
 		for i := int32(0); i < l5; i++ {
@@ -6216,7 +6229,8 @@ func (m *TLAccountBusinessChatLinks) Decode(dBuf *DecodeBuf) error {
 		}
 		l0 := dBuf.Int()
 		if l0 < 0 || l0 > maxVectorLen || !dBuf.vectorFits(l0) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l0)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l0)
+			return dBuf.err
 		}
 		v0 := make([]*BusinessChatLink, l0)
 		for i := int32(0); i < l0; i++ {
@@ -6232,7 +6246,8 @@ func (m *TLAccountBusinessChatLinks) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*Chat, l1)
 		for i := int32(0); i < l1; i++ {
@@ -6248,7 +6263,8 @@ func (m *TLAccountBusinessChatLinks) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*User, l2)
 		for i := int32(0); i < l2; i++ {
@@ -6618,7 +6634,8 @@ func (m *TLAccountChatThemes) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*ChatTheme, l2)
 		for i := int32(0); i < l2; i++ {
@@ -6634,7 +6651,8 @@ func (m *TLAccountChatThemes) Decode(dBuf *DecodeBuf) error {
 		}
 		l3 := dBuf.Int()
 		if l3 < 0 || l3 > maxVectorLen || !dBuf.vectorFits(l3) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l3)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l3)
+			return dBuf.err
 		}
 		v3 := make([]*Chat, l3)
 		for i := int32(0); i < l3; i++ {
@@ -6650,7 +6668,8 @@ func (m *TLAccountChatThemes) Decode(dBuf *DecodeBuf) error {
 		}
 		l4 := dBuf.Int()
 		if l4 < 0 || l4 > maxVectorLen || !dBuf.vectorFits(l4) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l4)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l4)
+			return dBuf.err
 		}
 		v4 := make([]*User, l4)
 		for i := int32(0); i < l4; i++ {
@@ -6675,7 +6694,8 @@ func (m *TLAccountChatThemes) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*ChatTheme, l2)
 		for i := int32(0); i < l2; i++ {
@@ -6691,7 +6711,8 @@ func (m *TLAccountChatThemes) Decode(dBuf *DecodeBuf) error {
 		}
 		l3 := dBuf.Int()
 		if l3 < 0 || l3 > maxVectorLen || !dBuf.vectorFits(l3) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l3)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l3)
+			return dBuf.err
 		}
 		v3 := make([]*Chat, l3)
 		for i := int32(0); i < l3; i++ {
@@ -6707,7 +6728,8 @@ func (m *TLAccountChatThemes) Decode(dBuf *DecodeBuf) error {
 		}
 		l4 := dBuf.Int()
 		if l4 < 0 || l4 > maxVectorLen || !dBuf.vectorFits(l4) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l4)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l4)
+			return dBuf.err
 		}
 		v4 := make([]*User, l4)
 		for i := int32(0); i < l4; i++ {
@@ -6872,7 +6894,8 @@ func (m *TLAccountConnectedBots) Decode(dBuf *DecodeBuf) error {
 		}
 		l0 := dBuf.Int()
 		if l0 < 0 || l0 > maxVectorLen || !dBuf.vectorFits(l0) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l0)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l0)
+			return dBuf.err
 		}
 		v0 := make([]*ConnectedBot, l0)
 		for i := int32(0); i < l0; i++ {
@@ -6888,7 +6911,8 @@ func (m *TLAccountConnectedBots) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*User, l1)
 		for i := int32(0); i < l1; i++ {
@@ -7439,7 +7463,8 @@ func (m *TLAccountEmojiStatuses) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*EmojiStatus, l1)
 		for i := int32(0); i < l1; i++ {
@@ -7806,7 +7831,8 @@ func (m *TLAccountPasskeys) Decode(dBuf *DecodeBuf) error {
 		}
 		l0 := dBuf.Int()
 		if l0 < 0 || l0 > maxVectorLen || !dBuf.vectorFits(l0) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l0)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l0)
+			return dBuf.err
 		}
 		v0 := make([]*Passkey, l0)
 		for i := int32(0); i < l0; i++ {
@@ -8733,7 +8759,8 @@ func (m *TLAccountPrivacyRules) Decode(dBuf *DecodeBuf) error {
 		}
 		l0 := dBuf.Int()
 		if l0 < 0 || l0 > maxVectorLen || !dBuf.vectorFits(l0) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l0)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l0)
+			return dBuf.err
 		}
 		v0 := make([]*PrivacyRule, l0)
 		for i := int32(0); i < l0; i++ {
@@ -8749,7 +8776,8 @@ func (m *TLAccountPrivacyRules) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*Chat, l1)
 		for i := int32(0); i < l1; i++ {
@@ -8765,7 +8793,8 @@ func (m *TLAccountPrivacyRules) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*User, l2)
 		for i := int32(0); i < l2; i++ {
@@ -9237,7 +9266,8 @@ func (m *TLAccountResolvedBusinessChatLinks) Decode(dBuf *DecodeBuf) error {
 			}
 			l3 := dBuf.Int()
 			if l3 < 0 || l3 > maxVectorLen || !dBuf.vectorFits(l3) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l3)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l3)
+				return dBuf.err
 			}
 			v3 := make([]*MessageEntity, l3)
 			for i := int32(0); i < l3; i++ {
@@ -9253,7 +9283,8 @@ func (m *TLAccountResolvedBusinessChatLinks) Decode(dBuf *DecodeBuf) error {
 		}
 		l4 := dBuf.Int()
 		if l4 < 0 || l4 > maxVectorLen || !dBuf.vectorFits(l4) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l4)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l4)
+			return dBuf.err
 		}
 		v4 := make([]*Chat, l4)
 		for i := int32(0); i < l4; i++ {
@@ -9269,7 +9300,8 @@ func (m *TLAccountResolvedBusinessChatLinks) Decode(dBuf *DecodeBuf) error {
 		}
 		l5 := dBuf.Int()
 		if l5 < 0 || l5 > maxVectorLen || !dBuf.vectorFits(l5) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l5)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l5)
+			return dBuf.err
 		}
 		v5 := make([]*User, l5)
 		for i := int32(0); i < l5; i++ {
@@ -9854,7 +9886,8 @@ func (m *TLAccountSavedRingtones) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*Document, l1)
 		for i := int32(0); i < l1; i++ {
@@ -10298,7 +10331,8 @@ func (m *TLAccountThemes) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*Theme, l1)
 		for i := int32(0); i < l1; i++ {
@@ -10631,7 +10665,8 @@ func (m *TLAccountWallPapers) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*WallPaper, l1)
 		for i := int32(0); i < l1; i++ {
@@ -10796,7 +10831,8 @@ func (m *TLAccountWebAuthorizations) Decode(dBuf *DecodeBuf) error {
 		}
 		l0 := dBuf.Int()
 		if l0 < 0 || l0 > maxVectorLen || !dBuf.vectorFits(l0) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l0)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l0)
+			return dBuf.err
 		}
 		v0 := make([]*WebAuthorization, l0)
 		for i := int32(0); i < l0; i++ {
@@ -10812,7 +10848,8 @@ func (m *TLAccountWebAuthorizations) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*User, l1)
 		for i := int32(0); i < l1; i++ {
@@ -11091,7 +11128,8 @@ func (m *TLAccountWebBrowserSettings) Decode(dBuf *DecodeBuf) error {
 		}
 		l3 := dBuf.Int()
 		if l3 < 0 || l3 > maxVectorLen || !dBuf.vectorFits(l3) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l3)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l3)
+			return dBuf.err
 		}
 		v3 := make([]*WebDomainException, l3)
 		for i := int32(0); i < l3; i++ {
@@ -11107,7 +11145,8 @@ func (m *TLAccountWebBrowserSettings) Decode(dBuf *DecodeBuf) error {
 		}
 		l4 := dBuf.Int()
 		if l4 < 0 || l4 > maxVectorLen || !dBuf.vectorFits(l4) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l4)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l4)
+			return dBuf.err
 		}
 		v4 := make([]*WebDomainException, l4)
 		for i := int32(0); i < l4; i++ {
@@ -11778,7 +11817,8 @@ func (m *TLAicomposeTones) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*AiComposeTone, l1)
 		for i := int32(0); i < l1; i++ {
@@ -11794,7 +11834,8 @@ func (m *TLAicomposeTones) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*User, l2)
 		for i := int32(0); i < l2; i++ {
@@ -12256,7 +12297,8 @@ func (m *TLAttachMenuBot) Decode(dBuf *DecodeBuf) error {
 			}
 			l9 := dBuf.Int()
 			if l9 < 0 || l9 > maxVectorLen || !dBuf.vectorFits(l9) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l9)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l9)
+				return dBuf.err
 			}
 			v9 := make([]*AttachMenuPeerType, l9)
 			for i := int32(0); i < l9; i++ {
@@ -12272,7 +12314,8 @@ func (m *TLAttachMenuBot) Decode(dBuf *DecodeBuf) error {
 		}
 		l10 := dBuf.Int()
 		if l10 < 0 || l10 > maxVectorLen || !dBuf.vectorFits(l10) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l10)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l10)
+			return dBuf.err
 		}
 		v10 := make([]*AttachMenuBotIcon, l10)
 		for i := int32(0); i < l10; i++ {
@@ -12303,7 +12346,8 @@ func (m *TLAttachMenuBot) Decode(dBuf *DecodeBuf) error {
 		}
 		l9 := dBuf.Int()
 		if l9 < 0 || l9 > maxVectorLen || !dBuf.vectorFits(l9) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l9)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l9)
+			return dBuf.err
 		}
 		v9 := make([]*AttachMenuPeerType, l9)
 		for i := int32(0); i < l9; i++ {
@@ -12319,7 +12363,8 @@ func (m *TLAttachMenuBot) Decode(dBuf *DecodeBuf) error {
 		}
 		l10 := dBuf.Int()
 		if l10 < 0 || l10 > maxVectorLen || !dBuf.vectorFits(l10) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l10)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l10)
+			return dBuf.err
 		}
 		v10 := make([]*AttachMenuBotIcon, l10)
 		for i := int32(0); i < l10; i++ {
@@ -12344,7 +12389,8 @@ func (m *TLAttachMenuBot) Decode(dBuf *DecodeBuf) error {
 		}
 		l10 := dBuf.Int()
 		if l10 < 0 || l10 > maxVectorLen || !dBuf.vectorFits(l10) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l10)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l10)
+			return dBuf.err
 		}
 		v10 := make([]*AttachMenuBotIcon, l10)
 		for i := int32(0); i < l10; i++ {
@@ -12519,7 +12565,8 @@ func (m *TLAttachMenuBotIcon) Decode(dBuf *DecodeBuf) error {
 			}
 			l3 := dBuf.Int()
 			if l3 < 0 || l3 > maxVectorLen || !dBuf.vectorFits(l3) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l3)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l3)
+				return dBuf.err
 			}
 			v3 := make([]*AttachMenuBotIconColor, l3)
 			for i := int32(0); i < l3; i++ {
@@ -12872,7 +12919,8 @@ func (m *TLAttachMenuBots) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*AttachMenuBot, l1)
 		for i := int32(0); i < l1; i++ {
@@ -12888,7 +12936,8 @@ func (m *TLAttachMenuBots) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*User, l2)
 		for i := int32(0); i < l2; i++ {
@@ -13039,7 +13088,8 @@ func (m *TLAttachMenuBotsBot) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*User, l1)
 		for i := int32(0); i < l1; i++ {
@@ -21813,7 +21863,8 @@ func (m *TLBotInfo) Decode(dBuf *DecodeBuf) error {
 			}
 			l6 := dBuf.Int()
 			if l6 < 0 || l6 > maxVectorLen || !dBuf.vectorFits(l6) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l6)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l6)
+				return dBuf.err
 			}
 			v6 := make([]*BotCommand, l6)
 			for i := int32(0); i < l6; i++ {
@@ -21874,7 +21925,8 @@ func (m *TLBotInfo) Decode(dBuf *DecodeBuf) error {
 			}
 			l6 := dBuf.Int()
 			if l6 < 0 || l6 > maxVectorLen || !dBuf.vectorFits(l6) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l6)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l6)
+				return dBuf.err
 			}
 			v6 := make([]*BotCommand, l6)
 			for i := int32(0); i < l6; i++ {
@@ -21930,7 +21982,8 @@ func (m *TLBotInfo) Decode(dBuf *DecodeBuf) error {
 			}
 			l6 := dBuf.Int()
 			if l6 < 0 || l6 > maxVectorLen || !dBuf.vectorFits(l6) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l6)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l6)
+				return dBuf.err
 			}
 			v6 := make([]*BotCommand, l6)
 			for i := int32(0); i < l6; i++ {
@@ -21981,7 +22034,8 @@ func (m *TLBotInfo) Decode(dBuf *DecodeBuf) error {
 			}
 			l6 := dBuf.Int()
 			if l6 < 0 || l6 > maxVectorLen || !dBuf.vectorFits(l6) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l6)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l6)
+				return dBuf.err
 			}
 			v6 := make([]*BotCommand, l6)
 			for i := int32(0); i < l6; i++ {
@@ -22006,7 +22060,8 @@ func (m *TLBotInfo) Decode(dBuf *DecodeBuf) error {
 		}
 		l6 := dBuf.Int()
 		if l6 < 0 || l6 > maxVectorLen || !dBuf.vectorFits(l6) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l6)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l6)
+			return dBuf.err
 		}
 		v6 := make([]*BotCommand, l6)
 		for i := int32(0); i < l6; i++ {
@@ -22030,7 +22085,8 @@ func (m *TLBotInfo) Decode(dBuf *DecodeBuf) error {
 		}
 		l6 := dBuf.Int()
 		if l6 < 0 || l6 > maxVectorLen || !dBuf.vectorFits(l6) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l6)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l6)
+			return dBuf.err
 		}
 		v6 := make([]*BotCommand, l6)
 		for i := int32(0); i < l6; i++ {
@@ -22441,7 +22497,8 @@ func (m *TLBotInlineMessageWidget) Decode(dBuf *DecodeBuf) error {
 			}
 			l11 := dBuf.Int()
 			if l11 < 0 || l11 > maxVectorLen || !dBuf.vectorFits(l11) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l11)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l11)
+				return dBuf.err
 			}
 			v11 := make([]*MessageEntity, l11)
 			for i := int32(0); i < l11; i++ {
@@ -22573,7 +22630,8 @@ func (m *TLBotInlineMessageMediaAuto) Decode(dBuf *DecodeBuf) error {
 			}
 			l11 := dBuf.Int()
 			if l11 < 0 || l11 > maxVectorLen || !dBuf.vectorFits(l11) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l11)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l11)
+				return dBuf.err
 			}
 			v11 := make([]*MessageEntity, l11)
 			for i := int32(0); i < l11; i++ {
@@ -22719,7 +22777,8 @@ func (m *TLBotInlineMessageText) Decode(dBuf *DecodeBuf) error {
 			}
 			l11 := dBuf.Int()
 			if l11 < 0 || l11 > maxVectorLen || !dBuf.vectorFits(l11) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l11)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l11)
+				return dBuf.err
 			}
 			v11 := make([]*MessageEntity, l11)
 			for i := int32(0); i < l11; i++ {
@@ -23389,7 +23448,8 @@ func (m *TLBotInlineMessageMediaWebPage) Decode(dBuf *DecodeBuf) error {
 			}
 			l11 := dBuf.Int()
 			if l11 < 0 || l11 > maxVectorLen || !dBuf.vectorFits(l11) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l11)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l11)
+				return dBuf.err
 			}
 			v11 := make([]*MessageEntity, l11)
 			for i := int32(0); i < l11; i++ {
@@ -24765,7 +24825,8 @@ func (m *TLBotsAccessSettings) Decode(dBuf *DecodeBuf) error {
 			}
 			l2 := dBuf.Int()
 			if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l2)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+				return dBuf.err
 			}
 			v2 := make([]*User, l2)
 			for i := int32(0); i < l2; i++ {
@@ -25166,7 +25227,8 @@ func (m *TLBotsPopularAppBots) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*User, l2)
 		for i := int32(0); i < l2; i++ {
@@ -25312,7 +25374,8 @@ func (m *TLBotsPreviewInfo) Decode(dBuf *DecodeBuf) error {
 		}
 		l0 := dBuf.Int()
 		if l0 < 0 || l0 > maxVectorLen || !dBuf.vectorFits(l0) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l0)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l0)
+			return dBuf.err
 		}
 		v0 := make([]*BotPreviewMedia, l0)
 		for i := int32(0); i < l0; i++ {
@@ -26975,7 +27038,8 @@ func (m *TLBusinessChatLink) Decode(dBuf *DecodeBuf) error {
 			}
 			l3 := dBuf.Int()
 			if l3 < 0 || l3 > maxVectorLen || !dBuf.vectorFits(l3) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l3)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l3)
+				return dBuf.err
 			}
 			v3 := make([]*MessageEntity, l3)
 			for i := int32(0); i < l3; i++ {
@@ -27852,7 +27916,8 @@ func (m *TLBusinessWorkHours) Decode(dBuf *DecodeBuf) error {
 		}
 		l3 := dBuf.Int()
 		if l3 < 0 || l3 > maxVectorLen || !dBuf.vectorFits(l3) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l3)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l3)
+			return dBuf.err
 		}
 		v3 := make([]*BusinessWeeklyOpen, l3)
 		for i := int32(0); i < l3; i++ {
@@ -28647,7 +28712,8 @@ func (m *TLCdnConfig) Decode(dBuf *DecodeBuf) error {
 		}
 		l0 := dBuf.Int()
 		if l0 < 0 || l0 > maxVectorLen || !dBuf.vectorFits(l0) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l0)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l0)
+			return dBuf.err
 		}
 		v0 := make([]*CdnPublicKey, l0)
 		for i := int32(0); i < l0; i++ {
@@ -34466,7 +34532,8 @@ func (m *TLChannelMessagesFilter) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*MessageRange, l2)
 		for i := int32(0); i < l2; i++ {
@@ -36279,7 +36346,8 @@ func (m *TLChannelsAdminLogResults) Decode(dBuf *DecodeBuf) error {
 		}
 		l0 := dBuf.Int()
 		if l0 < 0 || l0 > maxVectorLen || !dBuf.vectorFits(l0) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l0)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l0)
+			return dBuf.err
 		}
 		v0 := make([]*ChannelAdminLogEvent, l0)
 		for i := int32(0); i < l0; i++ {
@@ -36295,7 +36363,8 @@ func (m *TLChannelsAdminLogResults) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*Chat, l1)
 		for i := int32(0); i < l1; i++ {
@@ -36311,7 +36380,8 @@ func (m *TLChannelsAdminLogResults) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*User, l2)
 		for i := int32(0); i < l2; i++ {
@@ -36484,7 +36554,8 @@ func (m *TLChannelsChannelParticipant) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*Chat, l1)
 		for i := int32(0); i < l1; i++ {
@@ -36500,7 +36571,8 @@ func (m *TLChannelsChannelParticipant) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*User, l2)
 		for i := int32(0); i < l2; i++ {
@@ -36709,7 +36781,8 @@ func (m *TLChannelsChannelParticipants) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*ChannelParticipant, l1)
 		for i := int32(0); i < l1; i++ {
@@ -36725,7 +36798,8 @@ func (m *TLChannelsChannelParticipants) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*Chat, l2)
 		for i := int32(0); i < l2; i++ {
@@ -36741,7 +36815,8 @@ func (m *TLChannelsChannelParticipants) Decode(dBuf *DecodeBuf) error {
 		}
 		l3 := dBuf.Int()
 		if l3 < 0 || l3 > maxVectorLen || !dBuf.vectorFits(l3) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l3)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l3)
+			return dBuf.err
 		}
 		v3 := make([]*User, l3)
 		for i := int32(0); i < l3; i++ {
@@ -37039,7 +37114,8 @@ func (m *TLChannelsSendAsPeers) Decode(dBuf *DecodeBuf) error {
 		}
 		l0 := dBuf.Int()
 		if l0 < 0 || l0 > maxVectorLen || !dBuf.vectorFits(l0) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l0)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l0)
+			return dBuf.err
 		}
 		v0 := make([]*SendAsPeer, l0)
 		for i := int32(0); i < l0; i++ {
@@ -37055,7 +37131,8 @@ func (m *TLChannelsSendAsPeers) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*Chat, l1)
 		for i := int32(0); i < l1; i++ {
@@ -37071,7 +37148,8 @@ func (m *TLChannelsSendAsPeers) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*User, l2)
 		for i := int32(0); i < l2; i++ {
@@ -37089,7 +37167,8 @@ func (m *TLChannelsSendAsPeers) Decode(dBuf *DecodeBuf) error {
 		}
 		l0 := dBuf.Int()
 		if l0 < 0 || l0 > maxVectorLen || !dBuf.vectorFits(l0) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l0)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l0)
+			return dBuf.err
 		}
 		v0 := make([]*Peer, l0)
 		for i := int32(0); i < l0; i++ {
@@ -37105,7 +37184,8 @@ func (m *TLChannelsSendAsPeers) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*Chat, l1)
 		for i := int32(0); i < l1; i++ {
@@ -37121,7 +37201,8 @@ func (m *TLChannelsSendAsPeers) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*User, l2)
 		for i := int32(0); i < l2; i++ {
@@ -37308,7 +37389,8 @@ func (m *TLChannelsSponsoredMessageReportResultChooseOption) Decode(dBuf *Decode
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*SponsoredMessageReportOption, l1)
 		for i := int32(0); i < l1; i++ {
@@ -41240,7 +41322,8 @@ func (m *TLChannel) Decode(dBuf *DecodeBuf) error {
 			}
 			l44 := dBuf.Int()
 			if l44 < 0 || l44 > maxVectorLen || !dBuf.vectorFits(l44) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l44)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l44)
+				return dBuf.err
 			}
 			v44 := make([]*RestrictionReason, l44)
 			for i := int32(0); i < l44; i++ {
@@ -41276,7 +41359,8 @@ func (m *TLChannel) Decode(dBuf *DecodeBuf) error {
 			}
 			l46 := dBuf.Int()
 			if l46 < 0 || l46 > maxVectorLen || !dBuf.vectorFits(l46) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l46)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l46)
+				return dBuf.err
 			}
 			v46 := make([]*Username, l46)
 			for i := int32(0); i < l46; i++ {
@@ -41446,7 +41530,8 @@ func (m *TLChannel) Decode(dBuf *DecodeBuf) error {
 			}
 			l44 := dBuf.Int()
 			if l44 < 0 || l44 > maxVectorLen || !dBuf.vectorFits(l44) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l44)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l44)
+				return dBuf.err
 			}
 			v44 := make([]*RestrictionReason, l44)
 			for i := int32(0); i < l44; i++ {
@@ -41482,7 +41567,8 @@ func (m *TLChannel) Decode(dBuf *DecodeBuf) error {
 			}
 			l46 := dBuf.Int()
 			if l46 < 0 || l46 > maxVectorLen || !dBuf.vectorFits(l46) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l46)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l46)
+				return dBuf.err
 			}
 			v46 := make([]*Username, l46)
 			for i := int32(0); i < l46; i++ {
@@ -41648,7 +41734,8 @@ func (m *TLChannel) Decode(dBuf *DecodeBuf) error {
 			}
 			l44 := dBuf.Int()
 			if l44 < 0 || l44 > maxVectorLen || !dBuf.vectorFits(l44) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l44)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l44)
+				return dBuf.err
 			}
 			v44 := make([]*RestrictionReason, l44)
 			for i := int32(0); i < l44; i++ {
@@ -41684,7 +41771,8 @@ func (m *TLChannel) Decode(dBuf *DecodeBuf) error {
 			}
 			l46 := dBuf.Int()
 			if l46 < 0 || l46 > maxVectorLen || !dBuf.vectorFits(l46) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l46)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l46)
+				return dBuf.err
 			}
 			v46 := make([]*Username, l46)
 			for i := int32(0); i < l46; i++ {
@@ -41846,7 +41934,8 @@ func (m *TLChannel) Decode(dBuf *DecodeBuf) error {
 			}
 			l44 := dBuf.Int()
 			if l44 < 0 || l44 > maxVectorLen || !dBuf.vectorFits(l44) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l44)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l44)
+				return dBuf.err
 			}
 			v44 := make([]*RestrictionReason, l44)
 			for i := int32(0); i < l44; i++ {
@@ -41882,7 +41971,8 @@ func (m *TLChannel) Decode(dBuf *DecodeBuf) error {
 			}
 			l46 := dBuf.Int()
 			if l46 < 0 || l46 > maxVectorLen || !dBuf.vectorFits(l46) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l46)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l46)
+				return dBuf.err
 			}
 			v46 := make([]*Username, l46)
 			for i := int32(0); i < l46; i++ {
@@ -42034,7 +42124,8 @@ func (m *TLChannel) Decode(dBuf *DecodeBuf) error {
 			}
 			l44 := dBuf.Int()
 			if l44 < 0 || l44 > maxVectorLen || !dBuf.vectorFits(l44) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l44)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l44)
+				return dBuf.err
 			}
 			v44 := make([]*RestrictionReason, l44)
 			for i := int32(0); i < l44; i++ {
@@ -42070,7 +42161,8 @@ func (m *TLChannel) Decode(dBuf *DecodeBuf) error {
 			}
 			l46 := dBuf.Int()
 			if l46 < 0 || l46 > maxVectorLen || !dBuf.vectorFits(l46) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l46)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l46)
+				return dBuf.err
 			}
 			v46 := make([]*Username, l46)
 			for i := int32(0); i < l46; i++ {
@@ -42215,7 +42307,8 @@ func (m *TLChannel) Decode(dBuf *DecodeBuf) error {
 			}
 			l44 := dBuf.Int()
 			if l44 < 0 || l44 > maxVectorLen || !dBuf.vectorFits(l44) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l44)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l44)
+				return dBuf.err
 			}
 			v44 := make([]*RestrictionReason, l44)
 			for i := int32(0); i < l44; i++ {
@@ -42251,7 +42344,8 @@ func (m *TLChannel) Decode(dBuf *DecodeBuf) error {
 			}
 			l46 := dBuf.Int()
 			if l46 < 0 || l46 > maxVectorLen || !dBuf.vectorFits(l46) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l46)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l46)
+				return dBuf.err
 			}
 			v46 := make([]*Username, l46)
 			for i := int32(0); i < l46; i++ {
@@ -42392,7 +42486,8 @@ func (m *TLChannel) Decode(dBuf *DecodeBuf) error {
 			}
 			l44 := dBuf.Int()
 			if l44 < 0 || l44 > maxVectorLen || !dBuf.vectorFits(l44) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l44)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l44)
+				return dBuf.err
 			}
 			v44 := make([]*RestrictionReason, l44)
 			for i := int32(0); i < l44; i++ {
@@ -42428,7 +42523,8 @@ func (m *TLChannel) Decode(dBuf *DecodeBuf) error {
 			}
 			l46 := dBuf.Int()
 			if l46 < 0 || l46 > maxVectorLen || !dBuf.vectorFits(l46) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l46)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l46)
+				return dBuf.err
 			}
 			v46 := make([]*Username, l46)
 			for i := int32(0); i < l46; i++ {
@@ -42562,7 +42658,8 @@ func (m *TLChannel) Decode(dBuf *DecodeBuf) error {
 			}
 			l44 := dBuf.Int()
 			if l44 < 0 || l44 > maxVectorLen || !dBuf.vectorFits(l44) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l44)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l44)
+				return dBuf.err
 			}
 			v44 := make([]*RestrictionReason, l44)
 			for i := int32(0); i < l44; i++ {
@@ -42598,7 +42695,8 @@ func (m *TLChannel) Decode(dBuf *DecodeBuf) error {
 			}
 			l46 := dBuf.Int()
 			if l46 < 0 || l46 > maxVectorLen || !dBuf.vectorFits(l46) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l46)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l46)
+				return dBuf.err
 			}
 			v46 := make([]*Username, l46)
 			for i := int32(0); i < l46; i++ {
@@ -42728,7 +42826,8 @@ func (m *TLChannel) Decode(dBuf *DecodeBuf) error {
 			}
 			l44 := dBuf.Int()
 			if l44 < 0 || l44 > maxVectorLen || !dBuf.vectorFits(l44) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l44)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l44)
+				return dBuf.err
 			}
 			v44 := make([]*RestrictionReason, l44)
 			for i := int32(0); i < l44; i++ {
@@ -42764,7 +42863,8 @@ func (m *TLChannel) Decode(dBuf *DecodeBuf) error {
 			}
 			l46 := dBuf.Int()
 			if l46 < 0 || l46 > maxVectorLen || !dBuf.vectorFits(l46) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l46)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l46)
+				return dBuf.err
 			}
 			v46 := make([]*Username, l46)
 			for i := int32(0); i < l46; i++ {
@@ -42880,7 +42980,8 @@ func (m *TLChannel) Decode(dBuf *DecodeBuf) error {
 			}
 			l44 := dBuf.Int()
 			if l44 < 0 || l44 > maxVectorLen || !dBuf.vectorFits(l44) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l44)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l44)
+				return dBuf.err
 			}
 			v44 := make([]*RestrictionReason, l44)
 			for i := int32(0); i < l44; i++ {
@@ -42916,7 +43017,8 @@ func (m *TLChannel) Decode(dBuf *DecodeBuf) error {
 			}
 			l46 := dBuf.Int()
 			if l46 < 0 || l46 > maxVectorLen || !dBuf.vectorFits(l46) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l46)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l46)
+				return dBuf.err
 			}
 			v46 := make([]*Username, l46)
 			for i := int32(0); i < l46; i++ {
@@ -43035,7 +43137,8 @@ func (m *TLChannel) Decode(dBuf *DecodeBuf) error {
 			}
 			l44 := dBuf.Int()
 			if l44 < 0 || l44 > maxVectorLen || !dBuf.vectorFits(l44) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l44)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l44)
+				return dBuf.err
 			}
 			v44 := make([]*RestrictionReason, l44)
 			for i := int32(0); i < l44; i++ {
@@ -43071,7 +43174,8 @@ func (m *TLChannel) Decode(dBuf *DecodeBuf) error {
 			}
 			l46 := dBuf.Int()
 			if l46 < 0 || l46 > maxVectorLen || !dBuf.vectorFits(l46) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l46)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l46)
+				return dBuf.err
 			}
 			v46 := make([]*Username, l46)
 			for i := int32(0); i < l46; i++ {
@@ -43173,7 +43277,8 @@ func (m *TLChannel) Decode(dBuf *DecodeBuf) error {
 			}
 			l44 := dBuf.Int()
 			if l44 < 0 || l44 > maxVectorLen || !dBuf.vectorFits(l44) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l44)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l44)
+				return dBuf.err
 			}
 			v44 := make([]*RestrictionReason, l44)
 			for i := int32(0); i < l44; i++ {
@@ -43209,7 +43314,8 @@ func (m *TLChannel) Decode(dBuf *DecodeBuf) error {
 			}
 			l46 := dBuf.Int()
 			if l46 < 0 || l46 > maxVectorLen || !dBuf.vectorFits(l46) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l46)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l46)
+				return dBuf.err
 			}
 			v46 := make([]*Username, l46)
 			for i := int32(0); i < l46; i++ {
@@ -43302,7 +43408,8 @@ func (m *TLChannel) Decode(dBuf *DecodeBuf) error {
 			}
 			l44 := dBuf.Int()
 			if l44 < 0 || l44 > maxVectorLen || !dBuf.vectorFits(l44) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l44)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l44)
+				return dBuf.err
 			}
 			v44 := make([]*RestrictionReason, l44)
 			for i := int32(0); i < l44; i++ {
@@ -45167,7 +45274,8 @@ func (m *TLChatFull) Decode(dBuf *DecodeBuf) error {
 			}
 			l11 := dBuf.Int()
 			if l11 < 0 || l11 > maxVectorLen || !dBuf.vectorFits(l11) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l11)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l11)
+				return dBuf.err
 			}
 			v11 := make([]*BotInfo, l11)
 			for i := int32(0); i < l11; i++ {
@@ -45261,7 +45369,8 @@ func (m *TLChatFull) Decode(dBuf *DecodeBuf) error {
 			}
 			l11 := dBuf.Int()
 			if l11 < 0 || l11 > maxVectorLen || !dBuf.vectorFits(l11) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l11)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l11)
+				return dBuf.err
 			}
 			v11 := make([]*BotInfo, l11)
 			for i := int32(0); i < l11; i++ {
@@ -45348,7 +45457,8 @@ func (m *TLChatFull) Decode(dBuf *DecodeBuf) error {
 			}
 			l11 := dBuf.Int()
 			if l11 < 0 || l11 > maxVectorLen || !dBuf.vectorFits(l11) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l11)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l11)
+				return dBuf.err
 			}
 			v11 := make([]*BotInfo, l11)
 			for i := int32(0); i < l11; i++ {
@@ -49986,7 +50096,8 @@ func (m *TLChannelFull) Decode(dBuf *DecodeBuf) error {
 		}
 		l11 := dBuf.Int()
 		if l11 < 0 || l11 > maxVectorLen || !dBuf.vectorFits(l11) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l11)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l11)
+			return dBuf.err
 		}
 		v11 := make([]*BotInfo, l11)
 		for i := int32(0); i < l11; i++ {
@@ -50252,7 +50363,8 @@ func (m *TLChannelFull) Decode(dBuf *DecodeBuf) error {
 		}
 		l11 := dBuf.Int()
 		if l11 < 0 || l11 > maxVectorLen || !dBuf.vectorFits(l11) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l11)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l11)
+			return dBuf.err
 		}
 		v11 := make([]*BotInfo, l11)
 		for i := int32(0); i < l11; i++ {
@@ -50510,7 +50622,8 @@ func (m *TLChannelFull) Decode(dBuf *DecodeBuf) error {
 		}
 		l11 := dBuf.Int()
 		if l11 < 0 || l11 > maxVectorLen || !dBuf.vectorFits(l11) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l11)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l11)
+			return dBuf.err
 		}
 		v11 := make([]*BotInfo, l11)
 		for i := int32(0); i < l11; i++ {
@@ -50764,7 +50877,8 @@ func (m *TLChannelFull) Decode(dBuf *DecodeBuf) error {
 		}
 		l11 := dBuf.Int()
 		if l11 < 0 || l11 > maxVectorLen || !dBuf.vectorFits(l11) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l11)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l11)
+			return dBuf.err
 		}
 		v11 := make([]*BotInfo, l11)
 		for i := int32(0); i < l11; i++ {
@@ -51013,7 +51127,8 @@ func (m *TLChannelFull) Decode(dBuf *DecodeBuf) error {
 		}
 		l11 := dBuf.Int()
 		if l11 < 0 || l11 > maxVectorLen || !dBuf.vectorFits(l11) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l11)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l11)
+			return dBuf.err
 		}
 		v11 := make([]*BotInfo, l11)
 		for i := int32(0); i < l11; i++ {
@@ -51252,7 +51367,8 @@ func (m *TLChannelFull) Decode(dBuf *DecodeBuf) error {
 		}
 		l11 := dBuf.Int()
 		if l11 < 0 || l11 > maxVectorLen || !dBuf.vectorFits(l11) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l11)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l11)
+			return dBuf.err
 		}
 		v11 := make([]*BotInfo, l11)
 		for i := int32(0); i < l11; i++ {
@@ -51487,7 +51603,8 @@ func (m *TLChannelFull) Decode(dBuf *DecodeBuf) error {
 		}
 		l11 := dBuf.Int()
 		if l11 < 0 || l11 > maxVectorLen || !dBuf.vectorFits(l11) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l11)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l11)
+			return dBuf.err
 		}
 		v11 := make([]*BotInfo, l11)
 		for i := int32(0); i < l11; i++ {
@@ -51708,7 +51825,8 @@ func (m *TLChannelFull) Decode(dBuf *DecodeBuf) error {
 		}
 		l11 := dBuf.Int()
 		if l11 < 0 || l11 > maxVectorLen || !dBuf.vectorFits(l11) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l11)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l11)
+			return dBuf.err
 		}
 		v11 := make([]*BotInfo, l11)
 		for i := int32(0); i < l11; i++ {
@@ -51919,7 +52037,8 @@ func (m *TLChannelFull) Decode(dBuf *DecodeBuf) error {
 		}
 		l11 := dBuf.Int()
 		if l11 < 0 || l11 > maxVectorLen || !dBuf.vectorFits(l11) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l11)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l11)
+			return dBuf.err
 		}
 		v11 := make([]*BotInfo, l11)
 		for i := int32(0); i < l11; i++ {
@@ -52117,7 +52236,8 @@ func (m *TLChannelFull) Decode(dBuf *DecodeBuf) error {
 		}
 		l11 := dBuf.Int()
 		if l11 < 0 || l11 > maxVectorLen || !dBuf.vectorFits(l11) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l11)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l11)
+			return dBuf.err
 		}
 		v11 := make([]*BotInfo, l11)
 		for i := int32(0); i < l11; i++ {
@@ -52304,7 +52424,8 @@ func (m *TLChannelFull) Decode(dBuf *DecodeBuf) error {
 		}
 		l11 := dBuf.Int()
 		if l11 < 0 || l11 > maxVectorLen || !dBuf.vectorFits(l11) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l11)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l11)
+			return dBuf.err
 		}
 		v11 := make([]*BotInfo, l11)
 		for i := int32(0); i < l11; i++ {
@@ -52477,7 +52598,8 @@ func (m *TLChannelFull) Decode(dBuf *DecodeBuf) error {
 		}
 		l11 := dBuf.Int()
 		if l11 < 0 || l11 > maxVectorLen || !dBuf.vectorFits(l11) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l11)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l11)
+			return dBuf.err
 		}
 		v11 := make([]*BotInfo, l11)
 		for i := int32(0); i < l11; i++ {
@@ -52643,7 +52765,8 @@ func (m *TLChannelFull) Decode(dBuf *DecodeBuf) error {
 		}
 		l11 := dBuf.Int()
 		if l11 < 0 || l11 > maxVectorLen || !dBuf.vectorFits(l11) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l11)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l11)
+			return dBuf.err
 		}
 		v11 := make([]*BotInfo, l11)
 		for i := int32(0); i < l11; i++ {
@@ -52882,7 +53005,8 @@ func (m *TLCommunityFull) Decode(dBuf *DecodeBuf) error {
 		}
 		l72 := dBuf.Int()
 		if l72 < 0 || l72 > maxVectorLen || !dBuf.vectorFits(l72) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l72)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l72)
+			return dBuf.err
 		}
 		v72 := make([]*CommunityPeer, l72)
 		for i := int32(0); i < l72; i++ {
@@ -53557,7 +53681,8 @@ func (m *TLChatInvite) Decode(dBuf *DecodeBuf) error {
 			}
 			l15 := dBuf.Int()
 			if l15 < 0 || l15 > maxVectorLen || !dBuf.vectorFits(l15) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l15)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l15)
+				return dBuf.err
 			}
 			v15 := make([]*User, l15)
 			for i := int32(0); i < l15; i++ {
@@ -53630,7 +53755,8 @@ func (m *TLChatInvite) Decode(dBuf *DecodeBuf) error {
 			}
 			l15 := dBuf.Int()
 			if l15 < 0 || l15 > maxVectorLen || !dBuf.vectorFits(l15) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l15)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l15)
+				return dBuf.err
 			}
 			v15 := make([]*User, l15)
 			for i := int32(0); i < l15; i++ {
@@ -53695,7 +53821,8 @@ func (m *TLChatInvite) Decode(dBuf *DecodeBuf) error {
 			}
 			l15 := dBuf.Int()
 			if l15 < 0 || l15 > maxVectorLen || !dBuf.vectorFits(l15) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l15)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l15)
+				return dBuf.err
 			}
 			v15 := make([]*User, l15)
 			for i := int32(0); i < l15; i++ {
@@ -53751,7 +53878,8 @@ func (m *TLChatInvite) Decode(dBuf *DecodeBuf) error {
 			}
 			l15 := dBuf.Int()
 			if l15 < 0 || l15 > maxVectorLen || !dBuf.vectorFits(l15) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l15)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l15)
+				return dBuf.err
 			}
 			v15 := make([]*User, l15)
 			for i := int32(0); i < l15; i++ {
@@ -54773,7 +54901,8 @@ func (m *TLChatParticipants) Decode(dBuf *DecodeBuf) error {
 		}
 		l3 := dBuf.Int()
 		if l3 < 0 || l3 > maxVectorLen || !dBuf.vectorFits(l3) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l3)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l3)
+			return dBuf.err
 		}
 		v3 := make([]*ChatParticipant, l3)
 		for i := int32(0); i < l3; i++ {
@@ -55303,7 +55432,8 @@ func (m *TLChatReactionsSome) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*Reaction, l2)
 		for i := int32(0); i < l2; i++ {
@@ -55530,7 +55660,8 @@ func (m *TLChatThemeUniqueGift) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*ThemeSettings, l2)
 		for i := int32(0); i < l2; i++ {
@@ -55758,7 +55889,8 @@ func (m *TLChatlistsChatlistInviteAlready) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*Peer, l1)
 		for i := int32(0); i < l1; i++ {
@@ -55774,7 +55906,8 @@ func (m *TLChatlistsChatlistInviteAlready) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*Peer, l2)
 		for i := int32(0); i < l2; i++ {
@@ -55790,7 +55923,8 @@ func (m *TLChatlistsChatlistInviteAlready) Decode(dBuf *DecodeBuf) error {
 		}
 		l3 := dBuf.Int()
 		if l3 < 0 || l3 > maxVectorLen || !dBuf.vectorFits(l3) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l3)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l3)
+			return dBuf.err
 		}
 		v3 := make([]*Chat, l3)
 		for i := int32(0); i < l3; i++ {
@@ -55806,7 +55940,8 @@ func (m *TLChatlistsChatlistInviteAlready) Decode(dBuf *DecodeBuf) error {
 		}
 		l4 := dBuf.Int()
 		if l4 < 0 || l4 > maxVectorLen || !dBuf.vectorFits(l4) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l4)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l4)
+			return dBuf.err
 		}
 		v4 := make([]*User, l4)
 		for i := int32(0); i < l4; i++ {
@@ -56062,7 +56197,8 @@ func (m *TLChatlistsChatlistInvite) Decode(dBuf *DecodeBuf) error {
 		}
 		l9 := dBuf.Int()
 		if l9 < 0 || l9 > maxVectorLen || !dBuf.vectorFits(l9) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l9)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l9)
+			return dBuf.err
 		}
 		v9 := make([]*Peer, l9)
 		for i := int32(0); i < l9; i++ {
@@ -56078,7 +56214,8 @@ func (m *TLChatlistsChatlistInvite) Decode(dBuf *DecodeBuf) error {
 		}
 		l3 := dBuf.Int()
 		if l3 < 0 || l3 > maxVectorLen || !dBuf.vectorFits(l3) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l3)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l3)
+			return dBuf.err
 		}
 		v3 := make([]*Chat, l3)
 		for i := int32(0); i < l3; i++ {
@@ -56094,7 +56231,8 @@ func (m *TLChatlistsChatlistInvite) Decode(dBuf *DecodeBuf) error {
 		}
 		l4 := dBuf.Int()
 		if l4 < 0 || l4 > maxVectorLen || !dBuf.vectorFits(l4) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l4)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l4)
+			return dBuf.err
 		}
 		v4 := make([]*User, l4)
 		for i := int32(0); i < l4; i++ {
@@ -56119,7 +56257,8 @@ func (m *TLChatlistsChatlistInvite) Decode(dBuf *DecodeBuf) error {
 		}
 		l9 := dBuf.Int()
 		if l9 < 0 || l9 > maxVectorLen || !dBuf.vectorFits(l9) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l9)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l9)
+			return dBuf.err
 		}
 		v9 := make([]*Peer, l9)
 		for i := int32(0); i < l9; i++ {
@@ -56135,7 +56274,8 @@ func (m *TLChatlistsChatlistInvite) Decode(dBuf *DecodeBuf) error {
 		}
 		l3 := dBuf.Int()
 		if l3 < 0 || l3 > maxVectorLen || !dBuf.vectorFits(l3) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l3)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l3)
+			return dBuf.err
 		}
 		v3 := make([]*Chat, l3)
 		for i := int32(0); i < l3; i++ {
@@ -56151,7 +56291,8 @@ func (m *TLChatlistsChatlistInvite) Decode(dBuf *DecodeBuf) error {
 		}
 		l4 := dBuf.Int()
 		if l4 < 0 || l4 > maxVectorLen || !dBuf.vectorFits(l4) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l4)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l4)
+			return dBuf.err
 		}
 		v4 := make([]*User, l4)
 		for i := int32(0); i < l4; i++ {
@@ -56332,7 +56473,8 @@ func (m *TLChatlistsChatlistUpdates) Decode(dBuf *DecodeBuf) error {
 		}
 		l0 := dBuf.Int()
 		if l0 < 0 || l0 > maxVectorLen || !dBuf.vectorFits(l0) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l0)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l0)
+			return dBuf.err
 		}
 		v0 := make([]*Peer, l0)
 		for i := int32(0); i < l0; i++ {
@@ -56348,7 +56490,8 @@ func (m *TLChatlistsChatlistUpdates) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*Chat, l1)
 		for i := int32(0); i < l1; i++ {
@@ -56364,7 +56507,8 @@ func (m *TLChatlistsChatlistUpdates) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*User, l2)
 		for i := int32(0); i < l2; i++ {
@@ -56670,7 +56814,8 @@ func (m *TLChatlistsExportedInvites) Decode(dBuf *DecodeBuf) error {
 		}
 		l0 := dBuf.Int()
 		if l0 < 0 || l0 > maxVectorLen || !dBuf.vectorFits(l0) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l0)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l0)
+			return dBuf.err
 		}
 		v0 := make([]*ExportedChatlistInvite, l0)
 		for i := int32(0); i < l0; i++ {
@@ -56686,7 +56831,8 @@ func (m *TLChatlistsExportedInvites) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*Chat, l1)
 		for i := int32(0); i < l1; i++ {
@@ -56702,7 +56848,8 @@ func (m *TLChatlistsExportedInvites) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*User, l2)
 		for i := int32(0); i < l2; i++ {
@@ -57154,7 +57301,8 @@ func (m *TLCommunitiesParticipantJoinedChats) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*Chat, l2)
 		for i := int32(0); i < l2; i++ {
@@ -57170,7 +57318,8 @@ func (m *TLCommunitiesParticipantJoinedChats) Decode(dBuf *DecodeBuf) error {
 		}
 		l3 := dBuf.Int()
 		if l3 < 0 || l3 > maxVectorLen || !dBuf.vectorFits(l3) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l3)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l3)
+			return dBuf.err
 		}
 		v3 := make([]*User, l3)
 		for i := int32(0); i < l3; i++ {
@@ -57387,7 +57536,8 @@ func (m *TLCommunitiesPeerLinkRequests) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*CommunityPeerRequest, l2)
 		for i := int32(0); i < l2; i++ {
@@ -57407,7 +57557,8 @@ func (m *TLCommunitiesPeerLinkRequests) Decode(dBuf *DecodeBuf) error {
 		}
 		l4 := dBuf.Int()
 		if l4 < 0 || l4 > maxVectorLen || !dBuf.vectorFits(l4) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l4)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l4)
+			return dBuf.err
 		}
 		v4 := make([]*Chat, l4)
 		for i := int32(0); i < l4; i++ {
@@ -57423,7 +57574,8 @@ func (m *TLCommunitiesPeerLinkRequests) Decode(dBuf *DecodeBuf) error {
 		}
 		l5 := dBuf.Int()
 		if l5 < 0 || l5 > maxVectorLen || !dBuf.vectorFits(l5) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l5)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l5)
+			return dBuf.err
 		}
 		v5 := make([]*User, l5)
 		for i := int32(0); i < l5; i++ {
@@ -58529,7 +58681,8 @@ func (m *TLConfig) Decode(dBuf *DecodeBuf) error {
 		}
 		l11 := dBuf.Int()
 		if l11 < 0 || l11 > maxVectorLen || !dBuf.vectorFits(l11) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l11)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l11)
+			return dBuf.err
 		}
 		v11 := make([]*DcOption, l11)
 		for i := int32(0); i < l11; i++ {
@@ -58652,7 +58805,8 @@ func (m *TLConfig) Decode(dBuf *DecodeBuf) error {
 		}
 		l11 := dBuf.Int()
 		if l11 < 0 || l11 > maxVectorLen || !dBuf.vectorFits(l11) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l11)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l11)
+			return dBuf.err
 		}
 		v11 := make([]*DcOption, l11)
 		for i := int32(0); i < l11; i++ {
@@ -58775,7 +58929,8 @@ func (m *TLConfig) Decode(dBuf *DecodeBuf) error {
 		}
 		l11 := dBuf.Int()
 		if l11 < 0 || l11 > maxVectorLen || !dBuf.vectorFits(l11) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l11)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l11)
+			return dBuf.err
 		}
 		v11 := make([]*DcOption, l11)
 		for i := int32(0); i < l11; i++ {
@@ -60082,7 +60237,8 @@ func (m *TLContactsBlocked) Decode(dBuf *DecodeBuf) error {
 		}
 		l0 := dBuf.Int()
 		if l0 < 0 || l0 > maxVectorLen || !dBuf.vectorFits(l0) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l0)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l0)
+			return dBuf.err
 		}
 		v0 := make([]*PeerBlocked, l0)
 		for i := int32(0); i < l0; i++ {
@@ -60098,7 +60254,8 @@ func (m *TLContactsBlocked) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*Chat, l1)
 		for i := int32(0); i < l1; i++ {
@@ -60114,7 +60271,8 @@ func (m *TLContactsBlocked) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*User, l2)
 		for i := int32(0); i < l2; i++ {
@@ -60248,7 +60406,8 @@ func (m *TLContactsBlockedSlice) Decode(dBuf *DecodeBuf) error {
 		}
 		l0 := dBuf.Int()
 		if l0 < 0 || l0 > maxVectorLen || !dBuf.vectorFits(l0) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l0)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l0)
+			return dBuf.err
 		}
 		v0 := make([]*PeerBlocked, l0)
 		for i := int32(0); i < l0; i++ {
@@ -60264,7 +60423,8 @@ func (m *TLContactsBlockedSlice) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*Chat, l1)
 		for i := int32(0); i < l1; i++ {
@@ -60280,7 +60440,8 @@ func (m *TLContactsBlockedSlice) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*User, l2)
 		for i := int32(0); i < l2; i++ {
@@ -60441,7 +60602,8 @@ func (m *TLContactsContactBirthdays) Decode(dBuf *DecodeBuf) error {
 		}
 		l0 := dBuf.Int()
 		if l0 < 0 || l0 > maxVectorLen || !dBuf.vectorFits(l0) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l0)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l0)
+			return dBuf.err
 		}
 		v0 := make([]*ContactBirthday, l0)
 		for i := int32(0); i < l0; i++ {
@@ -60457,7 +60619,8 @@ func (m *TLContactsContactBirthdays) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*User, l1)
 		for i := int32(0); i < l1; i++ {
@@ -60693,7 +60856,8 @@ func (m *TLContactsContacts) Decode(dBuf *DecodeBuf) error {
 		}
 		l0 := dBuf.Int()
 		if l0 < 0 || l0 > maxVectorLen || !dBuf.vectorFits(l0) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l0)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l0)
+			return dBuf.err
 		}
 		v0 := make([]*Contact, l0)
 		for i := int32(0); i < l0; i++ {
@@ -60710,7 +60874,8 @@ func (m *TLContactsContacts) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*User, l2)
 		for i := int32(0); i < l2; i++ {
@@ -60911,7 +61076,8 @@ func (m *TLContactsFound) Decode(dBuf *DecodeBuf) error {
 		}
 		l0 := dBuf.Int()
 		if l0 < 0 || l0 > maxVectorLen || !dBuf.vectorFits(l0) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l0)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l0)
+			return dBuf.err
 		}
 		v0 := make([]*Peer, l0)
 		for i := int32(0); i < l0; i++ {
@@ -60927,7 +61093,8 @@ func (m *TLContactsFound) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*Peer, l1)
 		for i := int32(0); i < l1; i++ {
@@ -60943,7 +61110,8 @@ func (m *TLContactsFound) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*Chat, l2)
 		for i := int32(0); i < l2; i++ {
@@ -60959,7 +61127,8 @@ func (m *TLContactsFound) Decode(dBuf *DecodeBuf) error {
 		}
 		l3 := dBuf.Int()
 		if l3 < 0 || l3 > maxVectorLen || !dBuf.vectorFits(l3) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l3)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l3)
+			return dBuf.err
 		}
 		v3 := make([]*User, l3)
 		for i := int32(0); i < l3; i++ {
@@ -61149,7 +61318,8 @@ func (m *TLContactsImportedContacts) Decode(dBuf *DecodeBuf) error {
 		}
 		l0 := dBuf.Int()
 		if l0 < 0 || l0 > maxVectorLen || !dBuf.vectorFits(l0) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l0)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l0)
+			return dBuf.err
 		}
 		v0 := make([]*ImportedContact, l0)
 		for i := int32(0); i < l0; i++ {
@@ -61165,7 +61335,8 @@ func (m *TLContactsImportedContacts) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*PopularContact, l1)
 		for i := int32(0); i < l1; i++ {
@@ -61183,7 +61354,8 @@ func (m *TLContactsImportedContacts) Decode(dBuf *DecodeBuf) error {
 		}
 		l3 := dBuf.Int()
 		if l3 < 0 || l3 > maxVectorLen || !dBuf.vectorFits(l3) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l3)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l3)
+			return dBuf.err
 		}
 		v3 := make([]*User, l3)
 		for i := int32(0); i < l3; i++ {
@@ -61354,7 +61526,8 @@ func (m *TLContactsResolvedPeer) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*Chat, l1)
 		for i := int32(0); i < l1; i++ {
@@ -61370,7 +61543,8 @@ func (m *TLContactsResolvedPeer) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*User, l2)
 		for i := int32(0); i < l2; i++ {
@@ -61621,7 +61795,8 @@ func (m *TLContactsSponsoredPeers) Decode(dBuf *DecodeBuf) error {
 		}
 		l0 := dBuf.Int()
 		if l0 < 0 || l0 > maxVectorLen || !dBuf.vectorFits(l0) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l0)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l0)
+			return dBuf.err
 		}
 		v0 := make([]*SponsoredPeer, l0)
 		for i := int32(0); i < l0; i++ {
@@ -61637,7 +61812,8 @@ func (m *TLContactsSponsoredPeers) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*Chat, l1)
 		for i := int32(0); i < l1; i++ {
@@ -61653,7 +61829,8 @@ func (m *TLContactsSponsoredPeers) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*User, l2)
 		for i := int32(0); i < l2; i++ {
@@ -61922,7 +62099,8 @@ func (m *TLContactsTopPeers) Decode(dBuf *DecodeBuf) error {
 		}
 		l0 := dBuf.Int()
 		if l0 < 0 || l0 > maxVectorLen || !dBuf.vectorFits(l0) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l0)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l0)
+			return dBuf.err
 		}
 		v0 := make([]*TopPeerCategoryPeers, l0)
 		for i := int32(0); i < l0; i++ {
@@ -61938,7 +62116,8 @@ func (m *TLContactsTopPeers) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*Chat, l1)
 		for i := int32(0); i < l1; i++ {
@@ -61954,7 +62133,8 @@ func (m *TLContactsTopPeers) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*User, l2)
 		for i := int32(0); i < l2; i++ {
@@ -63836,7 +64016,8 @@ func (m *TLDialogFilter) Decode(dBuf *DecodeBuf) error {
 		}
 		l14 := dBuf.Int()
 		if l14 < 0 || l14 > maxVectorLen || !dBuf.vectorFits(l14) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l14)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l14)
+			return dBuf.err
 		}
 		v14 := make([]*InputPeer, l14)
 		for i := int32(0); i < l14; i++ {
@@ -63852,7 +64033,8 @@ func (m *TLDialogFilter) Decode(dBuf *DecodeBuf) error {
 		}
 		l15 := dBuf.Int()
 		if l15 < 0 || l15 > maxVectorLen || !dBuf.vectorFits(l15) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l15)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l15)
+			return dBuf.err
 		}
 		v15 := make([]*InputPeer, l15)
 		for i := int32(0); i < l15; i++ {
@@ -63868,7 +64050,8 @@ func (m *TLDialogFilter) Decode(dBuf *DecodeBuf) error {
 		}
 		l16 := dBuf.Int()
 		if l16 < 0 || l16 > maxVectorLen || !dBuf.vectorFits(l16) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l16)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l16)
+			return dBuf.err
 		}
 		v16 := make([]*InputPeer, l16)
 		for i := int32(0); i < l16; i++ {
@@ -63922,7 +64105,8 @@ func (m *TLDialogFilter) Decode(dBuf *DecodeBuf) error {
 		}
 		l14 := dBuf.Int()
 		if l14 < 0 || l14 > maxVectorLen || !dBuf.vectorFits(l14) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l14)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l14)
+			return dBuf.err
 		}
 		v14 := make([]*InputPeer, l14)
 		for i := int32(0); i < l14; i++ {
@@ -63938,7 +64122,8 @@ func (m *TLDialogFilter) Decode(dBuf *DecodeBuf) error {
 		}
 		l15 := dBuf.Int()
 		if l15 < 0 || l15 > maxVectorLen || !dBuf.vectorFits(l15) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l15)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l15)
+			return dBuf.err
 		}
 		v15 := make([]*InputPeer, l15)
 		for i := int32(0); i < l15; i++ {
@@ -63954,7 +64139,8 @@ func (m *TLDialogFilter) Decode(dBuf *DecodeBuf) error {
 		}
 		l16 := dBuf.Int()
 		if l16 < 0 || l16 > maxVectorLen || !dBuf.vectorFits(l16) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l16)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l16)
+			return dBuf.err
 		}
 		v16 := make([]*InputPeer, l16)
 		for i := int32(0); i < l16; i++ {
@@ -64004,7 +64190,8 @@ func (m *TLDialogFilter) Decode(dBuf *DecodeBuf) error {
 		}
 		l14 := dBuf.Int()
 		if l14 < 0 || l14 > maxVectorLen || !dBuf.vectorFits(l14) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l14)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l14)
+			return dBuf.err
 		}
 		v14 := make([]*InputPeer, l14)
 		for i := int32(0); i < l14; i++ {
@@ -64020,7 +64207,8 @@ func (m *TLDialogFilter) Decode(dBuf *DecodeBuf) error {
 		}
 		l15 := dBuf.Int()
 		if l15 < 0 || l15 > maxVectorLen || !dBuf.vectorFits(l15) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l15)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l15)
+			return dBuf.err
 		}
 		v15 := make([]*InputPeer, l15)
 		for i := int32(0); i < l15; i++ {
@@ -64036,7 +64224,8 @@ func (m *TLDialogFilter) Decode(dBuf *DecodeBuf) error {
 		}
 		l16 := dBuf.Int()
 		if l16 < 0 || l16 > maxVectorLen || !dBuf.vectorFits(l16) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l16)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l16)
+			return dBuf.err
 		}
 		v16 := make([]*InputPeer, l16)
 		for i := int32(0); i < l16; i++ {
@@ -64409,7 +64598,8 @@ func (m *TLDialogFilterChatlist) Decode(dBuf *DecodeBuf) error {
 		}
 		l14 := dBuf.Int()
 		if l14 < 0 || l14 > maxVectorLen || !dBuf.vectorFits(l14) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l14)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l14)
+			return dBuf.err
 		}
 		v14 := make([]*InputPeer, l14)
 		for i := int32(0); i < l14; i++ {
@@ -64425,7 +64615,8 @@ func (m *TLDialogFilterChatlist) Decode(dBuf *DecodeBuf) error {
 		}
 		l15 := dBuf.Int()
 		if l15 < 0 || l15 > maxVectorLen || !dBuf.vectorFits(l15) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l15)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l15)
+			return dBuf.err
 		}
 		v15 := make([]*InputPeer, l15)
 		for i := int32(0); i < l15; i++ {
@@ -64458,7 +64649,8 @@ func (m *TLDialogFilterChatlist) Decode(dBuf *DecodeBuf) error {
 		}
 		l14 := dBuf.Int()
 		if l14 < 0 || l14 > maxVectorLen || !dBuf.vectorFits(l14) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l14)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l14)
+			return dBuf.err
 		}
 		v14 := make([]*InputPeer, l14)
 		for i := int32(0); i < l14; i++ {
@@ -64474,7 +64666,8 @@ func (m *TLDialogFilterChatlist) Decode(dBuf *DecodeBuf) error {
 		}
 		l15 := dBuf.Int()
 		if l15 < 0 || l15 > maxVectorLen || !dBuf.vectorFits(l15) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l15)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l15)
+			return dBuf.err
 		}
 		v15 := make([]*InputPeer, l15)
 		for i := int32(0); i < l15; i++ {
@@ -64503,7 +64696,8 @@ func (m *TLDialogFilterChatlist) Decode(dBuf *DecodeBuf) error {
 		}
 		l14 := dBuf.Int()
 		if l14 < 0 || l14 > maxVectorLen || !dBuf.vectorFits(l14) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l14)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l14)
+			return dBuf.err
 		}
 		v14 := make([]*InputPeer, l14)
 		for i := int32(0); i < l14; i++ {
@@ -64519,7 +64713,8 @@ func (m *TLDialogFilterChatlist) Decode(dBuf *DecodeBuf) error {
 		}
 		l15 := dBuf.Int()
 		if l15 < 0 || l15 > maxVectorLen || !dBuf.vectorFits(l15) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l15)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l15)
+			return dBuf.err
 		}
 		v15 := make([]*InputPeer, l15)
 		for i := int32(0); i < l15; i++ {
@@ -65492,7 +65687,8 @@ func (m *TLDocument) Decode(dBuf *DecodeBuf) error {
 			}
 			l7 := dBuf.Int()
 			if l7 < 0 || l7 > maxVectorLen || !dBuf.vectorFits(l7) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l7)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l7)
+				return dBuf.err
 			}
 			v7 := make([]*PhotoSize, l7)
 			for i := int32(0); i < l7; i++ {
@@ -65509,7 +65705,8 @@ func (m *TLDocument) Decode(dBuf *DecodeBuf) error {
 			}
 			l8 := dBuf.Int()
 			if l8 < 0 || l8 > maxVectorLen || !dBuf.vectorFits(l8) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l8)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l8)
+				return dBuf.err
 			}
 			v8 := make([]*VideoSize, l8)
 			for i := int32(0); i < l8; i++ {
@@ -65526,7 +65723,8 @@ func (m *TLDocument) Decode(dBuf *DecodeBuf) error {
 		}
 		l10 := dBuf.Int()
 		if l10 < 0 || l10 > maxVectorLen || !dBuf.vectorFits(l10) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l10)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l10)
+			return dBuf.err
 		}
 		v10 := make([]*DocumentAttribute, l10)
 		for i := int32(0); i < l10; i++ {
@@ -65553,7 +65751,8 @@ func (m *TLDocument) Decode(dBuf *DecodeBuf) error {
 			}
 			l7 := dBuf.Int()
 			if l7 < 0 || l7 > maxVectorLen || !dBuf.vectorFits(l7) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l7)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l7)
+				return dBuf.err
 			}
 			v7 := make([]*PhotoSize, l7)
 			for i := int32(0); i < l7; i++ {
@@ -65570,7 +65769,8 @@ func (m *TLDocument) Decode(dBuf *DecodeBuf) error {
 			}
 			l8 := dBuf.Int()
 			if l8 < 0 || l8 > maxVectorLen || !dBuf.vectorFits(l8) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l8)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l8)
+				return dBuf.err
 			}
 			v8 := make([]*VideoSize, l8)
 			for i := int32(0); i < l8; i++ {
@@ -65587,7 +65787,8 @@ func (m *TLDocument) Decode(dBuf *DecodeBuf) error {
 		}
 		l10 := dBuf.Int()
 		if l10 < 0 || l10 > maxVectorLen || !dBuf.vectorFits(l10) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l10)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l10)
+			return dBuf.err
 		}
 		v10 := make([]*DocumentAttribute, l10)
 		for i := int32(0); i < l10; i++ {
@@ -67369,7 +67570,8 @@ func (m *TLDraftMessage) Decode(dBuf *DecodeBuf) error {
 			}
 			l6 := dBuf.Int()
 			if l6 < 0 || l6 > maxVectorLen || !dBuf.vectorFits(l6) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l6)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l6)
+				return dBuf.err
 			}
 			v6 := make([]*MessageEntity, l6)
 			for i := int32(0); i < l6; i++ {
@@ -67422,7 +67624,8 @@ func (m *TLDraftMessage) Decode(dBuf *DecodeBuf) error {
 			}
 			l6 := dBuf.Int()
 			if l6 < 0 || l6 > maxVectorLen || !dBuf.vectorFits(l6) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l6)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l6)
+				return dBuf.err
 			}
 			v6 := make([]*MessageEntity, l6)
 			for i := int32(0); i < l6; i++ {
@@ -67470,7 +67673,8 @@ func (m *TLDraftMessage) Decode(dBuf *DecodeBuf) error {
 			}
 			l6 := dBuf.Int()
 			if l6 < 0 || l6 > maxVectorLen || !dBuf.vectorFits(l6) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l6)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l6)
+				return dBuf.err
 			}
 			v6 := make([]*MessageEntity, l6)
 			for i := int32(0); i < l6; i++ {
@@ -67513,7 +67717,8 @@ func (m *TLDraftMessage) Decode(dBuf *DecodeBuf) error {
 			}
 			l6 := dBuf.Int()
 			if l6 < 0 || l6 > maxVectorLen || !dBuf.vectorFits(l6) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l6)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l6)
+				return dBuf.err
 			}
 			v6 := make([]*MessageEntity, l6)
 			for i := int32(0); i < l6; i++ {
@@ -67548,7 +67753,8 @@ func (m *TLDraftMessage) Decode(dBuf *DecodeBuf) error {
 			}
 			l6 := dBuf.Int()
 			if l6 < 0 || l6 > maxVectorLen || !dBuf.vectorFits(l6) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l6)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l6)
+				return dBuf.err
 			}
 			v6 := make([]*MessageEntity, l6)
 			for i := int32(0); i < l6; i++ {
@@ -68722,7 +68928,8 @@ func (m *TLEmojiKeywordsDifference) Decode(dBuf *DecodeBuf) error {
 		}
 		l3 := dBuf.Int()
 		if l3 < 0 || l3 > maxVectorLen || !dBuf.vectorFits(l3) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l3)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l3)
+			return dBuf.err
 		}
 		v3 := make([]*EmojiKeyword, l3)
 		for i := int32(0); i < l3; i++ {
@@ -71074,7 +71281,8 @@ func (m *TLEphemeralMessage) Decode(dBuf *DecodeBuf) error {
 			}
 			l12 := dBuf.Int()
 			if l12 < 0 || l12 > maxVectorLen || !dBuf.vectorFits(l12) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l12)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l12)
+				return dBuf.err
 			}
 			v12 := make([]*MessageEntity, l12)
 			for i := int32(0); i < l12; i++ {
@@ -71143,7 +71351,8 @@ func (m *TLEphemeralMessage) Decode(dBuf *DecodeBuf) error {
 			}
 			l12 := dBuf.Int()
 			if l12 < 0 || l12 > maxVectorLen || !dBuf.vectorFits(l12) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l12)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l12)
+				return dBuf.err
 			}
 			v12 := make([]*MessageEntity, l12)
 			for i := int32(0); i < l12; i++ {
@@ -71375,7 +71584,8 @@ func (m *TLEphemeralWelcomeMessages) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*EphemeralMessage, l1)
 		for i := int32(0); i < l1; i++ {
@@ -72122,7 +72332,8 @@ func (m *TLExportedChatlistInvite) Decode(dBuf *DecodeBuf) error {
 		}
 		l3 := dBuf.Int()
 		if l3 < 0 || l3 > maxVectorLen || !dBuf.vectorFits(l3) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l3)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l3)
+			return dBuf.err
 		}
 		v3 := make([]*Peer, l3)
 		for i := int32(0); i < l3; i++ {
@@ -76938,7 +77149,8 @@ func (m *TLGroupCallParticipantVideo) Decode(dBuf *DecodeBuf) error {
 		}
 		l3 := dBuf.Int()
 		if l3 < 0 || l3 > maxVectorLen || !dBuf.vectorFits(l3) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l3)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l3)
+			return dBuf.err
 		}
 		v3 := make([]*GroupCallParticipantVideoSourceGroup, l3)
 		for i := int32(0); i < l3; i++ {
@@ -77601,7 +77813,8 @@ func (m *TLHelpAppUpdate) Decode(dBuf *DecodeBuf) error {
 		}
 		l5 := dBuf.Int()
 		if l5 < 0 || l5 > maxVectorLen || !dBuf.vectorFits(l5) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l5)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l5)
+			return dBuf.err
 		}
 		v5 := make([]*MessageEntity, l5)
 		for i := int32(0); i < l5; i++ {
@@ -77883,7 +78096,8 @@ func (m *TLHelpCountriesList) Decode(dBuf *DecodeBuf) error {
 		}
 		l0 := dBuf.Int()
 		if l0 < 0 || l0 > maxVectorLen || !dBuf.vectorFits(l0) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l0)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l0)
+			return dBuf.err
 		}
 		v0 := make([]*Help_Country, l0)
 		for i := int32(0); i < l0; i++ {
@@ -78073,7 +78287,8 @@ func (m *TLHelpCountry) Decode(dBuf *DecodeBuf) error {
 		}
 		l5 := dBuf.Int()
 		if l5 < 0 || l5 > maxVectorLen || !dBuf.vectorFits(l5) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l5)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l5)
+			return dBuf.err
 		}
 		v5 := make([]*Help_CountryCode, l5)
 		for i := int32(0); i < l5; i++ {
@@ -78468,7 +78683,8 @@ func (m *TLHelpDeepLinkInfo) Decode(dBuf *DecodeBuf) error {
 			}
 			l3 := dBuf.Int()
 			if l3 < 0 || l3 > maxVectorLen || !dBuf.vectorFits(l3) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l3)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l3)
+				return dBuf.err
 			}
 			v3 := make([]*MessageEntity, l3)
 			for i := int32(0); i < l3; i++ {
@@ -79510,7 +79726,8 @@ func (m *TLHelpPeerColors) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*Help_PeerColorOption, l1)
 		for i := int32(0); i < l1; i++ {
@@ -79797,7 +80014,8 @@ func (m *TLHelpPremiumPromo) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*MessageEntity, l1)
 		for i := int32(0); i < l1; i++ {
@@ -79815,7 +80033,8 @@ func (m *TLHelpPremiumPromo) Decode(dBuf *DecodeBuf) error {
 		}
 		l3 := dBuf.Int()
 		if l3 < 0 || l3 > maxVectorLen || !dBuf.vectorFits(l3) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l3)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l3)
+			return dBuf.err
 		}
 		v3 := make([]*Document, l3)
 		for i := int32(0); i < l3; i++ {
@@ -79831,7 +80050,8 @@ func (m *TLHelpPremiumPromo) Decode(dBuf *DecodeBuf) error {
 		}
 		l4 := dBuf.Int()
 		if l4 < 0 || l4 > maxVectorLen || !dBuf.vectorFits(l4) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l4)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l4)
+			return dBuf.err
 		}
 		v4 := make([]*PremiumSubscriptionOption, l4)
 		for i := int32(0); i < l4; i++ {
@@ -79847,7 +80067,8 @@ func (m *TLHelpPremiumPromo) Decode(dBuf *DecodeBuf) error {
 		}
 		l5 := dBuf.Int()
 		if l5 < 0 || l5 > maxVectorLen || !dBuf.vectorFits(l5) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l5)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l5)
+			return dBuf.err
 		}
 		v5 := make([]*User, l5)
 		for i := int32(0); i < l5; i++ {
@@ -79866,7 +80087,8 @@ func (m *TLHelpPremiumPromo) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*MessageEntity, l1)
 		for i := int32(0); i < l1; i++ {
@@ -79884,7 +80106,8 @@ func (m *TLHelpPremiumPromo) Decode(dBuf *DecodeBuf) error {
 		}
 		l3 := dBuf.Int()
 		if l3 < 0 || l3 > maxVectorLen || !dBuf.vectorFits(l3) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l3)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l3)
+			return dBuf.err
 		}
 		v3 := make([]*Document, l3)
 		for i := int32(0); i < l3; i++ {
@@ -79902,7 +80125,8 @@ func (m *TLHelpPremiumPromo) Decode(dBuf *DecodeBuf) error {
 		}
 		l5 := dBuf.Int()
 		if l5 < 0 || l5 > maxVectorLen || !dBuf.vectorFits(l5) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l5)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l5)
+			return dBuf.err
 		}
 		v5 := make([]*User, l5)
 		for i := int32(0); i < l5; i++ {
@@ -80318,7 +80542,8 @@ func (m *TLHelpPromoData) Decode(dBuf *DecodeBuf) error {
 		}
 		l9 := dBuf.Int()
 		if l9 < 0 || l9 > maxVectorLen || !dBuf.vectorFits(l9) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l9)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l9)
+			return dBuf.err
 		}
 		v9 := make([]*Chat, l9)
 		for i := int32(0); i < l9; i++ {
@@ -80334,7 +80559,8 @@ func (m *TLHelpPromoData) Decode(dBuf *DecodeBuf) error {
 		}
 		l10 := dBuf.Int()
 		if l10 < 0 || l10 > maxVectorLen || !dBuf.vectorFits(l10) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l10)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l10)
+			return dBuf.err
 		}
 		v10 := make([]*User, l10)
 		for i := int32(0); i < l10; i++ {
@@ -80363,7 +80589,8 @@ func (m *TLHelpPromoData) Decode(dBuf *DecodeBuf) error {
 		}
 		l9 := dBuf.Int()
 		if l9 < 0 || l9 > maxVectorLen || !dBuf.vectorFits(l9) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l9)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l9)
+			return dBuf.err
 		}
 		v9 := make([]*Chat, l9)
 		for i := int32(0); i < l9; i++ {
@@ -80379,7 +80606,8 @@ func (m *TLHelpPromoData) Decode(dBuf *DecodeBuf) error {
 		}
 		l10 := dBuf.Int()
 		if l10 < 0 || l10 > maxVectorLen || !dBuf.vectorFits(l10) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l10)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l10)
+			return dBuf.err
 		}
 		v10 := make([]*User, l10)
 		for i := int32(0); i < l10; i++ {
@@ -80568,7 +80796,8 @@ func (m *TLHelpRecentMeUrls) Decode(dBuf *DecodeBuf) error {
 		}
 		l0 := dBuf.Int()
 		if l0 < 0 || l0 > maxVectorLen || !dBuf.vectorFits(l0) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l0)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l0)
+			return dBuf.err
 		}
 		v0 := make([]*RecentMeUrl, l0)
 		for i := int32(0); i < l0; i++ {
@@ -80584,7 +80813,8 @@ func (m *TLHelpRecentMeUrls) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*Chat, l1)
 		for i := int32(0); i < l1; i++ {
@@ -80600,7 +80830,8 @@ func (m *TLHelpRecentMeUrls) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*User, l2)
 		for i := int32(0); i < l2; i++ {
@@ -81023,7 +81254,8 @@ func (m *TLHelpTermsOfService) Decode(dBuf *DecodeBuf) error {
 		}
 		l4 := dBuf.Int()
 		if l4 < 0 || l4 > maxVectorLen || !dBuf.vectorFits(l4) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l4)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l4)
+			return dBuf.err
 		}
 		v4 := make([]*MessageEntity, l4)
 		for i := int32(0); i < l4; i++ {
@@ -81443,7 +81675,8 @@ func (m *TLHelpTimezonesList) Decode(dBuf *DecodeBuf) error {
 		}
 		l0 := dBuf.Int()
 		if l0 < 0 || l0 > maxVectorLen || !dBuf.vectorFits(l0) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l0)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l0)
+			return dBuf.err
 		}
 		v0 := make([]*Timezone, l0)
 		for i := int32(0); i < l0; i++ {
@@ -81670,7 +81903,8 @@ func (m *TLHelpUserInfo) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*MessageEntity, l1)
 		for i := int32(0); i < l1; i++ {
@@ -82113,7 +82347,8 @@ func (m *TLImmutableChat) Decode(dBuf *DecodeBuf) error {
 			}
 			l17 := dBuf.Int()
 			if l17 < 0 || l17 > maxVectorLen || !dBuf.vectorFits(l17) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l17)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l17)
+				return dBuf.err
 			}
 			v17 := make([]*BotInfo, l17)
 			for i := int32(0); i < l17; i++ {
@@ -82545,7 +82780,8 @@ func (m *TLImmutableUser) Decode(dBuf *DecodeBuf) error {
 			}
 			l3 := dBuf.Int()
 			if l3 < 0 || l3 > maxVectorLen || !dBuf.vectorFits(l3) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l3)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l3)
+				return dBuf.err
 			}
 			v3 := make([]*ContactData, l3)
 			for i := int32(0); i < l3; i++ {
@@ -82562,7 +82798,8 @@ func (m *TLImmutableUser) Decode(dBuf *DecodeBuf) error {
 			}
 			l4 := dBuf.Int()
 			if l4 < 0 || l4 > maxVectorLen || !dBuf.vectorFits(l4) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l4)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l4)
+				return dBuf.err
 			}
 			v4 := make([]*ContactData, l4)
 			for i := int32(0); i < l4; i++ {
@@ -82578,7 +82815,8 @@ func (m *TLImmutableUser) Decode(dBuf *DecodeBuf) error {
 		}
 		l5 := dBuf.Int()
 		if l5 < 0 || l5 > maxVectorLen || !dBuf.vectorFits(l5) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l5)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l5)
+			return dBuf.err
 		}
 		v5 := make([]*PrivacyKeyRules, l5)
 		for i := int32(0); i < l5; i++ {
@@ -83810,7 +84048,8 @@ func (m *TLInlineButtonTypeSwitchInline) Decode(dBuf *DecodeBuf) error {
 			}
 			l10 := dBuf.Int()
 			if l10 < 0 || l10 > maxVectorLen || !dBuf.vectorFits(l10) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l10)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l10)
+				return dBuf.err
 			}
 			v10 := make([]*InlineQueryPeerType, l10)
 			for i := int32(0); i < l10; i++ {
@@ -85613,7 +85852,8 @@ func (m *TLInputBotInlineMessageWidget) Decode(dBuf *DecodeBuf) error {
 			}
 			l11 := dBuf.Int()
 			if l11 < 0 || l11 > maxVectorLen || !dBuf.vectorFits(l11) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l11)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l11)
+				return dBuf.err
 			}
 			v11 := make([]*MessageEntity, l11)
 			for i := int32(0); i < l11; i++ {
@@ -85775,7 +86015,8 @@ func (m *TLInputBotInlineMessageWidgetId) Decode(dBuf *DecodeBuf) error {
 			}
 			l11 := dBuf.Int()
 			if l11 < 0 || l11 > maxVectorLen || !dBuf.vectorFits(l11) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l11)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l11)
+				return dBuf.err
 			}
 			v11 := make([]*MessageEntity, l11)
 			for i := int32(0); i < l11; i++ {
@@ -85907,7 +86148,8 @@ func (m *TLInputBotInlineMessageMediaAuto) Decode(dBuf *DecodeBuf) error {
 			}
 			l11 := dBuf.Int()
 			if l11 < 0 || l11 > maxVectorLen || !dBuf.vectorFits(l11) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l11)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l11)
+				return dBuf.err
 			}
 			v11 := make([]*MessageEntity, l11)
 			for i := int32(0); i < l11; i++ {
@@ -86053,7 +86295,8 @@ func (m *TLInputBotInlineMessageText) Decode(dBuf *DecodeBuf) error {
 			}
 			l11 := dBuf.Int()
 			if l11 < 0 || l11 > maxVectorLen || !dBuf.vectorFits(l11) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l11)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l11)
+				return dBuf.err
 			}
 			v11 := make([]*MessageEntity, l11)
 			for i := int32(0); i < l11; i++ {
@@ -86802,7 +87045,8 @@ func (m *TLInputBotInlineMessageMediaWebPage) Decode(dBuf *DecodeBuf) error {
 			}
 			l11 := dBuf.Int()
 			if l11 < 0 || l11 > maxVectorLen || !dBuf.vectorFits(l11) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l11)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l11)
+				return dBuf.err
 			}
 			v11 := make([]*MessageEntity, l11)
 			for i := int32(0); i < l11; i++ {
@@ -88060,7 +88304,8 @@ func (m *TLInputBusinessBotRecipients) Decode(dBuf *DecodeBuf) error {
 			}
 			l6 := dBuf.Int()
 			if l6 < 0 || l6 > maxVectorLen || !dBuf.vectorFits(l6) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l6)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l6)
+				return dBuf.err
 			}
 			v6 := make([]*InputUser, l6)
 			for i := int32(0); i < l6; i++ {
@@ -88077,7 +88322,8 @@ func (m *TLInputBusinessBotRecipients) Decode(dBuf *DecodeBuf) error {
 			}
 			l7 := dBuf.Int()
 			if l7 < 0 || l7 > maxVectorLen || !dBuf.vectorFits(l7) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l7)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l7)
+				return dBuf.err
 			}
 			v7 := make([]*InputUser, l7)
 			for i := int32(0); i < l7; i++ {
@@ -88252,7 +88498,8 @@ func (m *TLInputBusinessChatLink) Decode(dBuf *DecodeBuf) error {
 			}
 			l2 := dBuf.Int()
 			if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l2)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+				return dBuf.err
 			}
 			v2 := make([]*MessageEntity, l2)
 			for i := int32(0); i < l2; i++ {
@@ -88735,7 +88982,8 @@ func (m *TLInputBusinessRecipients) Decode(dBuf *DecodeBuf) error {
 			}
 			l6 := dBuf.Int()
 			if l6 < 0 || l6 > maxVectorLen || !dBuf.vectorFits(l6) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l6)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l6)
+				return dBuf.err
 			}
 			v6 := make([]*InputUser, l6)
 			for i := int32(0); i < l6; i++ {
@@ -95871,7 +96119,8 @@ func (m *TLInputMediaUploadedPhoto) Decode(dBuf *DecodeBuf) error {
 			}
 			l4 := dBuf.Int()
 			if l4 < 0 || l4 > maxVectorLen || !dBuf.vectorFits(l4) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l4)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l4)
+				return dBuf.err
 			}
 			v4 := make([]*InputDocument, l4)
 			for i := int32(0); i < l4; i++ {
@@ -95909,7 +96158,8 @@ func (m *TLInputMediaUploadedPhoto) Decode(dBuf *DecodeBuf) error {
 			}
 			l4 := dBuf.Int()
 			if l4 < 0 || l4 > maxVectorLen || !dBuf.vectorFits(l4) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l4)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l4)
+				return dBuf.err
 			}
 			v4 := make([]*InputDocument, l4)
 			for i := int32(0); i < l4; i++ {
@@ -96520,7 +96770,8 @@ func (m *TLInputMediaUploadedDocument) Decode(dBuf *DecodeBuf) error {
 		}
 		l17 := dBuf.Int()
 		if l17 < 0 || l17 > maxVectorLen || !dBuf.vectorFits(l17) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l17)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l17)
+			return dBuf.err
 		}
 		v17 := make([]*DocumentAttribute, l17)
 		for i := int32(0); i < l17; i++ {
@@ -96537,7 +96788,8 @@ func (m *TLInputMediaUploadedDocument) Decode(dBuf *DecodeBuf) error {
 			}
 			l4 := dBuf.Int()
 			if l4 < 0 || l4 > maxVectorLen || !dBuf.vectorFits(l4) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l4)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l4)
+				return dBuf.err
 			}
 			v4 := make([]*InputDocument, l4)
 			for i := int32(0); i < l4; i++ {
@@ -96590,7 +96842,8 @@ func (m *TLInputMediaUploadedDocument) Decode(dBuf *DecodeBuf) error {
 		}
 		l17 := dBuf.Int()
 		if l17 < 0 || l17 > maxVectorLen || !dBuf.vectorFits(l17) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l17)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l17)
+			return dBuf.err
 		}
 		v17 := make([]*DocumentAttribute, l17)
 		for i := int32(0); i < l17; i++ {
@@ -96607,7 +96860,8 @@ func (m *TLInputMediaUploadedDocument) Decode(dBuf *DecodeBuf) error {
 			}
 			l4 := dBuf.Int()
 			if l4 < 0 || l4 > maxVectorLen || !dBuf.vectorFits(l4) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l4)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l4)
+				return dBuf.err
 			}
 			v4 := make([]*InputDocument, l4)
 			for i := int32(0); i < l4; i++ {
@@ -97899,7 +98153,8 @@ func (m *TLInputMediaPoll) Decode(dBuf *DecodeBuf) error {
 			}
 			l42 := dBuf.Int()
 			if l42 < 0 || l42 > maxVectorLen || !dBuf.vectorFits(l42) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l42)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l42)
+				return dBuf.err
 			}
 			v42 := make([]*MessageEntity, l42)
 			for i := int32(0); i < l42; i++ {
@@ -97937,7 +98192,8 @@ func (m *TLInputMediaPoll) Decode(dBuf *DecodeBuf) error {
 			}
 			l42 := dBuf.Int()
 			if l42 < 0 || l42 > maxVectorLen || !dBuf.vectorFits(l42) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l42)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l42)
+				return dBuf.err
 			}
 			v42 := make([]*MessageEntity, l42)
 			for i := int32(0); i < l42; i++ {
@@ -98328,7 +98584,8 @@ func (m *TLInputMediaPaidMedia) Decode(dBuf *DecodeBuf) error {
 		}
 		l33 := dBuf.Int()
 		if l33 < 0 || l33 > maxVectorLen || !dBuf.vectorFits(l33) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l33)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l33)
+			return dBuf.err
 		}
 		v33 := make([]*InputMedia, l33)
 		for i := int32(0); i < l33; i++ {
@@ -98351,7 +98608,8 @@ func (m *TLInputMediaPaidMedia) Decode(dBuf *DecodeBuf) error {
 		}
 		l33 := dBuf.Int()
 		if l33 < 0 || l33 > maxVectorLen || !dBuf.vectorFits(l33) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l33)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l33)
+			return dBuf.err
 		}
 		v33 := make([]*InputMedia, l33)
 		for i := int32(0); i < l33; i++ {
@@ -103332,7 +103590,8 @@ func (m *TLInputPrivacyValueAllowUsers) Decode(dBuf *DecodeBuf) error {
 		}
 		l0 := dBuf.Int()
 		if l0 < 0 || l0 > maxVectorLen || !dBuf.vectorFits(l0) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l0)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l0)
+			return dBuf.err
 		}
 		v0 := make([]*InputUser, l0)
 		for i := int32(0); i < l0; i++ {
@@ -103524,7 +103783,8 @@ func (m *TLInputPrivacyValueDisallowUsers) Decode(dBuf *DecodeBuf) error {
 		}
 		l0 := dBuf.Int()
 		if l0 < 0 || l0 > maxVectorLen || !dBuf.vectorFits(l0) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l0)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l0)
+			return dBuf.err
 		}
 		v0 := make([]*InputUser, l0)
 		for i := int32(0); i < l0; i++ {
@@ -104771,7 +105031,8 @@ func (m *TLInputReplyToMessage) Decode(dBuf *DecodeBuf) error {
 			}
 			l5 := dBuf.Int()
 			if l5 < 0 || l5 > maxVectorLen || !dBuf.vectorFits(l5) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l5)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l5)
+				return dBuf.err
 			}
 			v5 := make([]*MessageEntity, l5)
 			for i := int32(0); i < l5; i++ {
@@ -104805,7 +105066,8 @@ func (m *TLInputReplyToMessage) Decode(dBuf *DecodeBuf) error {
 			}
 			l10 := dBuf.Int()
 			if l10 < 0 || l10 > maxVectorLen || !dBuf.vectorFits(l10) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l10)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l10)
+				return dBuf.err
 			}
 			v10 := make([]*RichText, l10)
 			for i := int32(0); i < l10; i++ {
@@ -104840,7 +105102,8 @@ func (m *TLInputReplyToMessage) Decode(dBuf *DecodeBuf) error {
 			}
 			l5 := dBuf.Int()
 			if l5 < 0 || l5 > maxVectorLen || !dBuf.vectorFits(l5) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l5)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l5)
+				return dBuf.err
 			}
 			v5 := make([]*MessageEntity, l5)
 			for i := int32(0); i < l5; i++ {
@@ -104892,7 +105155,8 @@ func (m *TLInputReplyToMessage) Decode(dBuf *DecodeBuf) error {
 			}
 			l5 := dBuf.Int()
 			if l5 < 0 || l5 > maxVectorLen || !dBuf.vectorFits(l5) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l5)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l5)
+				return dBuf.err
 			}
 			v5 := make([]*MessageEntity, l5)
 			for i := int32(0); i < l5; i++ {
@@ -104940,7 +105204,8 @@ func (m *TLInputReplyToMessage) Decode(dBuf *DecodeBuf) error {
 			}
 			l5 := dBuf.Int()
 			if l5 < 0 || l5 > maxVectorLen || !dBuf.vectorFits(l5) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l5)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l5)
+				return dBuf.err
 			}
 			v5 := make([]*MessageEntity, l5)
 			for i := int32(0); i < l5; i++ {
@@ -104984,7 +105249,8 @@ func (m *TLInputReplyToMessage) Decode(dBuf *DecodeBuf) error {
 			}
 			l5 := dBuf.Int()
 			if l5 < 0 || l5 > maxVectorLen || !dBuf.vectorFits(l5) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l5)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l5)
+				return dBuf.err
 			}
 			v5 := make([]*MessageEntity, l5)
 			for i := int32(0); i < l5; i++ {
@@ -105023,7 +105289,8 @@ func (m *TLInputReplyToMessage) Decode(dBuf *DecodeBuf) error {
 			}
 			l5 := dBuf.Int()
 			if l5 < 0 || l5 > maxVectorLen || !dBuf.vectorFits(l5) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l5)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l5)
+				return dBuf.err
 			}
 			v5 := make([]*MessageEntity, l5)
 			for i := int32(0); i < l5; i++ {
@@ -105732,7 +105999,8 @@ func (m *TLInputRichMessage) Decode(dBuf *DecodeBuf) error {
 		}
 		l3 := dBuf.Int()
 		if l3 < 0 || l3 > maxVectorLen || !dBuf.vectorFits(l3) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l3)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l3)
+			return dBuf.err
 		}
 		v3 := make([]*PageBlock, l3)
 		for i := int32(0); i < l3; i++ {
@@ -105749,7 +106017,8 @@ func (m *TLInputRichMessage) Decode(dBuf *DecodeBuf) error {
 			}
 			l4 := dBuf.Int()
 			if l4 < 0 || l4 > maxVectorLen || !dBuf.vectorFits(l4) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l4)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l4)
+				return dBuf.err
 			}
 			v4 := make([]*InputPhoto, l4)
 			for i := int32(0); i < l4; i++ {
@@ -105766,7 +106035,8 @@ func (m *TLInputRichMessage) Decode(dBuf *DecodeBuf) error {
 			}
 			l5 := dBuf.Int()
 			if l5 < 0 || l5 > maxVectorLen || !dBuf.vectorFits(l5) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l5)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l5)
+				return dBuf.err
 			}
 			v5 := make([]*InputDocument, l5)
 			for i := int32(0); i < l5; i++ {
@@ -105783,7 +106053,8 @@ func (m *TLInputRichMessage) Decode(dBuf *DecodeBuf) error {
 			}
 			l6 := dBuf.Int()
 			if l6 < 0 || l6 > maxVectorLen || !dBuf.vectorFits(l6) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l6)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l6)
+				return dBuf.err
 			}
 			v6 := make([]*InputUser, l6)
 			for i := int32(0); i < l6; i++ {
@@ -106011,7 +106282,8 @@ func (m *TLInputRichMessageHTML) Decode(dBuf *DecodeBuf) error {
 			}
 			l8 := dBuf.Int()
 			if l8 < 0 || l8 > maxVectorLen || !dBuf.vectorFits(l8) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l8)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l8)
+				return dBuf.err
 			}
 			v8 := make([]*InputRichFile, l8)
 			for i := int32(0); i < l8; i++ {
@@ -106039,7 +106311,8 @@ func (m *TLInputRichMessageHTML) Decode(dBuf *DecodeBuf) error {
 			}
 			l4 := dBuf.Int()
 			if l4 < 0 || l4 > maxVectorLen || !dBuf.vectorFits(l4) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l4)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l4)
+				return dBuf.err
 			}
 			v4 := make([]*InputPhoto, l4)
 			for i := int32(0); i < l4; i++ {
@@ -106056,7 +106329,8 @@ func (m *TLInputRichMessageHTML) Decode(dBuf *DecodeBuf) error {
 			}
 			l5 := dBuf.Int()
 			if l5 < 0 || l5 > maxVectorLen || !dBuf.vectorFits(l5) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l5)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l5)
+				return dBuf.err
 			}
 			v5 := make([]*InputDocument, l5)
 			for i := int32(0); i < l5; i++ {
@@ -106073,7 +106347,8 @@ func (m *TLInputRichMessageHTML) Decode(dBuf *DecodeBuf) error {
 			}
 			l6 := dBuf.Int()
 			if l6 < 0 || l6 > maxVectorLen || !dBuf.vectorFits(l6) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l6)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l6)
+				return dBuf.err
 			}
 			v6 := make([]*InputUser, l6)
 			for i := int32(0); i < l6; i++ {
@@ -106301,7 +106576,8 @@ func (m *TLInputRichMessageMarkdown) Decode(dBuf *DecodeBuf) error {
 			}
 			l8 := dBuf.Int()
 			if l8 < 0 || l8 > maxVectorLen || !dBuf.vectorFits(l8) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l8)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l8)
+				return dBuf.err
 			}
 			v8 := make([]*InputRichFile, l8)
 			for i := int32(0); i < l8; i++ {
@@ -106329,7 +106605,8 @@ func (m *TLInputRichMessageMarkdown) Decode(dBuf *DecodeBuf) error {
 			}
 			l4 := dBuf.Int()
 			if l4 < 0 || l4 > maxVectorLen || !dBuf.vectorFits(l4) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l4)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l4)
+				return dBuf.err
 			}
 			v4 := make([]*InputPhoto, l4)
 			for i := int32(0); i < l4; i++ {
@@ -106346,7 +106623,8 @@ func (m *TLInputRichMessageMarkdown) Decode(dBuf *DecodeBuf) error {
 			}
 			l5 := dBuf.Int()
 			if l5 < 0 || l5 > maxVectorLen || !dBuf.vectorFits(l5) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l5)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l5)
+				return dBuf.err
 			}
 			v5 := make([]*InputDocument, l5)
 			for i := int32(0); i < l5; i++ {
@@ -106363,7 +106641,8 @@ func (m *TLInputRichMessageMarkdown) Decode(dBuf *DecodeBuf) error {
 			}
 			l6 := dBuf.Int()
 			if l6 < 0 || l6 > maxVectorLen || !dBuf.vectorFits(l6) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l6)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l6)
+				return dBuf.err
 			}
 			v6 := make([]*InputUser, l6)
 			for i := int32(0); i < l6; i++ {
@@ -107110,7 +107389,8 @@ func (m *TLInputSecureValue) Decode(dBuf *DecodeBuf) error {
 			}
 			l6 := dBuf.Int()
 			if l6 < 0 || l6 > maxVectorLen || !dBuf.vectorFits(l6) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l6)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l6)
+				return dBuf.err
 			}
 			v6 := make([]*InputSecureFile, l6)
 			for i := int32(0); i < l6; i++ {
@@ -107127,7 +107407,8 @@ func (m *TLInputSecureValue) Decode(dBuf *DecodeBuf) error {
 			}
 			l7 := dBuf.Int()
 			if l7 < 0 || l7 > maxVectorLen || !dBuf.vectorFits(l7) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l7)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l7)
+				return dBuf.err
 			}
 			v7 := make([]*InputSecureFile, l7)
 			for i := int32(0); i < l7; i++ {
@@ -107312,7 +107593,8 @@ func (m *TLInputSingleMedia) Decode(dBuf *DecodeBuf) error {
 			}
 			l4 := dBuf.Int()
 			if l4 < 0 || l4 > maxVectorLen || !dBuf.vectorFits(l4) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l4)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l4)
+				return dBuf.err
 			}
 			v4 := make([]*MessageEntity, l4)
 			for i := int32(0); i < l4; i++ {
@@ -109479,7 +109761,8 @@ func (m *TLInputStorePaymentPremiumGiftCode) Decode(dBuf *DecodeBuf) error {
 		}
 		l6 := dBuf.Int()
 		if l6 < 0 || l6 > maxVectorLen || !dBuf.vectorFits(l6) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l6)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l6)
+			return dBuf.err
 		}
 		v6 := make([]*InputUser, l6)
 		for i := int32(0); i < l6; i++ {
@@ -109511,7 +109794,8 @@ func (m *TLInputStorePaymentPremiumGiftCode) Decode(dBuf *DecodeBuf) error {
 		}
 		l6 := dBuf.Int()
 		if l6 < 0 || l6 > maxVectorLen || !dBuf.vectorFits(l6) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l6)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l6)
+			return dBuf.err
 		}
 		v6 := make([]*InputUser, l6)
 		for i := int32(0); i < l6; i++ {
@@ -109759,7 +110043,8 @@ func (m *TLInputStorePaymentPremiumGiveaway) Decode(dBuf *DecodeBuf) error {
 			}
 			l11 := dBuf.Int()
 			if l11 < 0 || l11 > maxVectorLen || !dBuf.vectorFits(l11) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l11)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l11)
+				return dBuf.err
 			}
 			v11 := make([]*InputPeer, l11)
 			for i := int32(0); i < l11; i++ {
@@ -109799,7 +110084,8 @@ func (m *TLInputStorePaymentPremiumGiveaway) Decode(dBuf *DecodeBuf) error {
 			}
 			l11 := dBuf.Int()
 			if l11 < 0 || l11 > maxVectorLen || !dBuf.vectorFits(l11) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l11)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l11)
+				return dBuf.err
 			}
 			v11 := make([]*InputPeer, l11)
 			for i := int32(0); i < l11; i++ {
@@ -110192,7 +110478,8 @@ func (m *TLInputStorePaymentStarsGiveaway) Decode(dBuf *DecodeBuf) error {
 			}
 			l11 := dBuf.Int()
 			if l11 < 0 || l11 > maxVectorLen || !dBuf.vectorFits(l11) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l11)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l11)
+				return dBuf.err
 			}
 			v11 := make([]*InputPeer, l11)
 			for i := int32(0); i < l11; i++ {
@@ -112057,7 +112344,8 @@ func (m *TLInputWebDocument) Decode(dBuf *DecodeBuf) error {
 		}
 		l3 := dBuf.Int()
 		if l3 < 0 || l3 > maxVectorLen || !dBuf.vectorFits(l3) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l3)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l3)
+			return dBuf.err
 		}
 		v3 := make([]*DocumentAttribute, l3)
 		for i := int32(0); i < l3; i++ {
@@ -113251,7 +113539,8 @@ func (m *TLInvoice) Decode(dBuf *DecodeBuf) error {
 		}
 		l11 := dBuf.Int()
 		if l11 < 0 || l11 > maxVectorLen || !dBuf.vectorFits(l11) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l11)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l11)
+			return dBuf.err
 		}
 		v11 := make([]*LabeledPrice, l11)
 		for i := int32(0); i < l11; i++ {
@@ -113314,7 +113603,8 @@ func (m *TLInvoice) Decode(dBuf *DecodeBuf) error {
 		}
 		l11 := dBuf.Int()
 		if l11 < 0 || l11 > maxVectorLen || !dBuf.vectorFits(l11) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l11)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l11)
+			return dBuf.err
 		}
 		v11 := make([]*LabeledPrice, l11)
 		for i := int32(0); i < l11; i++ {
@@ -113373,7 +113663,8 @@ func (m *TLInvoice) Decode(dBuf *DecodeBuf) error {
 		}
 		l11 := dBuf.Int()
 		if l11 < 0 || l11 > maxVectorLen || !dBuf.vectorFits(l11) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l11)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l11)
+			return dBuf.err
 		}
 		v11 := make([]*LabeledPrice, l11)
 		for i := int32(0); i < l11; i++ {
@@ -113429,7 +113720,8 @@ func (m *TLInvoice) Decode(dBuf *DecodeBuf) error {
 		}
 		l11 := dBuf.Int()
 		if l11 < 0 || l11 > maxVectorLen || !dBuf.vectorFits(l11) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l11)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l11)
+			return dBuf.err
 		}
 		v11 := make([]*LabeledPrice, l11)
 		for i := int32(0); i < l11; i++ {
@@ -114017,7 +114309,8 @@ func (m *TLJsonArray) Decode(dBuf *DecodeBuf) error {
 		}
 		l0 := dBuf.Int()
 		if l0 < 0 || l0 > maxVectorLen || !dBuf.vectorFits(l0) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l0)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l0)
+			return dBuf.err
 		}
 		v0 := make([]*JSONValue, l0)
 		for i := int32(0); i < l0; i++ {
@@ -114109,7 +114402,8 @@ func (m *TLJsonObject) Decode(dBuf *DecodeBuf) error {
 		}
 		l0 := dBuf.Int()
 		if l0 < 0 || l0 > maxVectorLen || !dBuf.vectorFits(l0) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l0)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l0)
+			return dBuf.err
 		}
 		v0 := make([]*JSONObjectValue, l0)
 		for i := int32(0); i < l0; i++ {
@@ -115626,7 +115920,8 @@ func (m *TLKeyboardButtonSwitchInline) Decode(dBuf *DecodeBuf) error {
 			}
 			l9 := dBuf.Int()
 			if l9 < 0 || l9 > maxVectorLen || !dBuf.vectorFits(l9) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l9)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l9)
+				return dBuf.err
 			}
 			v9 := make([]*InlineQueryPeerType, l9)
 			for i := int32(0); i < l9; i++ {
@@ -115652,7 +115947,8 @@ func (m *TLKeyboardButtonSwitchInline) Decode(dBuf *DecodeBuf) error {
 			}
 			l9 := dBuf.Int()
 			if l9 < 0 || l9 > maxVectorLen || !dBuf.vectorFits(l9) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l9)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l9)
+				return dBuf.err
 			}
 			v9 := make([]*InlineQueryPeerType, l9)
 			for i := int32(0); i < l9; i++ {
@@ -117310,7 +117606,8 @@ func (m *TLKeyboardButtonRow) Decode(dBuf *DecodeBuf) error {
 		}
 		l0 := dBuf.Int()
 		if l0 < 0 || l0 > maxVectorLen || !dBuf.vectorFits(l0) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l0)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l0)
+			return dBuf.err
 		}
 		v0 := make([]*KeyboardButton, l0)
 		for i := int32(0); i < l0; i++ {
@@ -117760,7 +118057,8 @@ func (m *TLKeyboardInlineButtonRow) Decode(dBuf *DecodeBuf) error {
 		}
 		l0 := dBuf.Int()
 		if l0 < 0 || l0 > maxVectorLen || !dBuf.vectorFits(l0) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l0)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l0)
+			return dBuf.err
 		}
 		v0 := make([]*KeyboardInlineButton, l0)
 		for i := int32(0); i < l0; i++ {
@@ -118033,7 +118331,8 @@ func (m *TLLangPackDifference) Decode(dBuf *DecodeBuf) error {
 		}
 		l3 := dBuf.Int()
 		if l3 < 0 || l3 > maxVectorLen || !dBuf.vectorFits(l3) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l3)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l3)
+			return dBuf.err
 		}
 		v3 := make([]*LangPackString, l3)
 		for i := int32(0); i < l3; i++ {
@@ -124322,7 +124621,8 @@ func (m *TLMessage) Decode(dBuf *DecodeBuf) error {
 			}
 			l32 := dBuf.Int()
 			if l32 < 0 || l32 > maxVectorLen || !dBuf.vectorFits(l32) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l32)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l32)
+				return dBuf.err
 			}
 			v32 := make([]*MessageEntity, l32)
 			for i := int32(0); i < l32; i++ {
@@ -124369,7 +124669,8 @@ func (m *TLMessage) Decode(dBuf *DecodeBuf) error {
 			}
 			l40 := dBuf.Int()
 			if l40 < 0 || l40 > maxVectorLen || !dBuf.vectorFits(l40) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l40)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l40)
+				return dBuf.err
 			}
 			v40 := make([]*RestrictionReason, l40)
 			for i := int32(0); i < l40; i++ {
@@ -124538,7 +124839,8 @@ func (m *TLMessage) Decode(dBuf *DecodeBuf) error {
 			}
 			l32 := dBuf.Int()
 			if l32 < 0 || l32 > maxVectorLen || !dBuf.vectorFits(l32) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l32)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l32)
+				return dBuf.err
 			}
 			v32 := make([]*MessageEntity, l32)
 			for i := int32(0); i < l32; i++ {
@@ -124585,7 +124887,8 @@ func (m *TLMessage) Decode(dBuf *DecodeBuf) error {
 			}
 			l40 := dBuf.Int()
 			if l40 < 0 || l40 > maxVectorLen || !dBuf.vectorFits(l40) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l40)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l40)
+				return dBuf.err
 			}
 			v40 := make([]*RestrictionReason, l40)
 			for i := int32(0); i < l40; i++ {
@@ -124744,7 +125047,8 @@ func (m *TLMessage) Decode(dBuf *DecodeBuf) error {
 			}
 			l32 := dBuf.Int()
 			if l32 < 0 || l32 > maxVectorLen || !dBuf.vectorFits(l32) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l32)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l32)
+				return dBuf.err
 			}
 			v32 := make([]*MessageEntity, l32)
 			for i := int32(0); i < l32; i++ {
@@ -124791,7 +125095,8 @@ func (m *TLMessage) Decode(dBuf *DecodeBuf) error {
 			}
 			l40 := dBuf.Int()
 			if l40 < 0 || l40 > maxVectorLen || !dBuf.vectorFits(l40) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l40)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l40)
+				return dBuf.err
 			}
 			v40 := make([]*RestrictionReason, l40)
 			for i := int32(0); i < l40; i++ {
@@ -124946,7 +125251,8 @@ func (m *TLMessage) Decode(dBuf *DecodeBuf) error {
 			}
 			l32 := dBuf.Int()
 			if l32 < 0 || l32 > maxVectorLen || !dBuf.vectorFits(l32) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l32)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l32)
+				return dBuf.err
 			}
 			v32 := make([]*MessageEntity, l32)
 			for i := int32(0); i < l32; i++ {
@@ -124993,7 +125299,8 @@ func (m *TLMessage) Decode(dBuf *DecodeBuf) error {
 			}
 			l40 := dBuf.Int()
 			if l40 < 0 || l40 > maxVectorLen || !dBuf.vectorFits(l40) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l40)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l40)
+				return dBuf.err
 			}
 			v40 := make([]*RestrictionReason, l40)
 			for i := int32(0); i < l40; i++ {
@@ -125148,7 +125455,8 @@ func (m *TLMessage) Decode(dBuf *DecodeBuf) error {
 			}
 			l32 := dBuf.Int()
 			if l32 < 0 || l32 > maxVectorLen || !dBuf.vectorFits(l32) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l32)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l32)
+				return dBuf.err
 			}
 			v32 := make([]*MessageEntity, l32)
 			for i := int32(0); i < l32; i++ {
@@ -125195,7 +125503,8 @@ func (m *TLMessage) Decode(dBuf *DecodeBuf) error {
 			}
 			l40 := dBuf.Int()
 			if l40 < 0 || l40 > maxVectorLen || !dBuf.vectorFits(l40) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l40)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l40)
+				return dBuf.err
 			}
 			v40 := make([]*RestrictionReason, l40)
 			for i := int32(0); i < l40; i++ {
@@ -125346,7 +125655,8 @@ func (m *TLMessage) Decode(dBuf *DecodeBuf) error {
 			}
 			l32 := dBuf.Int()
 			if l32 < 0 || l32 > maxVectorLen || !dBuf.vectorFits(l32) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l32)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l32)
+				return dBuf.err
 			}
 			v32 := make([]*MessageEntity, l32)
 			for i := int32(0); i < l32; i++ {
@@ -125393,7 +125703,8 @@ func (m *TLMessage) Decode(dBuf *DecodeBuf) error {
 			}
 			l40 := dBuf.Int()
 			if l40 < 0 || l40 > maxVectorLen || !dBuf.vectorFits(l40) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l40)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l40)
+				return dBuf.err
 			}
 			v40 := make([]*RestrictionReason, l40)
 			for i := int32(0); i < l40; i++ {
@@ -125534,7 +125845,8 @@ func (m *TLMessage) Decode(dBuf *DecodeBuf) error {
 			}
 			l32 := dBuf.Int()
 			if l32 < 0 || l32 > maxVectorLen || !dBuf.vectorFits(l32) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l32)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l32)
+				return dBuf.err
 			}
 			v32 := make([]*MessageEntity, l32)
 			for i := int32(0); i < l32; i++ {
@@ -125581,7 +125893,8 @@ func (m *TLMessage) Decode(dBuf *DecodeBuf) error {
 			}
 			l40 := dBuf.Int()
 			if l40 < 0 || l40 > maxVectorLen || !dBuf.vectorFits(l40) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l40)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l40)
+				return dBuf.err
 			}
 			v40 := make([]*RestrictionReason, l40)
 			for i := int32(0); i < l40; i++ {
@@ -125717,7 +126030,8 @@ func (m *TLMessage) Decode(dBuf *DecodeBuf) error {
 			}
 			l32 := dBuf.Int()
 			if l32 < 0 || l32 > maxVectorLen || !dBuf.vectorFits(l32) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l32)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l32)
+				return dBuf.err
 			}
 			v32 := make([]*MessageEntity, l32)
 			for i := int32(0); i < l32; i++ {
@@ -125764,7 +126078,8 @@ func (m *TLMessage) Decode(dBuf *DecodeBuf) error {
 			}
 			l40 := dBuf.Int()
 			if l40 < 0 || l40 > maxVectorLen || !dBuf.vectorFits(l40) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l40)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l40)
+				return dBuf.err
 			}
 			v40 := make([]*RestrictionReason, l40)
 			for i := int32(0); i < l40; i++ {
@@ -125896,7 +126211,8 @@ func (m *TLMessage) Decode(dBuf *DecodeBuf) error {
 			}
 			l32 := dBuf.Int()
 			if l32 < 0 || l32 > maxVectorLen || !dBuf.vectorFits(l32) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l32)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l32)
+				return dBuf.err
 			}
 			v32 := make([]*MessageEntity, l32)
 			for i := int32(0); i < l32; i++ {
@@ -125943,7 +126259,8 @@ func (m *TLMessage) Decode(dBuf *DecodeBuf) error {
 			}
 			l40 := dBuf.Int()
 			if l40 < 0 || l40 > maxVectorLen || !dBuf.vectorFits(l40) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l40)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l40)
+				return dBuf.err
 			}
 			v40 := make([]*RestrictionReason, l40)
 			for i := int32(0); i < l40; i++ {
@@ -126068,7 +126385,8 @@ func (m *TLMessage) Decode(dBuf *DecodeBuf) error {
 			}
 			l32 := dBuf.Int()
 			if l32 < 0 || l32 > maxVectorLen || !dBuf.vectorFits(l32) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l32)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l32)
+				return dBuf.err
 			}
 			v32 := make([]*MessageEntity, l32)
 			for i := int32(0); i < l32; i++ {
@@ -126115,7 +126433,8 @@ func (m *TLMessage) Decode(dBuf *DecodeBuf) error {
 			}
 			l40 := dBuf.Int()
 			if l40 < 0 || l40 > maxVectorLen || !dBuf.vectorFits(l40) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l40)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l40)
+				return dBuf.err
 			}
 			v40 := make([]*RestrictionReason, l40)
 			for i := int32(0); i < l40; i++ {
@@ -126235,7 +126554,8 @@ func (m *TLMessage) Decode(dBuf *DecodeBuf) error {
 			}
 			l32 := dBuf.Int()
 			if l32 < 0 || l32 > maxVectorLen || !dBuf.vectorFits(l32) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l32)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l32)
+				return dBuf.err
 			}
 			v32 := make([]*MessageEntity, l32)
 			for i := int32(0); i < l32; i++ {
@@ -126282,7 +126602,8 @@ func (m *TLMessage) Decode(dBuf *DecodeBuf) error {
 			}
 			l40 := dBuf.Int()
 			if l40 < 0 || l40 > maxVectorLen || !dBuf.vectorFits(l40) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l40)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l40)
+				return dBuf.err
 			}
 			v40 := make([]*RestrictionReason, l40)
 			for i := int32(0); i < l40; i++ {
@@ -126389,7 +126710,8 @@ func (m *TLMessage) Decode(dBuf *DecodeBuf) error {
 			}
 			l32 := dBuf.Int()
 			if l32 < 0 || l32 > maxVectorLen || !dBuf.vectorFits(l32) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l32)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l32)
+				return dBuf.err
 			}
 			v32 := make([]*MessageEntity, l32)
 			for i := int32(0); i < l32; i++ {
@@ -126436,7 +126758,8 @@ func (m *TLMessage) Decode(dBuf *DecodeBuf) error {
 			}
 			l40 := dBuf.Int()
 			if l40 < 0 || l40 > maxVectorLen || !dBuf.vectorFits(l40) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l40)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l40)
+				return dBuf.err
 			}
 			v40 := make([]*RestrictionReason, l40)
 			for i := int32(0); i < l40; i++ {
@@ -126543,7 +126866,8 @@ func (m *TLMessage) Decode(dBuf *DecodeBuf) error {
 			}
 			l32 := dBuf.Int()
 			if l32 < 0 || l32 > maxVectorLen || !dBuf.vectorFits(l32) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l32)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l32)
+				return dBuf.err
 			}
 			v32 := make([]*MessageEntity, l32)
 			for i := int32(0); i < l32; i++ {
@@ -126590,7 +126914,8 @@ func (m *TLMessage) Decode(dBuf *DecodeBuf) error {
 			}
 			l40 := dBuf.Int()
 			if l40 < 0 || l40 > maxVectorLen || !dBuf.vectorFits(l40) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l40)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l40)
+				return dBuf.err
 			}
 			v40 := make([]*RestrictionReason, l40)
 			for i := int32(0); i < l40; i++ {
@@ -126690,7 +127015,8 @@ func (m *TLMessage) Decode(dBuf *DecodeBuf) error {
 			}
 			l32 := dBuf.Int()
 			if l32 < 0 || l32 > maxVectorLen || !dBuf.vectorFits(l32) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l32)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l32)
+				return dBuf.err
 			}
 			v32 := make([]*MessageEntity, l32)
 			for i := int32(0); i < l32; i++ {
@@ -126737,7 +127063,8 @@ func (m *TLMessage) Decode(dBuf *DecodeBuf) error {
 			}
 			l40 := dBuf.Int()
 			if l40 < 0 || l40 > maxVectorLen || !dBuf.vectorFits(l40) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l40)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l40)
+				return dBuf.err
 			}
 			v40 := make([]*RestrictionReason, l40)
 			for i := int32(0); i < l40; i++ {
@@ -126832,7 +127159,8 @@ func (m *TLMessage) Decode(dBuf *DecodeBuf) error {
 			}
 			l32 := dBuf.Int()
 			if l32 < 0 || l32 > maxVectorLen || !dBuf.vectorFits(l32) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l32)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l32)
+				return dBuf.err
 			}
 			v32 := make([]*MessageEntity, l32)
 			for i := int32(0); i < l32; i++ {
@@ -126879,7 +127207,8 @@ func (m *TLMessage) Decode(dBuf *DecodeBuf) error {
 			}
 			l40 := dBuf.Int()
 			if l40 < 0 || l40 > maxVectorLen || !dBuf.vectorFits(l40) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l40)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l40)
+				return dBuf.err
 			}
 			v40 := make([]*RestrictionReason, l40)
 			for i := int32(0); i < l40; i++ {
@@ -130502,7 +130831,8 @@ func (m *TLMessageActionSecureValuesSentMe) Decode(dBuf *DecodeBuf) error {
 		}
 		l29 := dBuf.Int()
 		if l29 < 0 || l29 > maxVectorLen || !dBuf.vectorFits(l29) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l29)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l29)
+			return dBuf.err
 		}
 		v29 := make([]*SecureValue, l29)
 		for i := int32(0); i < l29; i++ {
@@ -130594,7 +130924,8 @@ func (m *TLMessageActionSecureValuesSent) Decode(dBuf *DecodeBuf) error {
 		}
 		l31 := dBuf.Int()
 		if l31 < 0 || l31 > maxVectorLen || !dBuf.vectorFits(l31) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l31)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l31)
+			return dBuf.err
 		}
 		v31 := make([]*SecureValueType, l31)
 		for i := int32(0); i < l31; i++ {
@@ -132006,7 +132337,8 @@ func (m *TLMessageActionRequestedPeer) Decode(dBuf *DecodeBuf) error {
 		}
 		l52 := dBuf.Int()
 		if l52 < 0 || l52 > maxVectorLen || !dBuf.vectorFits(l52) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l52)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l52)
+			return dBuf.err
 		}
 		v52 := make([]*Peer, l52)
 		for i := int32(0); i < l52; i++ {
@@ -132914,7 +133246,8 @@ func (m *TLMessageActionRequestedPeerSentMe) Decode(dBuf *DecodeBuf) error {
 		}
 		l52 := dBuf.Int()
 		if l52 < 0 || l52 > maxVectorLen || !dBuf.vectorFits(l52) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l52)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l52)
+			return dBuf.err
 		}
 		v52 := make([]*RequestedPeer, l52)
 		for i := int32(0); i < l52; i++ {
@@ -135829,7 +136162,8 @@ func (m *TLMessageActionConferenceCall) Decode(dBuf *DecodeBuf) error {
 			}
 			l100 := dBuf.Int()
 			if l100 < 0 || l100 > maxVectorLen || !dBuf.vectorFits(l100) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l100)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l100)
+				return dBuf.err
 			}
 			v100 := make([]*Peer, l100)
 			for i := int32(0); i < l100; i++ {
@@ -135984,7 +136318,8 @@ func (m *TLMessageActionTodoAppendTasks) Decode(dBuf *DecodeBuf) error {
 		}
 		l103 := dBuf.Int()
 		if l103 < 0 || l103 > maxVectorLen || !dBuf.vectorFits(l103) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l103)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l103)
+			return dBuf.err
 		}
 		v103 := make([]*TodoItem, l103)
 		for i := int32(0); i < l103; i++ {
@@ -138150,7 +138485,8 @@ func (m *TLMessageBoxList) Decode(dBuf *DecodeBuf) error {
 		}
 		l0 := dBuf.Int()
 		if l0 < 0 || l0 > maxVectorLen || !dBuf.vectorFits(l0) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l0)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l0)
+			return dBuf.err
 		}
 		v0 := make([]*MessageBox, l0)
 		for i := int32(0); i < l0; i++ {
@@ -138244,7 +138580,8 @@ func (m *TLMessageBoxListSlice) Decode(dBuf *DecodeBuf) error {
 		}
 		l0 := dBuf.Int()
 		if l0 < 0 || l0 > maxVectorLen || !dBuf.vectorFits(l0) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l0)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l0)
+			return dBuf.err
 		}
 		v0 := make([]*MessageBox, l0)
 		for i := int32(0); i < l0; i++ {
@@ -142549,7 +142886,8 @@ func (m *TLMessageMediaDocument) Decode(dBuf *DecodeBuf) error {
 			}
 			l16 := dBuf.Int()
 			if l16 < 0 || l16 > maxVectorLen || !dBuf.vectorFits(l16) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l16)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l16)
+				return dBuf.err
 			}
 			v16 := make([]*Document, l16)
 			for i := int32(0); i < l16; i++ {
@@ -142603,7 +142941,8 @@ func (m *TLMessageMediaDocument) Decode(dBuf *DecodeBuf) error {
 			}
 			l16 := dBuf.Int()
 			if l16 < 0 || l16 > maxVectorLen || !dBuf.vectorFits(l16) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l16)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l16)
+				return dBuf.err
 			}
 			v16 := make([]*Document, l16)
 			for i := int32(0); i < l16; i++ {
@@ -144297,7 +144636,8 @@ func (m *TLMessageMediaPaidMedia) Decode(dBuf *DecodeBuf) error {
 		}
 		l37 := dBuf.Int()
 		if l37 < 0 || l37 > maxVectorLen || !dBuf.vectorFits(l37) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l37)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l37)
+			return dBuf.err
 		}
 		v37 := make([]*MessageExtendedMedia, l37)
 		for i := int32(0); i < l37; i++ {
@@ -144414,7 +144754,8 @@ func (m *TLMessageMediaToDo) Decode(dBuf *DecodeBuf) error {
 			}
 			l69 := dBuf.Int()
 			if l69 < 0 || l69 > maxVectorLen || !dBuf.vectorFits(l69) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l69)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l69)
+				return dBuf.err
 			}
 			v69 := make([]*TodoCompletion, l69)
 			for i := int32(0); i < l69; i++ {
@@ -145716,7 +146057,8 @@ func (m *TLMessageReactions) Decode(dBuf *DecodeBuf) error {
 		}
 		l4 := dBuf.Int()
 		if l4 < 0 || l4 > maxVectorLen || !dBuf.vectorFits(l4) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l4)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l4)
+			return dBuf.err
 		}
 		v4 := make([]*ReactionCount, l4)
 		for i := int32(0); i < l4; i++ {
@@ -145733,7 +146075,8 @@ func (m *TLMessageReactions) Decode(dBuf *DecodeBuf) error {
 			}
 			l5 := dBuf.Int()
 			if l5 < 0 || l5 > maxVectorLen || !dBuf.vectorFits(l5) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l5)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l5)
+				return dBuf.err
 			}
 			v5 := make([]*MessagePeerReaction, l5)
 			for i := int32(0); i < l5; i++ {
@@ -145750,7 +146093,8 @@ func (m *TLMessageReactions) Decode(dBuf *DecodeBuf) error {
 			}
 			l6 := dBuf.Int()
 			if l6 < 0 || l6 > maxVectorLen || !dBuf.vectorFits(l6) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l6)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l6)
+				return dBuf.err
 			}
 			v6 := make([]*MessageReactor, l6)
 			for i := int32(0); i < l6; i++ {
@@ -145779,7 +146123,8 @@ func (m *TLMessageReactions) Decode(dBuf *DecodeBuf) error {
 		}
 		l4 := dBuf.Int()
 		if l4 < 0 || l4 > maxVectorLen || !dBuf.vectorFits(l4) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l4)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l4)
+			return dBuf.err
 		}
 		v4 := make([]*ReactionCount, l4)
 		for i := int32(0); i < l4; i++ {
@@ -145796,7 +146141,8 @@ func (m *TLMessageReactions) Decode(dBuf *DecodeBuf) error {
 			}
 			l5 := dBuf.Int()
 			if l5 < 0 || l5 > maxVectorLen || !dBuf.vectorFits(l5) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l5)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l5)
+				return dBuf.err
 			}
 			v5 := make([]*MessagePeerReaction, l5)
 			for i := int32(0); i < l5; i++ {
@@ -146173,7 +146519,8 @@ func (m *TLMessageReplies) Decode(dBuf *DecodeBuf) error {
 			}
 			l4 := dBuf.Int()
 			if l4 < 0 || l4 > maxVectorLen || !dBuf.vectorFits(l4) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l4)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l4)
+				return dBuf.err
 			}
 			v4 := make([]*Peer, l4)
 			for i := int32(0); i < l4; i++ {
@@ -146997,7 +147344,8 @@ func (m *TLMessageReplyHeader) Decode(dBuf *DecodeBuf) error {
 			}
 			l11 := dBuf.Int()
 			if l11 < 0 || l11 > maxVectorLen || !dBuf.vectorFits(l11) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l11)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l11)
+				return dBuf.err
 			}
 			v11 := make([]*MessageEntity, l11)
 			for i := int32(0); i < l11; i++ {
@@ -147026,7 +147374,8 @@ func (m *TLMessageReplyHeader) Decode(dBuf *DecodeBuf) error {
 			}
 			l15 := dBuf.Int()
 			if l15 < 0 || l15 > maxVectorLen || !dBuf.vectorFits(l15) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l15)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l15)
+				return dBuf.err
 			}
 			v15 := make([]*RichText, l15)
 			for i := int32(0); i < l15; i++ {
@@ -147086,7 +147435,8 @@ func (m *TLMessageReplyHeader) Decode(dBuf *DecodeBuf) error {
 			}
 			l11 := dBuf.Int()
 			if l11 < 0 || l11 > maxVectorLen || !dBuf.vectorFits(l11) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l11)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l11)
+				return dBuf.err
 			}
 			v11 := make([]*MessageEntity, l11)
 			for i := int32(0); i < l11; i++ {
@@ -147155,7 +147505,8 @@ func (m *TLMessageReplyHeader) Decode(dBuf *DecodeBuf) error {
 			}
 			l11 := dBuf.Int()
 			if l11 < 0 || l11 > maxVectorLen || !dBuf.vectorFits(l11) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l11)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l11)
+				return dBuf.err
 			}
 			v11 := make([]*MessageEntity, l11)
 			for i := int32(0); i < l11; i++ {
@@ -147220,7 +147571,8 @@ func (m *TLMessageReplyHeader) Decode(dBuf *DecodeBuf) error {
 			}
 			l11 := dBuf.Int()
 			if l11 < 0 || l11 > maxVectorLen || !dBuf.vectorFits(l11) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l11)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l11)
+				return dBuf.err
 			}
 			v11 := make([]*MessageEntity, l11)
 			for i := int32(0); i < l11; i++ {
@@ -147281,7 +147633,8 @@ func (m *TLMessageReplyHeader) Decode(dBuf *DecodeBuf) error {
 			}
 			l11 := dBuf.Int()
 			if l11 < 0 || l11 > maxVectorLen || !dBuf.vectorFits(l11) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l11)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l11)
+				return dBuf.err
 			}
 			v11 := make([]*MessageEntity, l11)
 			for i := int32(0); i < l11; i++ {
@@ -149854,7 +150207,8 @@ func (m *TLMessagesAllStickers) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*StickerSet, l1)
 		for i := int32(0); i < l1; i++ {
@@ -150001,7 +150355,8 @@ func (m *TLMessagesArchivedStickers) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*StickerSetCovered, l1)
 		for i := int32(0); i < l1; i++ {
@@ -150238,7 +150593,8 @@ func (m *TLMessagesAvailableEffects) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*AvailableEffect, l1)
 		for i := int32(0); i < l1; i++ {
@@ -150254,7 +150610,8 @@ func (m *TLMessagesAvailableEffects) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*Document, l2)
 		for i := int32(0); i < l2; i++ {
@@ -150471,7 +150828,8 @@ func (m *TLMessagesAvailableReactions) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*AvailableReaction, l1)
 		for i := int32(0); i < l1; i++ {
@@ -151235,7 +151593,8 @@ func (m *TLMessagesBotResults) Decode(dBuf *DecodeBuf) error {
 		}
 		l6 := dBuf.Int()
 		if l6 < 0 || l6 > maxVectorLen || !dBuf.vectorFits(l6) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l6)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l6)
+			return dBuf.err
 		}
 		v6 := make([]*BotInlineResult, l6)
 		for i := int32(0); i < l6; i++ {
@@ -151252,7 +151611,8 @@ func (m *TLMessagesBotResults) Decode(dBuf *DecodeBuf) error {
 		}
 		l8 := dBuf.Int()
 		if l8 < 0 || l8 > maxVectorLen || !dBuf.vectorFits(l8) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l8)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l8)
+			return dBuf.err
 		}
 		v8 := make([]*User, l8)
 		for i := int32(0); i < l8; i++ {
@@ -151285,7 +151645,8 @@ func (m *TLMessagesBotResults) Decode(dBuf *DecodeBuf) error {
 		}
 		l6 := dBuf.Int()
 		if l6 < 0 || l6 > maxVectorLen || !dBuf.vectorFits(l6) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l6)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l6)
+			return dBuf.err
 		}
 		v6 := make([]*BotInlineResult, l6)
 		for i := int32(0); i < l6; i++ {
@@ -151302,7 +151663,8 @@ func (m *TLMessagesBotResults) Decode(dBuf *DecodeBuf) error {
 		}
 		l8 := dBuf.Int()
 		if l8 < 0 || l8 > maxVectorLen || !dBuf.vectorFits(l8) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l8)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l8)
+			return dBuf.err
 		}
 		v8 := make([]*User, l8)
 		for i := int32(0); i < l8; i++ {
@@ -151596,7 +151958,8 @@ func (m *TLMessagesChatAdminsWithInvites) Decode(dBuf *DecodeBuf) error {
 		}
 		l0 := dBuf.Int()
 		if l0 < 0 || l0 > maxVectorLen || !dBuf.vectorFits(l0) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l0)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l0)
+			return dBuf.err
 		}
 		v0 := make([]*ChatAdminWithInvites, l0)
 		for i := int32(0); i < l0; i++ {
@@ -151612,7 +151975,8 @@ func (m *TLMessagesChatAdminsWithInvites) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*User, l1)
 		for i := int32(0); i < l1; i++ {
@@ -151783,7 +152147,8 @@ func (m *TLMessagesChatFull) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*Chat, l1)
 		for i := int32(0); i < l1; i++ {
@@ -151799,7 +152164,8 @@ func (m *TLMessagesChatFull) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*User, l2)
 		for i := int32(0); i < l2; i++ {
@@ -151968,7 +152334,8 @@ func (m *TLMessagesChatInviteImporters) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*ChatInviteImporter, l1)
 		for i := int32(0); i < l1; i++ {
@@ -151984,7 +152351,8 @@ func (m *TLMessagesChatInviteImporters) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*User, l2)
 		for i := int32(0); i < l2; i++ {
@@ -152277,7 +152645,8 @@ func (m *TLMessagesChatInviteJoinResultWebView) Decode(dBuf *DecodeBuf) error {
 		}
 		l3 := dBuf.Int()
 		if l3 < 0 || l3 > maxVectorLen || !dBuf.vectorFits(l3) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l3)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l3)
+			return dBuf.err
 		}
 		v3 := make([]*User, l3)
 		for i := int32(0); i < l3; i++ {
@@ -152301,7 +152670,8 @@ func (m *TLMessagesChatInviteJoinResultWebView) Decode(dBuf *DecodeBuf) error {
 		}
 		l3 := dBuf.Int()
 		if l3 < 0 || l3 > maxVectorLen || !dBuf.vectorFits(l3) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l3)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l3)
+			return dBuf.err
 		}
 		v3 := make([]*User, l3)
 		for i := int32(0); i < l3; i++ {
@@ -152322,7 +152692,8 @@ func (m *TLMessagesChatInviteJoinResultWebView) Decode(dBuf *DecodeBuf) error {
 		}
 		l3 := dBuf.Int()
 		if l3 < 0 || l3 > maxVectorLen || !dBuf.vectorFits(l3) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l3)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l3)
+			return dBuf.err
 		}
 		v3 := make([]*User, l3)
 		for i := int32(0); i < l3; i++ {
@@ -152481,7 +152852,8 @@ func (m *TLMessagesChats) Decode(dBuf *DecodeBuf) error {
 		}
 		l0 := dBuf.Int()
 		if l0 < 0 || l0 > maxVectorLen || !dBuf.vectorFits(l0) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l0)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l0)
+			return dBuf.err
 		}
 		v0 := make([]*Chat, l0)
 		for i := int32(0); i < l0; i++ {
@@ -152575,7 +152947,8 @@ func (m *TLMessagesChatsSlice) Decode(dBuf *DecodeBuf) error {
 		}
 		l0 := dBuf.Int()
 		if l0 < 0 || l0 > maxVectorLen || !dBuf.vectorFits(l0) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l0)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l0)
+			return dBuf.err
 		}
 		v0 := make([]*Chat, l0)
 		for i := int32(0); i < l0; i++ {
@@ -153313,7 +153686,8 @@ func (m *TLMessagesDialogFilters) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*DialogFilter, l2)
 		for i := int32(0); i < l2; i++ {
@@ -153550,7 +153924,8 @@ func (m *TLMessagesDialogs) Decode(dBuf *DecodeBuf) error {
 		}
 		l0 := dBuf.Int()
 		if l0 < 0 || l0 > maxVectorLen || !dBuf.vectorFits(l0) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l0)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l0)
+			return dBuf.err
 		}
 		v0 := make([]*Dialog, l0)
 		for i := int32(0); i < l0; i++ {
@@ -153566,7 +153941,8 @@ func (m *TLMessagesDialogs) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*Message, l1)
 		for i := int32(0); i < l1; i++ {
@@ -153582,7 +153958,8 @@ func (m *TLMessagesDialogs) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*Chat, l2)
 		for i := int32(0); i < l2; i++ {
@@ -153598,7 +153975,8 @@ func (m *TLMessagesDialogs) Decode(dBuf *DecodeBuf) error {
 		}
 		l3 := dBuf.Int()
 		if l3 < 0 || l3 > maxVectorLen || !dBuf.vectorFits(l3) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l3)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l3)
+			return dBuf.err
 		}
 		v3 := make([]*User, l3)
 		for i := int32(0); i < l3; i++ {
@@ -153752,7 +154130,8 @@ func (m *TLMessagesDialogsSlice) Decode(dBuf *DecodeBuf) error {
 		}
 		l0 := dBuf.Int()
 		if l0 < 0 || l0 > maxVectorLen || !dBuf.vectorFits(l0) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l0)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l0)
+			return dBuf.err
 		}
 		v0 := make([]*Dialog, l0)
 		for i := int32(0); i < l0; i++ {
@@ -153768,7 +154147,8 @@ func (m *TLMessagesDialogsSlice) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*Message, l1)
 		for i := int32(0); i < l1; i++ {
@@ -153784,7 +154164,8 @@ func (m *TLMessagesDialogsSlice) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*Chat, l2)
 		for i := int32(0); i < l2; i++ {
@@ -153800,7 +154181,8 @@ func (m *TLMessagesDialogsSlice) Decode(dBuf *DecodeBuf) error {
 		}
 		l3 := dBuf.Int()
 		if l3 < 0 || l3 > maxVectorLen || !dBuf.vectorFits(l3) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l3)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l3)
+			return dBuf.err
 		}
 		v3 := make([]*User, l3)
 		for i := int32(0); i < l3; i++ {
@@ -154097,7 +154479,8 @@ func (m *TLMessagesDiscussionMessage) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*Message, l1)
 		for i := int32(0); i < l1; i++ {
@@ -154126,7 +154509,8 @@ func (m *TLMessagesDiscussionMessage) Decode(dBuf *DecodeBuf) error {
 		}
 		l6 := dBuf.Int()
 		if l6 < 0 || l6 > maxVectorLen || !dBuf.vectorFits(l6) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l6)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l6)
+			return dBuf.err
 		}
 		v6 := make([]*Chat, l6)
 		for i := int32(0); i < l6; i++ {
@@ -154142,7 +154526,8 @@ func (m *TLMessagesDiscussionMessage) Decode(dBuf *DecodeBuf) error {
 		}
 		l7 := dBuf.Int()
 		if l7 < 0 || l7 > maxVectorLen || !dBuf.vectorFits(l7) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l7)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l7)
+			return dBuf.err
 		}
 		v7 := make([]*User, l7)
 		for i := int32(0); i < l7; i++ {
@@ -154707,7 +155092,8 @@ func (m *TLMessagesEmojiGroups) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*EmojiGroup, l1)
 		for i := int32(0); i < l1; i++ {
@@ -154876,7 +155262,8 @@ func (m *TLMessagesExportedChatInvite) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*User, l1)
 		for i := int32(0); i < l1; i++ {
@@ -154986,7 +155373,8 @@ func (m *TLMessagesExportedChatInviteReplaced) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*User, l1)
 		for i := int32(0); i < l1; i++ {
@@ -155153,7 +155541,8 @@ func (m *TLMessagesExportedChatInvites) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*ExportedChatInvite, l1)
 		for i := int32(0); i < l1; i++ {
@@ -155169,7 +155558,8 @@ func (m *TLMessagesExportedChatInvites) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*User, l2)
 		for i := int32(0); i < l2; i++ {
@@ -155406,7 +155796,8 @@ func (m *TLMessagesFavedStickers) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*StickerPack, l1)
 		for i := int32(0); i < l1; i++ {
@@ -155422,7 +155813,8 @@ func (m *TLMessagesFavedStickers) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*Document, l2)
 		for i := int32(0); i < l2; i++ {
@@ -155707,7 +156099,8 @@ func (m *TLMessagesFeaturedStickers) Decode(dBuf *DecodeBuf) error {
 		}
 		l4 := dBuf.Int()
 		if l4 < 0 || l4 > maxVectorLen || !dBuf.vectorFits(l4) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l4)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l4)
+			return dBuf.err
 		}
 		v4 := make([]*StickerSetCovered, l4)
 		for i := int32(0); i < l4; i++ {
@@ -155729,7 +156122,8 @@ func (m *TLMessagesFeaturedStickers) Decode(dBuf *DecodeBuf) error {
 		}
 		l4 := dBuf.Int()
 		if l4 < 0 || l4 > maxVectorLen || !dBuf.vectorFits(l4) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l4)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l4)
+			return dBuf.err
 		}
 		v4 := make([]*StickerSetCovered, l4)
 		for i := int32(0); i < l4; i++ {
@@ -155966,7 +156360,8 @@ func (m *TLMessagesForumTopics) Decode(dBuf *DecodeBuf) error {
 		}
 		l3 := dBuf.Int()
 		if l3 < 0 || l3 > maxVectorLen || !dBuf.vectorFits(l3) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l3)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l3)
+			return dBuf.err
 		}
 		v3 := make([]*ForumTopic, l3)
 		for i := int32(0); i < l3; i++ {
@@ -155982,7 +156377,8 @@ func (m *TLMessagesForumTopics) Decode(dBuf *DecodeBuf) error {
 		}
 		l4 := dBuf.Int()
 		if l4 < 0 || l4 > maxVectorLen || !dBuf.vectorFits(l4) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l4)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l4)
+			return dBuf.err
 		}
 		v4 := make([]*Message, l4)
 		for i := int32(0); i < l4; i++ {
@@ -155998,7 +156394,8 @@ func (m *TLMessagesForumTopics) Decode(dBuf *DecodeBuf) error {
 		}
 		l5 := dBuf.Int()
 		if l5 < 0 || l5 > maxVectorLen || !dBuf.vectorFits(l5) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l5)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l5)
+			return dBuf.err
 		}
 		v5 := make([]*Chat, l5)
 		for i := int32(0); i < l5; i++ {
@@ -156014,7 +156411,8 @@ func (m *TLMessagesForumTopics) Decode(dBuf *DecodeBuf) error {
 		}
 		l6 := dBuf.Int()
 		if l6 < 0 || l6 > maxVectorLen || !dBuf.vectorFits(l6) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l6)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l6)
+			return dBuf.err
 		}
 		v6 := make([]*User, l6)
 		for i := int32(0); i < l6; i++ {
@@ -156232,7 +156630,8 @@ func (m *TLMessagesFoundStickerSets) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*StickerSetCovered, l1)
 		for i := int32(0); i < l1; i++ {
@@ -156509,7 +156908,8 @@ func (m *TLMessagesFoundStickers) Decode(dBuf *DecodeBuf) error {
 		}
 		l3 := dBuf.Int()
 		if l3 < 0 || l3 > maxVectorLen || !dBuf.vectorFits(l3) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l3)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l3)
+			return dBuf.err
 		}
 		v3 := make([]*Document, l3)
 		for i := int32(0); i < l3; i++ {
@@ -156670,7 +157070,8 @@ func (m *TLMessagesHighScores) Decode(dBuf *DecodeBuf) error {
 		}
 		l0 := dBuf.Int()
 		if l0 < 0 || l0 > maxVectorLen || !dBuf.vectorFits(l0) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l0)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l0)
+			return dBuf.err
 		}
 		v0 := make([]*HighScore, l0)
 		for i := int32(0); i < l0; i++ {
@@ -156686,7 +157087,8 @@ func (m *TLMessagesHighScores) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*User, l1)
 		for i := int32(0); i < l1; i++ {
@@ -157117,7 +157519,8 @@ func (m *TLMessagesInactiveChats) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*Chat, l1)
 		for i := int32(0); i < l1; i++ {
@@ -157133,7 +157536,8 @@ func (m *TLMessagesInactiveChats) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*User, l2)
 		for i := int32(0); i < l2; i++ {
@@ -157286,7 +157690,8 @@ func (m *TLMessagesInvitedUsers) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*MissingInvitee, l1)
 		for i := int32(0); i < l1; i++ {
@@ -157634,7 +158039,8 @@ func (m *TLMessagesMessageReactionsList) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*MessagePeerReaction, l2)
 		for i := int32(0); i < l2; i++ {
@@ -157650,7 +158056,8 @@ func (m *TLMessagesMessageReactionsList) Decode(dBuf *DecodeBuf) error {
 		}
 		l3 := dBuf.Int()
 		if l3 < 0 || l3 > maxVectorLen || !dBuf.vectorFits(l3) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l3)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l3)
+			return dBuf.err
 		}
 		v3 := make([]*Chat, l3)
 		for i := int32(0); i < l3; i++ {
@@ -157666,7 +158073,8 @@ func (m *TLMessagesMessageReactionsList) Decode(dBuf *DecodeBuf) error {
 		}
 		l4 := dBuf.Int()
 		if l4 < 0 || l4 > maxVectorLen || !dBuf.vectorFits(l4) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l4)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l4)
+			return dBuf.err
 		}
 		v4 := make([]*User, l4)
 		for i := int32(0); i < l4; i++ {
@@ -157851,7 +158259,8 @@ func (m *TLMessagesMessageViews) Decode(dBuf *DecodeBuf) error {
 		}
 		l0 := dBuf.Int()
 		if l0 < 0 || l0 > maxVectorLen || !dBuf.vectorFits(l0) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l0)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l0)
+			return dBuf.err
 		}
 		v0 := make([]*MessageViews, l0)
 		for i := int32(0); i < l0; i++ {
@@ -157867,7 +158276,8 @@ func (m *TLMessagesMessageViews) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*Chat, l1)
 		for i := int32(0); i < l1; i++ {
@@ -157883,7 +158293,8 @@ func (m *TLMessagesMessageViews) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*User, l2)
 		for i := int32(0); i < l2; i++ {
@@ -158205,7 +158616,8 @@ func (m *TLMessagesMessages) Decode(dBuf *DecodeBuf) error {
 		}
 		l0 := dBuf.Int()
 		if l0 < 0 || l0 > maxVectorLen || !dBuf.vectorFits(l0) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l0)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l0)
+			return dBuf.err
 		}
 		v0 := make([]*Message, l0)
 		for i := int32(0); i < l0; i++ {
@@ -158221,7 +158633,8 @@ func (m *TLMessagesMessages) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*ForumTopic, l1)
 		for i := int32(0); i < l1; i++ {
@@ -158237,7 +158650,8 @@ func (m *TLMessagesMessages) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*Chat, l2)
 		for i := int32(0); i < l2; i++ {
@@ -158253,7 +158667,8 @@ func (m *TLMessagesMessages) Decode(dBuf *DecodeBuf) error {
 		}
 		l3 := dBuf.Int()
 		if l3 < 0 || l3 > maxVectorLen || !dBuf.vectorFits(l3) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l3)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l3)
+			return dBuf.err
 		}
 		v3 := make([]*User, l3)
 		for i := int32(0); i < l3; i++ {
@@ -158271,7 +158686,8 @@ func (m *TLMessagesMessages) Decode(dBuf *DecodeBuf) error {
 		}
 		l0 := dBuf.Int()
 		if l0 < 0 || l0 > maxVectorLen || !dBuf.vectorFits(l0) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l0)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l0)
+			return dBuf.err
 		}
 		v0 := make([]*Message, l0)
 		for i := int32(0); i < l0; i++ {
@@ -158287,7 +158703,8 @@ func (m *TLMessagesMessages) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*Chat, l2)
 		for i := int32(0); i < l2; i++ {
@@ -158303,7 +158720,8 @@ func (m *TLMessagesMessages) Decode(dBuf *DecodeBuf) error {
 		}
 		l3 := dBuf.Int()
 		if l3 < 0 || l3 > maxVectorLen || !dBuf.vectorFits(l3) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l3)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l3)
+			return dBuf.err
 		}
 		v3 := make([]*User, l3)
 		for i := int32(0); i < l3; i++ {
@@ -158704,7 +159122,8 @@ func (m *TLMessagesMessagesSlice) Decode(dBuf *DecodeBuf) error {
 		}
 		l0 := dBuf.Int()
 		if l0 < 0 || l0 > maxVectorLen || !dBuf.vectorFits(l0) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l0)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l0)
+			return dBuf.err
 		}
 		v0 := make([]*Message, l0)
 		for i := int32(0); i < l0; i++ {
@@ -158720,7 +159139,8 @@ func (m *TLMessagesMessagesSlice) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*ForumTopic, l1)
 		for i := int32(0); i < l1; i++ {
@@ -158736,7 +159156,8 @@ func (m *TLMessagesMessagesSlice) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*Chat, l2)
 		for i := int32(0); i < l2; i++ {
@@ -158752,7 +159173,8 @@ func (m *TLMessagesMessagesSlice) Decode(dBuf *DecodeBuf) error {
 		}
 		l3 := dBuf.Int()
 		if l3 < 0 || l3 > maxVectorLen || !dBuf.vectorFits(l3) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l3)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l3)
+			return dBuf.err
 		}
 		v3 := make([]*User, l3)
 		for i := int32(0); i < l3; i++ {
@@ -158789,7 +159211,8 @@ func (m *TLMessagesMessagesSlice) Decode(dBuf *DecodeBuf) error {
 		}
 		l0 := dBuf.Int()
 		if l0 < 0 || l0 > maxVectorLen || !dBuf.vectorFits(l0) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l0)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l0)
+			return dBuf.err
 		}
 		v0 := make([]*Message, l0)
 		for i := int32(0); i < l0; i++ {
@@ -158805,7 +159228,8 @@ func (m *TLMessagesMessagesSlice) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*Chat, l2)
 		for i := int32(0); i < l2; i++ {
@@ -158821,7 +159245,8 @@ func (m *TLMessagesMessagesSlice) Decode(dBuf *DecodeBuf) error {
 		}
 		l3 := dBuf.Int()
 		if l3 < 0 || l3 > maxVectorLen || !dBuf.vectorFits(l3) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l3)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l3)
+			return dBuf.err
 		}
 		v3 := make([]*User, l3)
 		for i := int32(0); i < l3; i++ {
@@ -158853,7 +159278,8 @@ func (m *TLMessagesMessagesSlice) Decode(dBuf *DecodeBuf) error {
 		}
 		l0 := dBuf.Int()
 		if l0 < 0 || l0 > maxVectorLen || !dBuf.vectorFits(l0) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l0)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l0)
+			return dBuf.err
 		}
 		v0 := make([]*Message, l0)
 		for i := int32(0); i < l0; i++ {
@@ -158869,7 +159295,8 @@ func (m *TLMessagesMessagesSlice) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*Chat, l2)
 		for i := int32(0); i < l2; i++ {
@@ -158885,7 +159312,8 @@ func (m *TLMessagesMessagesSlice) Decode(dBuf *DecodeBuf) error {
 		}
 		l3 := dBuf.Int()
 		if l3 < 0 || l3 > maxVectorLen || !dBuf.vectorFits(l3) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l3)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l3)
+			return dBuf.err
 		}
 		v3 := make([]*User, l3)
 		for i := int32(0); i < l3; i++ {
@@ -159164,7 +159592,8 @@ func (m *TLMessagesChannelMessages) Decode(dBuf *DecodeBuf) error {
 		}
 		l0 := dBuf.Int()
 		if l0 < 0 || l0 > maxVectorLen || !dBuf.vectorFits(l0) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l0)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l0)
+			return dBuf.err
 		}
 		v0 := make([]*Message, l0)
 		for i := int32(0); i < l0; i++ {
@@ -159180,7 +159609,8 @@ func (m *TLMessagesChannelMessages) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*ForumTopic, l1)
 		for i := int32(0); i < l1; i++ {
@@ -159196,7 +159626,8 @@ func (m *TLMessagesChannelMessages) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*Chat, l2)
 		for i := int32(0); i < l2; i++ {
@@ -159212,7 +159643,8 @@ func (m *TLMessagesChannelMessages) Decode(dBuf *DecodeBuf) error {
 		}
 		l3 := dBuf.Int()
 		if l3 < 0 || l3 > maxVectorLen || !dBuf.vectorFits(l3) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l3)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l3)
+			return dBuf.err
 		}
 		v3 := make([]*User, l3)
 		for i := int32(0); i < l3; i++ {
@@ -159241,7 +159673,8 @@ func (m *TLMessagesChannelMessages) Decode(dBuf *DecodeBuf) error {
 		}
 		l0 := dBuf.Int()
 		if l0 < 0 || l0 > maxVectorLen || !dBuf.vectorFits(l0) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l0)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l0)
+			return dBuf.err
 		}
 		v0 := make([]*Message, l0)
 		for i := int32(0); i < l0; i++ {
@@ -159257,7 +159690,8 @@ func (m *TLMessagesChannelMessages) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*Chat, l2)
 		for i := int32(0); i < l2; i++ {
@@ -159273,7 +159707,8 @@ func (m *TLMessagesChannelMessages) Decode(dBuf *DecodeBuf) error {
 		}
 		l3 := dBuf.Int()
 		if l3 < 0 || l3 > maxVectorLen || !dBuf.vectorFits(l3) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l3)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l3)
+			return dBuf.err
 		}
 		v3 := make([]*User, l3)
 		for i := int32(0); i < l3; i++ {
@@ -159478,7 +159913,8 @@ func (m *TLMessagesMyStickers) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*StickerSetCovered, l1)
 		for i := int32(0); i < l1; i++ {
@@ -159684,7 +160120,8 @@ func (m *TLMessagesPeerDialogs) Decode(dBuf *DecodeBuf) error {
 		}
 		l0 := dBuf.Int()
 		if l0 < 0 || l0 > maxVectorLen || !dBuf.vectorFits(l0) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l0)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l0)
+			return dBuf.err
 		}
 		v0 := make([]*Dialog, l0)
 		for i := int32(0); i < l0; i++ {
@@ -159700,7 +160137,8 @@ func (m *TLMessagesPeerDialogs) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*Message, l1)
 		for i := int32(0); i < l1; i++ {
@@ -159716,7 +160154,8 @@ func (m *TLMessagesPeerDialogs) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*Chat, l2)
 		for i := int32(0); i < l2; i++ {
@@ -159732,7 +160171,8 @@ func (m *TLMessagesPeerDialogs) Decode(dBuf *DecodeBuf) error {
 		}
 		l3 := dBuf.Int()
 		if l3 < 0 || l3 > maxVectorLen || !dBuf.vectorFits(l3) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l3)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l3)
+			return dBuf.err
 		}
 		v3 := make([]*User, l3)
 		for i := int32(0); i < l3; i++ {
@@ -159907,7 +160347,8 @@ func (m *TLMessagesPeerSettings) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*Chat, l1)
 		for i := int32(0); i < l1; i++ {
@@ -159923,7 +160364,8 @@ func (m *TLMessagesPeerSettings) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*User, l2)
 		for i := int32(0); i < l2; i++ {
@@ -160108,7 +160550,8 @@ func (m *TLMessagesPreparedInlineMessage) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*InlineQueryPeerType, l2)
 		for i := int32(0); i < l2; i++ {
@@ -160125,7 +160568,8 @@ func (m *TLMessagesPreparedInlineMessage) Decode(dBuf *DecodeBuf) error {
 		}
 		l4 := dBuf.Int()
 		if l4 < 0 || l4 > maxVectorLen || !dBuf.vectorFits(l4) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l4)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l4)
+			return dBuf.err
 		}
 		v4 := make([]*User, l4)
 		for i := int32(0); i < l4; i++ {
@@ -160344,7 +160788,8 @@ func (m *TLMessagesQuickReplies) Decode(dBuf *DecodeBuf) error {
 		}
 		l0 := dBuf.Int()
 		if l0 < 0 || l0 > maxVectorLen || !dBuf.vectorFits(l0) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l0)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l0)
+			return dBuf.err
 		}
 		v0 := make([]*QuickReply, l0)
 		for i := int32(0); i < l0; i++ {
@@ -160360,7 +160805,8 @@ func (m *TLMessagesQuickReplies) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*Message, l1)
 		for i := int32(0); i < l1; i++ {
@@ -160376,7 +160822,8 @@ func (m *TLMessagesQuickReplies) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*Chat, l2)
 		for i := int32(0); i < l2; i++ {
@@ -160392,7 +160839,8 @@ func (m *TLMessagesQuickReplies) Decode(dBuf *DecodeBuf) error {
 		}
 		l3 := dBuf.Int()
 		if l3 < 0 || l3 > maxVectorLen || !dBuf.vectorFits(l3) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l3)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l3)
+			return dBuf.err
 		}
 		v3 := make([]*User, l3)
 		for i := int32(0); i < l3; i++ {
@@ -160661,7 +161109,8 @@ func (m *TLMessagesReactions) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*Reaction, l1)
 		for i := int32(0); i < l1; i++ {
@@ -160903,7 +161352,8 @@ func (m *TLMessagesRecentStickers) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*StickerPack, l1)
 		for i := int32(0); i < l1; i++ {
@@ -160919,7 +161369,8 @@ func (m *TLMessagesRecentStickers) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*Document, l2)
 		for i := int32(0); i < l2; i++ {
@@ -161158,7 +161609,8 @@ func (m *TLMessagesSavedDialogs) Decode(dBuf *DecodeBuf) error {
 		}
 		l0 := dBuf.Int()
 		if l0 < 0 || l0 > maxVectorLen || !dBuf.vectorFits(l0) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l0)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l0)
+			return dBuf.err
 		}
 		v0 := make([]*SavedDialog, l0)
 		for i := int32(0); i < l0; i++ {
@@ -161174,7 +161626,8 @@ func (m *TLMessagesSavedDialogs) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*Message, l1)
 		for i := int32(0); i < l1; i++ {
@@ -161190,7 +161643,8 @@ func (m *TLMessagesSavedDialogs) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*Chat, l2)
 		for i := int32(0); i < l2; i++ {
@@ -161206,7 +161660,8 @@ func (m *TLMessagesSavedDialogs) Decode(dBuf *DecodeBuf) error {
 		}
 		l3 := dBuf.Int()
 		if l3 < 0 || l3 > maxVectorLen || !dBuf.vectorFits(l3) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l3)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l3)
+			return dBuf.err
 		}
 		v3 := make([]*User, l3)
 		for i := int32(0); i < l3; i++ {
@@ -161360,7 +161815,8 @@ func (m *TLMessagesSavedDialogsSlice) Decode(dBuf *DecodeBuf) error {
 		}
 		l0 := dBuf.Int()
 		if l0 < 0 || l0 > maxVectorLen || !dBuf.vectorFits(l0) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l0)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l0)
+			return dBuf.err
 		}
 		v0 := make([]*SavedDialog, l0)
 		for i := int32(0); i < l0; i++ {
@@ -161376,7 +161832,8 @@ func (m *TLMessagesSavedDialogsSlice) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*Message, l1)
 		for i := int32(0); i < l1; i++ {
@@ -161392,7 +161849,8 @@ func (m *TLMessagesSavedDialogsSlice) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*Chat, l2)
 		for i := int32(0); i < l2; i++ {
@@ -161408,7 +161866,8 @@ func (m *TLMessagesSavedDialogsSlice) Decode(dBuf *DecodeBuf) error {
 		}
 		l3 := dBuf.Int()
 		if l3 < 0 || l3 > maxVectorLen || !dBuf.vectorFits(l3) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l3)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l3)
+			return dBuf.err
 		}
 		v3 := make([]*User, l3)
 		for i := int32(0); i < l3; i++ {
@@ -161683,7 +162142,8 @@ func (m *TLMessagesSavedGifs) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*Document, l1)
 		for i := int32(0); i < l1; i++ {
@@ -161899,7 +162359,8 @@ func (m *TLMessagesSavedReactionTags) Decode(dBuf *DecodeBuf) error {
 		}
 		l0 := dBuf.Int()
 		if l0 < 0 || l0 > maxVectorLen || !dBuf.vectorFits(l0) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l0)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l0)
+			return dBuf.err
 		}
 		v0 := make([]*SavedReactionTag, l0)
 		for i := int32(0); i < l0; i++ {
@@ -162305,7 +162766,8 @@ func (m *TLMessagesSearchResultsCalendar) Decode(dBuf *DecodeBuf) error {
 		}
 		l6 := dBuf.Int()
 		if l6 < 0 || l6 > maxVectorLen || !dBuf.vectorFits(l6) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l6)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l6)
+			return dBuf.err
 		}
 		v6 := make([]*SearchResultsCalendarPeriod, l6)
 		for i := int32(0); i < l6; i++ {
@@ -162321,7 +162783,8 @@ func (m *TLMessagesSearchResultsCalendar) Decode(dBuf *DecodeBuf) error {
 		}
 		l7 := dBuf.Int()
 		if l7 < 0 || l7 > maxVectorLen || !dBuf.vectorFits(l7) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l7)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l7)
+			return dBuf.err
 		}
 		v7 := make([]*Message, l7)
 		for i := int32(0); i < l7; i++ {
@@ -162337,7 +162800,8 @@ func (m *TLMessagesSearchResultsCalendar) Decode(dBuf *DecodeBuf) error {
 		}
 		l8 := dBuf.Int()
 		if l8 < 0 || l8 > maxVectorLen || !dBuf.vectorFits(l8) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l8)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l8)
+			return dBuf.err
 		}
 		v8 := make([]*Chat, l8)
 		for i := int32(0); i < l8; i++ {
@@ -162353,7 +162817,8 @@ func (m *TLMessagesSearchResultsCalendar) Decode(dBuf *DecodeBuf) error {
 		}
 		l9 := dBuf.Int()
 		if l9 < 0 || l9 > maxVectorLen || !dBuf.vectorFits(l9) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l9)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l9)
+			return dBuf.err
 		}
 		v9 := make([]*User, l9)
 		for i := int32(0); i < l9; i++ {
@@ -162504,7 +162969,8 @@ func (m *TLMessagesSearchResultsPositions) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*SearchResultsPosition, l1)
 		for i := int32(0); i < l1; i++ {
@@ -163099,7 +163565,8 @@ func (m *TLMessagesSponsoredMessages) Decode(dBuf *DecodeBuf) error {
 		}
 		l4 := dBuf.Int()
 		if l4 < 0 || l4 > maxVectorLen || !dBuf.vectorFits(l4) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l4)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l4)
+			return dBuf.err
 		}
 		v4 := make([]*SponsoredMessage, l4)
 		for i := int32(0); i < l4; i++ {
@@ -163115,7 +163582,8 @@ func (m *TLMessagesSponsoredMessages) Decode(dBuf *DecodeBuf) error {
 		}
 		l5 := dBuf.Int()
 		if l5 < 0 || l5 > maxVectorLen || !dBuf.vectorFits(l5) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l5)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l5)
+			return dBuf.err
 		}
 		v5 := make([]*Chat, l5)
 		for i := int32(0); i < l5; i++ {
@@ -163131,7 +163599,8 @@ func (m *TLMessagesSponsoredMessages) Decode(dBuf *DecodeBuf) error {
 		}
 		l6 := dBuf.Int()
 		if l6 < 0 || l6 > maxVectorLen || !dBuf.vectorFits(l6) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l6)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l6)
+			return dBuf.err
 		}
 		v6 := make([]*User, l6)
 		for i := int32(0); i < l6; i++ {
@@ -163155,7 +163624,8 @@ func (m *TLMessagesSponsoredMessages) Decode(dBuf *DecodeBuf) error {
 		}
 		l4 := dBuf.Int()
 		if l4 < 0 || l4 > maxVectorLen || !dBuf.vectorFits(l4) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l4)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l4)
+			return dBuf.err
 		}
 		v4 := make([]*SponsoredMessage, l4)
 		for i := int32(0); i < l4; i++ {
@@ -163171,7 +163641,8 @@ func (m *TLMessagesSponsoredMessages) Decode(dBuf *DecodeBuf) error {
 		}
 		l5 := dBuf.Int()
 		if l5 < 0 || l5 > maxVectorLen || !dBuf.vectorFits(l5) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l5)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l5)
+			return dBuf.err
 		}
 		v5 := make([]*Chat, l5)
 		for i := int32(0); i < l5; i++ {
@@ -163187,7 +163658,8 @@ func (m *TLMessagesSponsoredMessages) Decode(dBuf *DecodeBuf) error {
 		}
 		l6 := dBuf.Int()
 		if l6 < 0 || l6 > maxVectorLen || !dBuf.vectorFits(l6) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l6)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l6)
+			return dBuf.err
 		}
 		v6 := make([]*User, l6)
 		for i := int32(0); i < l6; i++ {
@@ -163205,7 +163677,8 @@ func (m *TLMessagesSponsoredMessages) Decode(dBuf *DecodeBuf) error {
 		}
 		l4 := dBuf.Int()
 		if l4 < 0 || l4 > maxVectorLen || !dBuf.vectorFits(l4) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l4)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l4)
+			return dBuf.err
 		}
 		v4 := make([]*SponsoredMessage, l4)
 		for i := int32(0); i < l4; i++ {
@@ -163221,7 +163694,8 @@ func (m *TLMessagesSponsoredMessages) Decode(dBuf *DecodeBuf) error {
 		}
 		l5 := dBuf.Int()
 		if l5 < 0 || l5 > maxVectorLen || !dBuf.vectorFits(l5) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l5)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l5)
+			return dBuf.err
 		}
 		v5 := make([]*Chat, l5)
 		for i := int32(0); i < l5; i++ {
@@ -163237,7 +163711,8 @@ func (m *TLMessagesSponsoredMessages) Decode(dBuf *DecodeBuf) error {
 		}
 		l6 := dBuf.Int()
 		if l6 < 0 || l6 > maxVectorLen || !dBuf.vectorFits(l6) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l6)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l6)
+			return dBuf.err
 		}
 		v6 := make([]*User, l6)
 		for i := int32(0); i < l6; i++ {
@@ -163541,7 +164016,8 @@ func (m *TLMessagesStickerSet) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*StickerPack, l1)
 		for i := int32(0); i < l1; i++ {
@@ -163557,7 +164033,8 @@ func (m *TLMessagesStickerSet) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*StickerKeyword, l2)
 		for i := int32(0); i < l2; i++ {
@@ -163573,7 +164050,8 @@ func (m *TLMessagesStickerSet) Decode(dBuf *DecodeBuf) error {
 		}
 		l3 := dBuf.Int()
 		if l3 < 0 || l3 > maxVectorLen || !dBuf.vectorFits(l3) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l3)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l3)
+			return dBuf.err
 		}
 		v3 := make([]*Document, l3)
 		for i := int32(0); i < l3; i++ {
@@ -163596,7 +164074,8 @@ func (m *TLMessagesStickerSet) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*StickerPack, l1)
 		for i := int32(0); i < l1; i++ {
@@ -163612,7 +164091,8 @@ func (m *TLMessagesStickerSet) Decode(dBuf *DecodeBuf) error {
 		}
 		l3 := dBuf.Int()
 		if l3 < 0 || l3 > maxVectorLen || !dBuf.vectorFits(l3) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l3)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l3)
+			return dBuf.err
 		}
 		v3 := make([]*Document, l3)
 		for i := int32(0); i < l3; i++ {
@@ -163877,7 +164357,8 @@ func (m *TLMessagesStickerSetInstallResultArchive) Decode(dBuf *DecodeBuf) error
 		}
 		l0 := dBuf.Int()
 		if l0 < 0 || l0 > maxVectorLen || !dBuf.vectorFits(l0) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l0)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l0)
+			return dBuf.err
 		}
 		v0 := make([]*StickerSetCovered, l0)
 		for i := int32(0); i < l0; i++ {
@@ -164094,7 +164575,8 @@ func (m *TLMessagesStickers) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*Document, l1)
 		for i := int32(0); i < l1; i++ {
@@ -164443,7 +164925,8 @@ func (m *TLMessagesTranslatedRichMessage) Decode(dBuf *DecodeBuf) error {
 		}
 		l0 := dBuf.Int()
 		if l0 < 0 || l0 > maxVectorLen || !dBuf.vectorFits(l0) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l0)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l0)
+			return dBuf.err
 		}
 		v0 := make([]*RichMessage, l0)
 		for i := int32(0); i < l0; i++ {
@@ -164620,7 +165103,8 @@ func (m *TLMessagesTranslateResult) Decode(dBuf *DecodeBuf) error {
 		}
 		l0 := dBuf.Int()
 		if l0 < 0 || l0 > maxVectorLen || !dBuf.vectorFits(l0) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l0)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l0)
+			return dBuf.err
 		}
 		v0 := make([]*TextWithEntities, l0)
 		for i := int32(0); i < l0; i++ {
@@ -165013,7 +165497,8 @@ func (m *TLMessagesVotesList) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*MessagePeerVote, l2)
 		for i := int32(0); i < l2; i++ {
@@ -165029,7 +165514,8 @@ func (m *TLMessagesVotesList) Decode(dBuf *DecodeBuf) error {
 		}
 		l3 := dBuf.Int()
 		if l3 < 0 || l3 > maxVectorLen || !dBuf.vectorFits(l3) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l3)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l3)
+			return dBuf.err
 		}
 		v3 := make([]*Chat, l3)
 		for i := int32(0); i < l3; i++ {
@@ -165045,7 +165531,8 @@ func (m *TLMessagesVotesList) Decode(dBuf *DecodeBuf) error {
 		}
 		l4 := dBuf.Int()
 		if l4 < 0 || l4 > maxVectorLen || !dBuf.vectorFits(l4) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l4)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l4)
+			return dBuf.err
 		}
 		v4 := make([]*User, l4)
 		for i := int32(0); i < l4; i++ {
@@ -165070,7 +165557,8 @@ func (m *TLMessagesVotesList) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*MessageUserVote, l2)
 		for i := int32(0); i < l2; i++ {
@@ -165086,7 +165574,8 @@ func (m *TLMessagesVotesList) Decode(dBuf *DecodeBuf) error {
 		}
 		l4 := dBuf.Int()
 		if l4 < 0 || l4 > maxVectorLen || !dBuf.vectorFits(l4) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l4)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l4)
+			return dBuf.err
 		}
 		v4 := make([]*User, l4)
 		for i := int32(0); i < l4; i++ {
@@ -165261,7 +165750,8 @@ func (m *TLMessagesWebPage) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*Chat, l1)
 		for i := int32(0); i < l1; i++ {
@@ -165277,7 +165767,8 @@ func (m *TLMessagesWebPage) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*User, l2)
 		for i := int32(0); i < l2; i++ {
@@ -165474,7 +165965,8 @@ func (m *TLMessagesWebPagePreview) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*Chat, l1)
 		for i := int32(0); i < l1; i++ {
@@ -165490,7 +165982,8 @@ func (m *TLMessagesWebPagePreview) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*User, l2)
 		for i := int32(0); i < l2; i++ {
@@ -165513,7 +166006,8 @@ func (m *TLMessagesWebPagePreview) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*User, l2)
 		for i := int32(0); i < l2; i++ {
@@ -166008,7 +166502,8 @@ func (m *TLMutableChat) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*ImmutableChatParticipant, l1)
 		for i := int32(0); i < l1; i++ {
@@ -166149,7 +166644,8 @@ func (m *TLMutableUsers) Decode(dBuf *DecodeBuf) error {
 		}
 		l0 := dBuf.Int()
 		if l0 < 0 || l0 > maxVectorLen || !dBuf.vectorFits(l0) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l0)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l0)
+			return dBuf.err
 		}
 		v0 := make([]*ImmutableUser, l0)
 		for i := int32(0); i < l0; i++ {
@@ -167550,7 +168046,8 @@ func (m *TLOnrampAvailability) Decode(dBuf *DecodeBuf) error {
 		}
 		l5 := dBuf.Int()
 		if l5 < 0 || l5 > maxVectorLen || !dBuf.vectorFits(l5) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l5)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l5)
+			return dBuf.err
 		}
 		v5 := make([]*OnrampMethodAvailability, l5)
 		for i := int32(0); i < l5; i++ {
@@ -168624,7 +169121,8 @@ func (m *TLPage) Decode(dBuf *DecodeBuf) error {
 		}
 		l5 := dBuf.Int()
 		if l5 < 0 || l5 > maxVectorLen || !dBuf.vectorFits(l5) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l5)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l5)
+			return dBuf.err
 		}
 		v5 := make([]*PageBlock, l5)
 		for i := int32(0); i < l5; i++ {
@@ -168640,7 +169138,8 @@ func (m *TLPage) Decode(dBuf *DecodeBuf) error {
 		}
 		l6 := dBuf.Int()
 		if l6 < 0 || l6 > maxVectorLen || !dBuf.vectorFits(l6) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l6)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l6)
+			return dBuf.err
 		}
 		v6 := make([]*Photo, l6)
 		for i := int32(0); i < l6; i++ {
@@ -168656,7 +169155,8 @@ func (m *TLPage) Decode(dBuf *DecodeBuf) error {
 		}
 		l7 := dBuf.Int()
 		if l7 < 0 || l7 > maxVectorLen || !dBuf.vectorFits(l7) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l7)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l7)
+			return dBuf.err
 		}
 		v7 := make([]*Document, l7)
 		for i := int32(0); i < l7; i++ {
@@ -169569,7 +170069,8 @@ func (m *TLPageBlockButtonRow) Decode(dBuf *DecodeBuf) error {
 		}
 		l4 := dBuf.Int()
 		if l4 < 0 || l4 > maxVectorLen || !dBuf.vectorFits(l4) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l4)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l4)
+			return dBuf.err
 		}
 		v4 := make([]*PageButton, l4)
 		for i := int32(0); i < l4; i++ {
@@ -170398,7 +170899,8 @@ func (m *TLPageBlockList) Decode(dBuf *DecodeBuf) error {
 		}
 		l12 := dBuf.Int()
 		if l12 < 0 || l12 > maxVectorLen || !dBuf.vectorFits(l12) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l12)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l12)
+			return dBuf.err
 		}
 		v12 := make([]*PageListItem, l12)
 		for i := int32(0); i < l12; i++ {
@@ -171157,7 +171659,8 @@ func (m *TLPageBlockEmbedPost) Decode(dBuf *DecodeBuf) error {
 		}
 		l30 := dBuf.Int()
 		if l30 < 0 || l30 > maxVectorLen || !dBuf.vectorFits(l30) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l30)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l30)
+			return dBuf.err
 		}
 		v30 := make([]*PageBlock, l30)
 		for i := int32(0); i < l30; i++ {
@@ -171260,7 +171763,8 @@ func (m *TLPageBlockCollage) Decode(dBuf *DecodeBuf) error {
 		}
 		l12 := dBuf.Int()
 		if l12 < 0 || l12 > maxVectorLen || !dBuf.vectorFits(l12) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l12)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l12)
+			return dBuf.err
 		}
 		v12 := make([]*PageBlock, l12)
 		for i := int32(0); i < l12; i++ {
@@ -171365,7 +171869,8 @@ func (m *TLPageBlockSlideshow) Decode(dBuf *DecodeBuf) error {
 		}
 		l12 := dBuf.Int()
 		if l12 < 0 || l12 > maxVectorLen || !dBuf.vectorFits(l12) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l12)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l12)
+			return dBuf.err
 		}
 		v12 := make([]*PageBlock, l12)
 		for i := int32(0); i < l12; i++ {
@@ -171699,7 +172204,8 @@ func (m *TLPageBlockTable) Decode(dBuf *DecodeBuf) error {
 		}
 		l37 := dBuf.Int()
 		if l37 < 0 || l37 > maxVectorLen || !dBuf.vectorFits(l37) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l37)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l37)
+			return dBuf.err
 		}
 		v37 := make([]*PageTableRow, l37)
 		for i := int32(0); i < l37; i++ {
@@ -171857,7 +172363,8 @@ func (m *TLPageBlockOrderedList) Decode(dBuf *DecodeBuf) error {
 		}
 		l12 := dBuf.Int()
 		if l12 < 0 || l12 > maxVectorLen || !dBuf.vectorFits(l12) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l12)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l12)
+			return dBuf.err
 		}
 		v12 := make([]*PageListOrderedItem, l12)
 		for i := int32(0); i < l12; i++ {
@@ -171883,7 +172390,8 @@ func (m *TLPageBlockOrderedList) Decode(dBuf *DecodeBuf) error {
 		}
 		l12 := dBuf.Int()
 		if l12 < 0 || l12 > maxVectorLen || !dBuf.vectorFits(l12) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l12)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l12)
+			return dBuf.err
 		}
 		v12 := make([]*PageListOrderedItem, l12)
 		for i := int32(0); i < l12; i++ {
@@ -172000,7 +172508,8 @@ func (m *TLPageBlockDetails) Decode(dBuf *DecodeBuf) error {
 		}
 		l30 := dBuf.Int()
 		if l30 < 0 || l30 > maxVectorLen || !dBuf.vectorFits(l30) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l30)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l30)
+			return dBuf.err
 		}
 		v30 := make([]*PageBlock, l30)
 		for i := int32(0); i < l30; i++ {
@@ -172102,7 +172611,8 @@ func (m *TLPageBlockRelatedArticles) Decode(dBuf *DecodeBuf) error {
 		}
 		l42 := dBuf.Int()
 		if l42 < 0 || l42 > maxVectorLen || !dBuf.vectorFits(l42) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l42)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l42)
+			return dBuf.err
 		}
 		v42 := make([]*PageRelatedArticle, l42)
 		for i := int32(0); i < l42; i++ {
@@ -172863,7 +173373,8 @@ func (m *TLPageBlockBlockquoteBlocks) Decode(dBuf *DecodeBuf) error {
 		}
 		l30 := dBuf.Int()
 		if l30 < 0 || l30 > maxVectorLen || !dBuf.vectorFits(l30) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l30)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l30)
+			return dBuf.err
 		}
 		v30 := make([]*PageBlock, l30)
 		for i := int32(0); i < l30; i++ {
@@ -173467,7 +173978,8 @@ func (m *TLPageListItemBlocks) Decode(dBuf *DecodeBuf) error {
 		}
 		l4 := dBuf.Int()
 		if l4 < 0 || l4 > maxVectorLen || !dBuf.vectorFits(l4) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l4)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l4)
+			return dBuf.err
 		}
 		v4 := make([]*PageBlock, l4)
 		for i := int32(0); i < l4; i++ {
@@ -173485,7 +173997,8 @@ func (m *TLPageListItemBlocks) Decode(dBuf *DecodeBuf) error {
 		}
 		l4 := dBuf.Int()
 		if l4 < 0 || l4 > maxVectorLen || !dBuf.vectorFits(l4) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l4)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l4)
+			return dBuf.err
 		}
 		v4 := make([]*PageBlock, l4)
 		for i := int32(0); i < l4; i++ {
@@ -173904,7 +174417,8 @@ func (m *TLPageListOrderedItemBlocks) Decode(dBuf *DecodeBuf) error {
 		}
 		l7 := dBuf.Int()
 		if l7 < 0 || l7 > maxVectorLen || !dBuf.vectorFits(l7) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l7)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l7)
+			return dBuf.err
 		}
 		v7 := make([]*PageBlock, l7)
 		for i := int32(0); i < l7; i++ {
@@ -173931,7 +174445,8 @@ func (m *TLPageListOrderedItemBlocks) Decode(dBuf *DecodeBuf) error {
 		}
 		l7 := dBuf.Int()
 		if l7 < 0 || l7 > maxVectorLen || !dBuf.vectorFits(l7) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l7)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l7)
+			return dBuf.err
 		}
 		v7 := make([]*PageBlock, l7)
 		for i := int32(0); i < l7; i++ {
@@ -174480,7 +174995,8 @@ func (m *TLPageTableRow) Decode(dBuf *DecodeBuf) error {
 		}
 		l0 := dBuf.Int()
 		if l0 < 0 || l0 > maxVectorLen || !dBuf.vectorFits(l0) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l0)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l0)
+			return dBuf.err
 		}
 		v0 := make([]*PageTableCell, l0)
 		for i := int32(0); i < l0; i++ {
@@ -175764,7 +176280,8 @@ func (m *TLPaymentsBankCardData) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*BankCardOpenUrl, l1)
 		for i := int32(0); i < l1; i++ {
@@ -176375,7 +176892,8 @@ func (m *TLPaymentsCheckedGiftCode) Decode(dBuf *DecodeBuf) error {
 		}
 		l8 := dBuf.Int()
 		if l8 < 0 || l8 > maxVectorLen || !dBuf.vectorFits(l8) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l8)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l8)
+			return dBuf.err
 		}
 		v8 := make([]*Chat, l8)
 		for i := int32(0); i < l8; i++ {
@@ -176391,7 +176909,8 @@ func (m *TLPaymentsCheckedGiftCode) Decode(dBuf *DecodeBuf) error {
 		}
 		l9 := dBuf.Int()
 		if l9 < 0 || l9 > maxVectorLen || !dBuf.vectorFits(l9) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l9)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l9)
+			return dBuf.err
 		}
 		v9 := make([]*User, l9)
 		for i := int32(0); i < l9; i++ {
@@ -176433,7 +176952,8 @@ func (m *TLPaymentsCheckedGiftCode) Decode(dBuf *DecodeBuf) error {
 		}
 		l8 := dBuf.Int()
 		if l8 < 0 || l8 > maxVectorLen || !dBuf.vectorFits(l8) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l8)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l8)
+			return dBuf.err
 		}
 		v8 := make([]*Chat, l8)
 		for i := int32(0); i < l8; i++ {
@@ -176449,7 +176969,8 @@ func (m *TLPaymentsCheckedGiftCode) Decode(dBuf *DecodeBuf) error {
 		}
 		l9 := dBuf.Int()
 		if l9 < 0 || l9 > maxVectorLen || !dBuf.vectorFits(l9) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l9)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l9)
+			return dBuf.err
 		}
 		v9 := make([]*User, l9)
 		for i := int32(0); i < l9; i++ {
@@ -176491,7 +177012,8 @@ func (m *TLPaymentsCheckedGiftCode) Decode(dBuf *DecodeBuf) error {
 		}
 		l8 := dBuf.Int()
 		if l8 < 0 || l8 > maxVectorLen || !dBuf.vectorFits(l8) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l8)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l8)
+			return dBuf.err
 		}
 		v8 := make([]*Chat, l8)
 		for i := int32(0); i < l8; i++ {
@@ -176507,7 +177029,8 @@ func (m *TLPaymentsCheckedGiftCode) Decode(dBuf *DecodeBuf) error {
 		}
 		l9 := dBuf.Int()
 		if l9 < 0 || l9 > maxVectorLen || !dBuf.vectorFits(l9) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l9)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l9)
+			return dBuf.err
 		}
 		v9 := make([]*User, l9)
 		for i := int32(0); i < l9; i++ {
@@ -176678,7 +177201,8 @@ func (m *TLPaymentsConnectedStarRefBots) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*ConnectedBotStarRef, l1)
 		for i := int32(0); i < l1; i++ {
@@ -176694,7 +177218,8 @@ func (m *TLPaymentsConnectedStarRefBots) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*User, l2)
 		for i := int32(0); i < l2; i++ {
@@ -176835,7 +177360,8 @@ func (m *TLPaymentsCurrencyRates) Decode(dBuf *DecodeBuf) error {
 		}
 		l0 := dBuf.Int()
 		if l0 < 0 || l0 > maxVectorLen || !dBuf.vectorFits(l0) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l0)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l0)
+			return dBuf.err
 		}
 		v0 := make([]*CurrencyRate, l0)
 		for i := int32(0); i < l0; i++ {
@@ -177911,7 +178437,8 @@ func (m *TLPaymentsPaymentForm) Decode(dBuf *DecodeBuf) error {
 			}
 			l13 := dBuf.Int()
 			if l13 < 0 || l13 > maxVectorLen || !dBuf.vectorFits(l13) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l13)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l13)
+				return dBuf.err
 			}
 			v13 := make([]*PaymentFormMethod, l13)
 			for i := int32(0); i < l13; i++ {
@@ -177933,7 +178460,8 @@ func (m *TLPaymentsPaymentForm) Decode(dBuf *DecodeBuf) error {
 			}
 			l15 := dBuf.Int()
 			if l15 < 0 || l15 > maxVectorLen || !dBuf.vectorFits(l15) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l15)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l15)
+				return dBuf.err
 			}
 			v15 := make([]*PaymentSavedCredentials, l15)
 			for i := int32(0); i < l15; i++ {
@@ -177949,7 +178477,8 @@ func (m *TLPaymentsPaymentForm) Decode(dBuf *DecodeBuf) error {
 		}
 		l16 := dBuf.Int()
 		if l16 < 0 || l16 > maxVectorLen || !dBuf.vectorFits(l16) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l16)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l16)
+			return dBuf.err
 		}
 		v16 := make([]*User, l16)
 		for i := int32(0); i < l16; i++ {
@@ -178010,7 +178539,8 @@ func (m *TLPaymentsPaymentForm) Decode(dBuf *DecodeBuf) error {
 		}
 		l16 := dBuf.Int()
 		if l16 < 0 || l16 > maxVectorLen || !dBuf.vectorFits(l16) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l16)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l16)
+			return dBuf.err
 		}
 		v16 := make([]*User, l16)
 		for i := int32(0); i < l16; i++ {
@@ -178064,7 +178594,8 @@ func (m *TLPaymentsPaymentForm) Decode(dBuf *DecodeBuf) error {
 		}
 		l16 := dBuf.Int()
 		if l16 < 0 || l16 > maxVectorLen || !dBuf.vectorFits(l16) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l16)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l16)
+			return dBuf.err
 		}
 		v16 := make([]*User, l16)
 		for i := int32(0); i < l16; i++ {
@@ -178211,7 +178742,8 @@ func (m *TLPaymentsPaymentFormStars) Decode(dBuf *DecodeBuf) error {
 		}
 		l16 := dBuf.Int()
 		if l16 < 0 || l16 > maxVectorLen || !dBuf.vectorFits(l16) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l16)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l16)
+			return dBuf.err
 		}
 		v16 := make([]*User, l16)
 		for i := int32(0); i < l16; i++ {
@@ -178561,7 +179093,8 @@ func (m *TLPaymentsPaymentReceipt) Decode(dBuf *DecodeBuf) error {
 		}
 		l14 := dBuf.Int()
 		if l14 < 0 || l14 > maxVectorLen || !dBuf.vectorFits(l14) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l14)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l14)
+			return dBuf.err
 		}
 		v14 := make([]*User, l14)
 		for i := int32(0); i < l14; i++ {
@@ -178723,7 +179256,8 @@ func (m *TLPaymentsPaymentReceiptStars) Decode(dBuf *DecodeBuf) error {
 		}
 		l14 := dBuf.Int()
 		if l14 < 0 || l14 > maxVectorLen || !dBuf.vectorFits(l14) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l14)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l14)
+			return dBuf.err
 		}
 		v14 := make([]*User, l14)
 		for i := int32(0); i < l14; i++ {
@@ -179193,7 +179727,8 @@ func (m *TLPaymentsResaleStarGifts) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*StarGift, l2)
 		for i := int32(0); i < l2; i++ {
@@ -179214,7 +179749,8 @@ func (m *TLPaymentsResaleStarGifts) Decode(dBuf *DecodeBuf) error {
 			}
 			l4 := dBuf.Int()
 			if l4 < 0 || l4 > maxVectorLen || !dBuf.vectorFits(l4) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l4)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l4)
+				return dBuf.err
 			}
 			v4 := make([]*StarGiftAttribute, l4)
 			for i := int32(0); i < l4; i++ {
@@ -179234,7 +179770,8 @@ func (m *TLPaymentsResaleStarGifts) Decode(dBuf *DecodeBuf) error {
 		}
 		l6 := dBuf.Int()
 		if l6 < 0 || l6 > maxVectorLen || !dBuf.vectorFits(l6) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l6)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l6)
+			return dBuf.err
 		}
 		v6 := make([]*Chat, l6)
 		for i := int32(0); i < l6; i++ {
@@ -179251,7 +179788,8 @@ func (m *TLPaymentsResaleStarGifts) Decode(dBuf *DecodeBuf) error {
 			}
 			l7 := dBuf.Int()
 			if l7 < 0 || l7 > maxVectorLen || !dBuf.vectorFits(l7) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l7)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l7)
+				return dBuf.err
 			}
 			v7 := make([]*StarGiftAttributeCounter, l7)
 			for i := int32(0); i < l7; i++ {
@@ -179267,7 +179805,8 @@ func (m *TLPaymentsResaleStarGifts) Decode(dBuf *DecodeBuf) error {
 		}
 		l8 := dBuf.Int()
 		if l8 < 0 || l8 > maxVectorLen || !dBuf.vectorFits(l8) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l8)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l8)
+			return dBuf.err
 		}
 		v8 := make([]*User, l8)
 		for i := int32(0); i < l8; i++ {
@@ -179640,7 +180179,8 @@ func (m *TLPaymentsSavedStarGifts) Decode(dBuf *DecodeBuf) error {
 		}
 		l3 := dBuf.Int()
 		if l3 < 0 || l3 > maxVectorLen || !dBuf.vectorFits(l3) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l3)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l3)
+			return dBuf.err
 		}
 		v3 := make([]*SavedStarGift, l3)
 		for i := int32(0); i < l3; i++ {
@@ -179660,7 +180200,8 @@ func (m *TLPaymentsSavedStarGifts) Decode(dBuf *DecodeBuf) error {
 		}
 		l5 := dBuf.Int()
 		if l5 < 0 || l5 > maxVectorLen || !dBuf.vectorFits(l5) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l5)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l5)
+			return dBuf.err
 		}
 		v5 := make([]*Chat, l5)
 		for i := int32(0); i < l5; i++ {
@@ -179676,7 +180217,8 @@ func (m *TLPaymentsSavedStarGifts) Decode(dBuf *DecodeBuf) error {
 		}
 		l6 := dBuf.Int()
 		if l6 < 0 || l6 > maxVectorLen || !dBuf.vectorFits(l6) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l6)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l6)
+			return dBuf.err
 		}
 		v6 := make([]*User, l6)
 		for i := int32(0); i < l6; i++ {
@@ -179972,7 +180514,8 @@ func (m *TLPaymentsStarGiftActiveAuctions) Decode(dBuf *DecodeBuf) error {
 		}
 		l0 := dBuf.Int()
 		if l0 < 0 || l0 > maxVectorLen || !dBuf.vectorFits(l0) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l0)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l0)
+			return dBuf.err
 		}
 		v0 := make([]*StarGiftActiveAuctionState, l0)
 		for i := int32(0); i < l0; i++ {
@@ -179988,7 +180531,8 @@ func (m *TLPaymentsStarGiftActiveAuctions) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*User, l1)
 		for i := int32(0); i < l1; i++ {
@@ -180004,7 +180548,8 @@ func (m *TLPaymentsStarGiftActiveAuctions) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*Chat, l2)
 		for i := int32(0); i < l2; i++ {
@@ -180022,7 +180567,8 @@ func (m *TLPaymentsStarGiftActiveAuctions) Decode(dBuf *DecodeBuf) error {
 		}
 		l0 := dBuf.Int()
 		if l0 < 0 || l0 > maxVectorLen || !dBuf.vectorFits(l0) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l0)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l0)
+			return dBuf.err
 		}
 		v0 := make([]*StarGiftActiveAuctionState, l0)
 		for i := int32(0); i < l0; i++ {
@@ -180038,7 +180584,8 @@ func (m *TLPaymentsStarGiftActiveAuctions) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*User, l1)
 		for i := int32(0); i < l1; i++ {
@@ -180223,7 +180770,8 @@ func (m *TLPaymentsStarGiftAuctionAcquiredGifts) Decode(dBuf *DecodeBuf) error {
 		}
 		l0 := dBuf.Int()
 		if l0 < 0 || l0 > maxVectorLen || !dBuf.vectorFits(l0) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l0)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l0)
+			return dBuf.err
 		}
 		v0 := make([]*StarGiftAuctionAcquiredGift, l0)
 		for i := int32(0); i < l0; i++ {
@@ -180239,7 +180787,8 @@ func (m *TLPaymentsStarGiftAuctionAcquiredGifts) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*User, l1)
 		for i := int32(0); i < l1; i++ {
@@ -180255,7 +180804,8 @@ func (m *TLPaymentsStarGiftAuctionAcquiredGifts) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*Chat, l2)
 		for i := int32(0); i < l2; i++ {
@@ -180480,7 +181030,8 @@ func (m *TLPaymentsStarGiftAuctionState) Decode(dBuf *DecodeBuf) error {
 		}
 		l4 := dBuf.Int()
 		if l4 < 0 || l4 > maxVectorLen || !dBuf.vectorFits(l4) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l4)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l4)
+			return dBuf.err
 		}
 		v4 := make([]*User, l4)
 		for i := int32(0); i < l4; i++ {
@@ -180496,7 +181047,8 @@ func (m *TLPaymentsStarGiftAuctionState) Decode(dBuf *DecodeBuf) error {
 		}
 		l5 := dBuf.Int()
 		if l5 < 0 || l5 > maxVectorLen || !dBuf.vectorFits(l5) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l5)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l5)
+			return dBuf.err
 		}
 		v5 := make([]*Chat, l5)
 		for i := int32(0); i < l5; i++ {
@@ -180528,7 +181080,8 @@ func (m *TLPaymentsStarGiftAuctionState) Decode(dBuf *DecodeBuf) error {
 		}
 		l4 := dBuf.Int()
 		if l4 < 0 || l4 > maxVectorLen || !dBuf.vectorFits(l4) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l4)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l4)
+			return dBuf.err
 		}
 		v4 := make([]*User, l4)
 		for i := int32(0); i < l4; i++ {
@@ -180743,7 +181296,8 @@ func (m *TLPaymentsStarGiftCollections) Decode(dBuf *DecodeBuf) error {
 		}
 		l0 := dBuf.Int()
 		if l0 < 0 || l0 > maxVectorLen || !dBuf.vectorFits(l0) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l0)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l0)
+			return dBuf.err
 		}
 		v0 := make([]*StarGiftCollection, l0)
 		for i := int32(0); i < l0; i++ {
@@ -181009,7 +181563,8 @@ func (m *TLPaymentsStarGiftUpgradeAttributes) Decode(dBuf *DecodeBuf) error {
 		}
 		l0 := dBuf.Int()
 		if l0 < 0 || l0 > maxVectorLen || !dBuf.vectorFits(l0) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l0)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l0)
+			return dBuf.err
 		}
 		v0 := make([]*StarGiftAttribute, l0)
 		for i := int32(0); i < l0; i++ {
@@ -181222,7 +181777,8 @@ func (m *TLPaymentsStarGiftUpgradePreview) Decode(dBuf *DecodeBuf) error {
 		}
 		l0 := dBuf.Int()
 		if l0 < 0 || l0 > maxVectorLen || !dBuf.vectorFits(l0) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l0)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l0)
+			return dBuf.err
 		}
 		v0 := make([]*StarGiftAttribute, l0)
 		for i := int32(0); i < l0; i++ {
@@ -181238,7 +181794,8 @@ func (m *TLPaymentsStarGiftUpgradePreview) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*StarGiftUpgradePrice, l1)
 		for i := int32(0); i < l1; i++ {
@@ -181254,7 +181811,8 @@ func (m *TLPaymentsStarGiftUpgradePreview) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*StarGiftUpgradePrice, l2)
 		for i := int32(0); i < l2; i++ {
@@ -181272,7 +181830,8 @@ func (m *TLPaymentsStarGiftUpgradePreview) Decode(dBuf *DecodeBuf) error {
 		}
 		l0 := dBuf.Int()
 		if l0 < 0 || l0 > maxVectorLen || !dBuf.vectorFits(l0) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l0)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l0)
+			return dBuf.err
 		}
 		v0 := make([]*StarGiftAttribute, l0)
 		for i := int32(0); i < l0; i++ {
@@ -181666,7 +182225,8 @@ func (m *TLPaymentsStarGifts) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*StarGift, l1)
 		for i := int32(0); i < l1; i++ {
@@ -181682,7 +182242,8 @@ func (m *TLPaymentsStarGifts) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*Chat, l2)
 		for i := int32(0); i < l2; i++ {
@@ -181698,7 +182259,8 @@ func (m *TLPaymentsStarGifts) Decode(dBuf *DecodeBuf) error {
 		}
 		l3 := dBuf.Int()
 		if l3 < 0 || l3 > maxVectorLen || !dBuf.vectorFits(l3) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l3)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l3)
+			return dBuf.err
 		}
 		v3 := make([]*User, l3)
 		for i := int32(0); i < l3; i++ {
@@ -181717,7 +182279,8 @@ func (m *TLPaymentsStarGifts) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*StarGift, l1)
 		for i := int32(0); i < l1; i++ {
@@ -182591,7 +183154,8 @@ func (m *TLPaymentsStarsStatus) Decode(dBuf *DecodeBuf) error {
 			}
 			l2 := dBuf.Int()
 			if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l2)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+				return dBuf.err
 			}
 			v2 := make([]*StarsSubscription, l2)
 			for i := int32(0); i < l2; i++ {
@@ -182616,7 +183180,8 @@ func (m *TLPaymentsStarsStatus) Decode(dBuf *DecodeBuf) error {
 			}
 			l5 := dBuf.Int()
 			if l5 < 0 || l5 > maxVectorLen || !dBuf.vectorFits(l5) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l5)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l5)
+				return dBuf.err
 			}
 			v5 := make([]*StarsTransaction, l5)
 			for i := int32(0); i < l5; i++ {
@@ -182636,7 +183201,8 @@ func (m *TLPaymentsStarsStatus) Decode(dBuf *DecodeBuf) error {
 		}
 		l7 := dBuf.Int()
 		if l7 < 0 || l7 > maxVectorLen || !dBuf.vectorFits(l7) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l7)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l7)
+			return dBuf.err
 		}
 		v7 := make([]*Chat, l7)
 		for i := int32(0); i < l7; i++ {
@@ -182652,7 +183218,8 @@ func (m *TLPaymentsStarsStatus) Decode(dBuf *DecodeBuf) error {
 		}
 		l8 := dBuf.Int()
 		if l8 < 0 || l8 > maxVectorLen || !dBuf.vectorFits(l8) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l8)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l8)
+			return dBuf.err
 		}
 		v8 := make([]*User, l8)
 		for i := int32(0); i < l8; i++ {
@@ -182674,7 +183241,8 @@ func (m *TLPaymentsStarsStatus) Decode(dBuf *DecodeBuf) error {
 			}
 			l2 := dBuf.Int()
 			if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l2)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+				return dBuf.err
 			}
 			v2 := make([]*StarsSubscription, l2)
 			for i := int32(0); i < l2; i++ {
@@ -182699,7 +183267,8 @@ func (m *TLPaymentsStarsStatus) Decode(dBuf *DecodeBuf) error {
 			}
 			l5 := dBuf.Int()
 			if l5 < 0 || l5 > maxVectorLen || !dBuf.vectorFits(l5) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l5)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l5)
+				return dBuf.err
 			}
 			v5 := make([]*StarsTransaction, l5)
 			for i := int32(0); i < l5; i++ {
@@ -182719,7 +183288,8 @@ func (m *TLPaymentsStarsStatus) Decode(dBuf *DecodeBuf) error {
 		}
 		l7 := dBuf.Int()
 		if l7 < 0 || l7 > maxVectorLen || !dBuf.vectorFits(l7) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l7)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l7)
+			return dBuf.err
 		}
 		v7 := make([]*Chat, l7)
 		for i := int32(0); i < l7; i++ {
@@ -182735,7 +183305,8 @@ func (m *TLPaymentsStarsStatus) Decode(dBuf *DecodeBuf) error {
 		}
 		l8 := dBuf.Int()
 		if l8 < 0 || l8 > maxVectorLen || !dBuf.vectorFits(l8) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l8)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l8)
+			return dBuf.err
 		}
 		v8 := make([]*User, l8)
 		for i := int32(0); i < l8; i++ {
@@ -182756,7 +183327,8 @@ func (m *TLPaymentsStarsStatus) Decode(dBuf *DecodeBuf) error {
 		}
 		l5 := dBuf.Int()
 		if l5 < 0 || l5 > maxVectorLen || !dBuf.vectorFits(l5) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l5)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l5)
+			return dBuf.err
 		}
 		v5 := make([]*StarsTransaction, l5)
 		for i := int32(0); i < l5; i++ {
@@ -182776,7 +183348,8 @@ func (m *TLPaymentsStarsStatus) Decode(dBuf *DecodeBuf) error {
 		}
 		l7 := dBuf.Int()
 		if l7 < 0 || l7 > maxVectorLen || !dBuf.vectorFits(l7) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l7)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l7)
+			return dBuf.err
 		}
 		v7 := make([]*Chat, l7)
 		for i := int32(0); i < l7; i++ {
@@ -182792,7 +183365,8 @@ func (m *TLPaymentsStarsStatus) Decode(dBuf *DecodeBuf) error {
 		}
 		l8 := dBuf.Int()
 		if l8 < 0 || l8 > maxVectorLen || !dBuf.vectorFits(l8) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l8)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l8)
+			return dBuf.err
 		}
 		v8 := make([]*User, l8)
 		for i := int32(0); i < l8; i++ {
@@ -182991,7 +183565,8 @@ func (m *TLPaymentsSuggestedStarRefBots) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*StarRefProgram, l2)
 		for i := int32(0); i < l2; i++ {
@@ -183007,7 +183582,8 @@ func (m *TLPaymentsSuggestedStarRefBots) Decode(dBuf *DecodeBuf) error {
 		}
 		l3 := dBuf.Int()
 		if l3 < 0 || l3 > maxVectorLen || !dBuf.vectorFits(l3) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l3)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l3)
+			return dBuf.err
 		}
 		v3 := make([]*User, l3)
 		for i := int32(0); i < l3; i++ {
@@ -183208,7 +183784,8 @@ func (m *TLPaymentsUniqueStarGift) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*Chat, l1)
 		for i := int32(0); i < l1; i++ {
@@ -183224,7 +183801,8 @@ func (m *TLPaymentsUniqueStarGift) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*User, l2)
 		for i := int32(0); i < l2; i++ {
@@ -183247,7 +183825,8 @@ func (m *TLPaymentsUniqueStarGift) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*User, l2)
 		for i := int32(0); i < l2; i++ {
@@ -183741,7 +184320,8 @@ func (m *TLPaymentsUserStarGifts) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*UserStarGift, l2)
 		for i := int32(0); i < l2; i++ {
@@ -183761,7 +184341,8 @@ func (m *TLPaymentsUserStarGifts) Decode(dBuf *DecodeBuf) error {
 		}
 		l4 := dBuf.Int()
 		if l4 < 0 || l4 > maxVectorLen || !dBuf.vectorFits(l4) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l4)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l4)
+			return dBuf.err
 		}
 		v4 := make([]*User, l4)
 		for i := int32(0); i < l4; i++ {
@@ -183940,7 +184521,8 @@ func (m *TLPaymentsValidatedRequestedInfo) Decode(dBuf *DecodeBuf) error {
 			}
 			l2 := dBuf.Int()
 			if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l2)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+				return dBuf.err
 			}
 			v2 := make([]*ShippingOption, l2)
 			for i := int32(0); i < l2; i++ {
@@ -186158,7 +186740,8 @@ func (m *TLPeerStories) Decode(dBuf *DecodeBuf) error {
 		}
 		l3 := dBuf.Int()
 		if l3 < 0 || l3 > maxVectorLen || !dBuf.vectorFits(l3) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l3)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l3)
+			return dBuf.err
 		}
 		v3 := make([]*StoryItem, l3)
 		for i := int32(0); i < l3; i++ {
@@ -187480,7 +188063,8 @@ func (m *TLPhoneCall) Decode(dBuf *DecodeBuf) error {
 		}
 		l15 := dBuf.Int()
 		if l15 < 0 || l15 > maxVectorLen || !dBuf.vectorFits(l15) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l15)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l15)
+			return dBuf.err
 		}
 		v15 := make([]*PhoneConnection, l15)
 		for i := int32(0); i < l15; i++ {
@@ -187524,7 +188108,8 @@ func (m *TLPhoneCall) Decode(dBuf *DecodeBuf) error {
 		}
 		l15 := dBuf.Int()
 		if l15 < 0 || l15 > maxVectorLen || !dBuf.vectorFits(l15) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l15)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l15)
+			return dBuf.err
 		}
 		v15 := make([]*PhoneConnection, l15)
 		for i := int32(0); i < l15; i++ {
@@ -187573,7 +188158,8 @@ func (m *TLPhoneCall) Decode(dBuf *DecodeBuf) error {
 		}
 		l15 := dBuf.Int()
 		if l15 < 0 || l15 > maxVectorLen || !dBuf.vectorFits(l15) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l15)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l15)
+			return dBuf.err
 		}
 		v15 := make([]*PhoneConnection, l15)
 		for i := int32(0); i < l15; i++ {
@@ -189019,7 +189605,8 @@ func (m *TLPhoneGroupCall) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*GroupCallParticipant, l1)
 		for i := int32(0); i < l1; i++ {
@@ -189036,7 +189623,8 @@ func (m *TLPhoneGroupCall) Decode(dBuf *DecodeBuf) error {
 		}
 		l3 := dBuf.Int()
 		if l3 < 0 || l3 > maxVectorLen || !dBuf.vectorFits(l3) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l3)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l3)
+			return dBuf.err
 		}
 		v3 := make([]*Chat, l3)
 		for i := int32(0); i < l3; i++ {
@@ -189052,7 +189640,8 @@ func (m *TLPhoneGroupCall) Decode(dBuf *DecodeBuf) error {
 		}
 		l4 := dBuf.Int()
 		if l4 < 0 || l4 > maxVectorLen || !dBuf.vectorFits(l4) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l4)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l4)
+			return dBuf.err
 		}
 		v4 := make([]*User, l4)
 		for i := int32(0); i < l4; i++ {
@@ -189239,7 +189828,8 @@ func (m *TLPhoneGroupCallStars) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*GroupCallDonor, l1)
 		for i := int32(0); i < l1; i++ {
@@ -189255,7 +189845,8 @@ func (m *TLPhoneGroupCallStars) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*Chat, l2)
 		for i := int32(0); i < l2; i++ {
@@ -189271,7 +189862,8 @@ func (m *TLPhoneGroupCallStars) Decode(dBuf *DecodeBuf) error {
 		}
 		l3 := dBuf.Int()
 		if l3 < 0 || l3 > maxVectorLen || !dBuf.vectorFits(l3) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l3)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l3)
+			return dBuf.err
 		}
 		v3 := make([]*User, l3)
 		for i := int32(0); i < l3; i++ {
@@ -189416,7 +190008,8 @@ func (m *TLPhoneGroupCallStreamChannels) Decode(dBuf *DecodeBuf) error {
 		}
 		l0 := dBuf.Int()
 		if l0 < 0 || l0 > maxVectorLen || !dBuf.vectorFits(l0) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l0)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l0)
+			return dBuf.err
 		}
 		v0 := make([]*GroupCallStreamChannel, l0)
 		for i := int32(0); i < l0; i++ {
@@ -189733,7 +190326,8 @@ func (m *TLPhoneGroupParticipants) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*GroupCallParticipant, l1)
 		for i := int32(0); i < l1; i++ {
@@ -189750,7 +190344,8 @@ func (m *TLPhoneGroupParticipants) Decode(dBuf *DecodeBuf) error {
 		}
 		l3 := dBuf.Int()
 		if l3 < 0 || l3 > maxVectorLen || !dBuf.vectorFits(l3) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l3)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l3)
+			return dBuf.err
 		}
 		v3 := make([]*Chat, l3)
 		for i := int32(0); i < l3; i++ {
@@ -189766,7 +190361,8 @@ func (m *TLPhoneGroupParticipants) Decode(dBuf *DecodeBuf) error {
 		}
 		l4 := dBuf.Int()
 		if l4 < 0 || l4 > maxVectorLen || !dBuf.vectorFits(l4) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l4)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l4)
+			return dBuf.err
 		}
 		v4 := make([]*User, l4)
 		for i := int32(0); i < l4; i++ {
@@ -189948,7 +190544,8 @@ func (m *TLPhoneJoinAsPeers) Decode(dBuf *DecodeBuf) error {
 		}
 		l0 := dBuf.Int()
 		if l0 < 0 || l0 > maxVectorLen || !dBuf.vectorFits(l0) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l0)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l0)
+			return dBuf.err
 		}
 		v0 := make([]*Peer, l0)
 		for i := int32(0); i < l0; i++ {
@@ -189964,7 +190561,8 @@ func (m *TLPhoneJoinAsPeers) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*Chat, l1)
 		for i := int32(0); i < l1; i++ {
@@ -189980,7 +190578,8 @@ func (m *TLPhoneJoinAsPeers) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*User, l2)
 		for i := int32(0); i < l2; i++ {
@@ -190131,7 +190730,8 @@ func (m *TLPhonePhoneCall) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*User, l1)
 		for i := int32(0); i < l1; i++ {
@@ -190422,7 +191022,8 @@ func (m *TLPhoto) Decode(dBuf *DecodeBuf) error {
 		}
 		l6 := dBuf.Int()
 		if l6 < 0 || l6 > maxVectorLen || !dBuf.vectorFits(l6) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l6)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l6)
+			return dBuf.err
 		}
 		v6 := make([]*PhotoSize, l6)
 		for i := int32(0); i < l6; i++ {
@@ -190439,7 +191040,8 @@ func (m *TLPhoto) Decode(dBuf *DecodeBuf) error {
 			}
 			l7 := dBuf.Int()
 			if l7 < 0 || l7 > maxVectorLen || !dBuf.vectorFits(l7) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l7)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l7)
+				return dBuf.err
 			}
 			v7 := make([]*VideoSize, l7)
 			for i := int32(0); i < l7; i++ {
@@ -191140,7 +191742,8 @@ func (m *TLPhotosPhoto) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*User, l1)
 		for i := int32(0); i < l1; i++ {
@@ -191319,7 +191922,8 @@ func (m *TLPhotosPhotos) Decode(dBuf *DecodeBuf) error {
 		}
 		l0 := dBuf.Int()
 		if l0 < 0 || l0 > maxVectorLen || !dBuf.vectorFits(l0) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l0)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l0)
+			return dBuf.err
 		}
 		v0 := make([]*Photo, l0)
 		for i := int32(0); i < l0; i++ {
@@ -191335,7 +191939,8 @@ func (m *TLPhotosPhotos) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*User, l1)
 		for i := int32(0); i < l1; i++ {
@@ -191449,7 +192054,8 @@ func (m *TLPhotosPhotosSlice) Decode(dBuf *DecodeBuf) error {
 		}
 		l0 := dBuf.Int()
 		if l0 < 0 || l0 > maxVectorLen || !dBuf.vectorFits(l0) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l0)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l0)
+			return dBuf.err
 		}
 		v0 := make([]*Photo, l0)
 		for i := int32(0); i < l0; i++ {
@@ -191465,7 +192071,8 @@ func (m *TLPhotosPhotosSlice) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*User, l1)
 		for i := int32(0); i < l1; i++ {
@@ -191979,7 +192586,8 @@ func (m *TLPoll) Decode(dBuf *DecodeBuf) error {
 		}
 		l13 := dBuf.Int()
 		if l13 < 0 || l13 > maxVectorLen || !dBuf.vectorFits(l13) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l13)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l13)
+			return dBuf.err
 		}
 		v13 := make([]*PollAnswer, l13)
 		for i := int32(0); i < l13; i++ {
@@ -192044,7 +192652,8 @@ func (m *TLPoll) Decode(dBuf *DecodeBuf) error {
 		}
 		l13 := dBuf.Int()
 		if l13 < 0 || l13 > maxVectorLen || !dBuf.vectorFits(l13) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l13)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l13)
+			return dBuf.err
 		}
 		v13 := make([]*PollAnswer, l13)
 		for i := int32(0); i < l13; i++ {
@@ -192091,7 +192700,8 @@ func (m *TLPoll) Decode(dBuf *DecodeBuf) error {
 		}
 		l13 := dBuf.Int()
 		if l13 < 0 || l13 > maxVectorLen || !dBuf.vectorFits(l13) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l13)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l13)
+			return dBuf.err
 		}
 		v13 := make([]*PollAnswer, l13)
 		for i := int32(0); i < l13; i++ {
@@ -192133,7 +192743,8 @@ func (m *TLPoll) Decode(dBuf *DecodeBuf) error {
 		}
 		l13 := dBuf.Int()
 		if l13 < 0 || l13 > maxVectorLen || !dBuf.vectorFits(l13) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l13)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l13)
+			return dBuf.err
 		}
 		v13 := make([]*PollAnswer, l13)
 		for i := int32(0); i < l13; i++ {
@@ -192706,7 +193317,8 @@ func (m *TLPollAnswerVoters) Decode(dBuf *DecodeBuf) error {
 			}
 			l5 := dBuf.Int()
 			if l5 < 0 || l5 > maxVectorLen || !dBuf.vectorFits(l5) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l5)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l5)
+				return dBuf.err
 			}
 			v5 := make([]*Peer, l5)
 			for i := int32(0); i < l5; i++ {
@@ -193186,7 +193798,8 @@ func (m *TLPollResults) Decode(dBuf *DecodeBuf) error {
 			}
 			l4 := dBuf.Int()
 			if l4 < 0 || l4 > maxVectorLen || !dBuf.vectorFits(l4) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l4)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l4)
+				return dBuf.err
 			}
 			v4 := make([]*PollAnswerVoters, l4)
 			for i := int32(0); i < l4; i++ {
@@ -193207,7 +193820,8 @@ func (m *TLPollResults) Decode(dBuf *DecodeBuf) error {
 			}
 			l6 := dBuf.Int()
 			if l6 < 0 || l6 > maxVectorLen || !dBuf.vectorFits(l6) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l6)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l6)
+				return dBuf.err
 			}
 			v6 := make([]*Peer, l6)
 			for i := int32(0); i < l6; i++ {
@@ -193228,7 +193842,8 @@ func (m *TLPollResults) Decode(dBuf *DecodeBuf) error {
 			}
 			l8 := dBuf.Int()
 			if l8 < 0 || l8 > maxVectorLen || !dBuf.vectorFits(l8) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l8)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l8)
+				return dBuf.err
 			}
 			v8 := make([]*MessageEntity, l8)
 			for i := int32(0); i < l8; i++ {
@@ -193257,7 +193872,8 @@ func (m *TLPollResults) Decode(dBuf *DecodeBuf) error {
 			}
 			l4 := dBuf.Int()
 			if l4 < 0 || l4 > maxVectorLen || !dBuf.vectorFits(l4) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l4)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l4)
+				return dBuf.err
 			}
 			v4 := make([]*PollAnswerVoters, l4)
 			for i := int32(0); i < l4; i++ {
@@ -193278,7 +193894,8 @@ func (m *TLPollResults) Decode(dBuf *DecodeBuf) error {
 			}
 			l6 := dBuf.Int()
 			if l6 < 0 || l6 > maxVectorLen || !dBuf.vectorFits(l6) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l6)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l6)
+				return dBuf.err
 			}
 			v6 := make([]*Peer, l6)
 			for i := int32(0); i < l6; i++ {
@@ -193299,7 +193916,8 @@ func (m *TLPollResults) Decode(dBuf *DecodeBuf) error {
 			}
 			l8 := dBuf.Int()
 			if l8 < 0 || l8 > maxVectorLen || !dBuf.vectorFits(l8) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l8)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l8)
+				return dBuf.err
 			}
 			v8 := make([]*MessageEntity, l8)
 			for i := int32(0); i < l8; i++ {
@@ -193323,7 +193941,8 @@ func (m *TLPollResults) Decode(dBuf *DecodeBuf) error {
 			}
 			l4 := dBuf.Int()
 			if l4 < 0 || l4 > maxVectorLen || !dBuf.vectorFits(l4) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l4)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l4)
+				return dBuf.err
 			}
 			v4 := make([]*PollAnswerVoters, l4)
 			for i := int32(0); i < l4; i++ {
@@ -193351,7 +193970,8 @@ func (m *TLPollResults) Decode(dBuf *DecodeBuf) error {
 			}
 			l8 := dBuf.Int()
 			if l8 < 0 || l8 > maxVectorLen || !dBuf.vectorFits(l8) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l8)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l8)
+				return dBuf.err
 			}
 			v8 := make([]*MessageEntity, l8)
 			for i := int32(0); i < l8; i++ {
@@ -194810,7 +195430,8 @@ func (m *TLPremiumBoostsList) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*Boost, l2)
 		for i := int32(0); i < l2; i++ {
@@ -194830,7 +195451,8 @@ func (m *TLPremiumBoostsList) Decode(dBuf *DecodeBuf) error {
 		}
 		l4 := dBuf.Int()
 		if l4 < 0 || l4 > maxVectorLen || !dBuf.vectorFits(l4) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l4)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l4)
+			return dBuf.err
 		}
 		v4 := make([]*User, l4)
 		for i := int32(0); i < l4; i++ {
@@ -195084,7 +195706,8 @@ func (m *TLPremiumBoostsStatus) Decode(dBuf *DecodeBuf) error {
 			}
 			l9 := dBuf.Int()
 			if l9 < 0 || l9 > maxVectorLen || !dBuf.vectorFits(l9) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l9)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l9)
+				return dBuf.err
 			}
 			v9 := make([]*PrepaidGiveaway, l9)
 			for i := int32(0); i < l9; i++ {
@@ -195268,7 +195891,8 @@ func (m *TLPremiumMyBoosts) Decode(dBuf *DecodeBuf) error {
 		}
 		l0 := dBuf.Int()
 		if l0 < 0 || l0 > maxVectorLen || !dBuf.vectorFits(l0) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l0)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l0)
+			return dBuf.err
 		}
 		v0 := make([]*MyBoost, l0)
 		for i := int32(0); i < l0; i++ {
@@ -195284,7 +195908,8 @@ func (m *TLPremiumMyBoosts) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*Chat, l1)
 		for i := int32(0); i < l1; i++ {
@@ -195300,7 +195925,8 @@ func (m *TLPremiumMyBoosts) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*User, l2)
 		for i := int32(0); i < l2; i++ {
@@ -196684,7 +197310,8 @@ func (m *TLPrivacyKeyRules) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*PrivacyRule, l1)
 		for i := int32(0); i < l1; i++ {
@@ -200723,7 +201350,8 @@ func (m *TLReplyKeyboardMarkup) Decode(dBuf *DecodeBuf) error {
 		}
 		l7 := dBuf.Int()
 		if l7 < 0 || l7 > maxVectorLen || !dBuf.vectorFits(l7) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l7)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l7)
+			return dBuf.err
 		}
 		v7 := make([]*KeyboardButtonRow, l7)
 		for i := int32(0); i < l7; i++ {
@@ -200871,7 +201499,8 @@ func (m *TLReplyInlineMarkup) Decode(dBuf *DecodeBuf) error {
 		}
 		l7 := dBuf.Int()
 		if l7 < 0 || l7 > maxVectorLen || !dBuf.vectorFits(l7) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l7)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l7)
+			return dBuf.err
 		}
 		v7 := make([]*KeyboardInlineButtonRow, l7)
 		for i := int32(0); i < l7; i++ {
@@ -200889,7 +201518,8 @@ func (m *TLReplyInlineMarkup) Decode(dBuf *DecodeBuf) error {
 		}
 		l7 := dBuf.Int()
 		if l7 < 0 || l7 > maxVectorLen || !dBuf.vectorFits(l7) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l7)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l7)
+			return dBuf.err
 		}
 		v7 := make([]*KeyboardButtonRow, l7)
 		for i := int32(0); i < l7; i++ {
@@ -201807,7 +202437,8 @@ func (m *TLReportResultChooseOption) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*MessageReportOption, l1)
 		for i := int32(0); i < l1; i++ {
@@ -203699,7 +204330,8 @@ func (m *TLRichMessage) Decode(dBuf *DecodeBuf) error {
 		}
 		l3 := dBuf.Int()
 		if l3 < 0 || l3 > maxVectorLen || !dBuf.vectorFits(l3) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l3)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l3)
+			return dBuf.err
 		}
 		v3 := make([]*PageBlock, l3)
 		for i := int32(0); i < l3; i++ {
@@ -203715,7 +204347,8 @@ func (m *TLRichMessage) Decode(dBuf *DecodeBuf) error {
 		}
 		l4 := dBuf.Int()
 		if l4 < 0 || l4 > maxVectorLen || !dBuf.vectorFits(l4) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l4)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l4)
+			return dBuf.err
 		}
 		v4 := make([]*Photo, l4)
 		for i := int32(0); i < l4; i++ {
@@ -203731,7 +204364,8 @@ func (m *TLRichMessage) Decode(dBuf *DecodeBuf) error {
 		}
 		l5 := dBuf.Int()
 		if l5 < 0 || l5 > maxVectorLen || !dBuf.vectorFits(l5) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l5)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l5)
+			return dBuf.err
 		}
 		v5 := make([]*Document, l5)
 		for i := int32(0); i < l5; i++ {
@@ -205149,7 +205783,8 @@ func (m *TLTextConcat) Decode(dBuf *DecodeBuf) error {
 		}
 		l7 := dBuf.Int()
 		if l7 < 0 || l7 > maxVectorLen || !dBuf.vectorFits(l7) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l7)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l7)
+			return dBuf.err
 		}
 		v7 := make([]*RichText, l7)
 		for i := int32(0); i < l7; i++ {
@@ -210192,7 +210827,8 @@ func (m *TLSecureRequiredTypeOneOf) Decode(dBuf *DecodeBuf) error {
 		}
 		l5 := dBuf.Int()
 		if l5 < 0 || l5 > maxVectorLen || !dBuf.vectorFits(l5) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l5)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l5)
+			return dBuf.err
 		}
 		v5 := make([]*SecureRequiredType, l5)
 		for i := int32(0); i < l5; i++ {
@@ -210585,7 +211221,8 @@ func (m *TLSecureValue) Decode(dBuf *DecodeBuf) error {
 			}
 			l6 := dBuf.Int()
 			if l6 < 0 || l6 > maxVectorLen || !dBuf.vectorFits(l6) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l6)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l6)
+				return dBuf.err
 			}
 			v6 := make([]*SecureFile, l6)
 			for i := int32(0); i < l6; i++ {
@@ -210602,7 +211239,8 @@ func (m *TLSecureValue) Decode(dBuf *DecodeBuf) error {
 			}
 			l7 := dBuf.Int()
 			if l7 < 0 || l7 > maxVectorLen || !dBuf.vectorFits(l7) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l7)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l7)
+				return dBuf.err
 			}
 			v7 := make([]*SecureFile, l7)
 			for i := int32(0); i < l7; i++ {
@@ -214802,7 +215440,8 @@ func (m *TLShareThemeEmojiBackdrop) Decode(dBuf *DecodeBuf) error {
 			}
 			l2 := dBuf.Int()
 			if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l2)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+				return dBuf.err
 			}
 			v2 := make([]*Reaction, l2)
 			for i := int32(0); i < l2; i++ {
@@ -215283,7 +215922,8 @@ func (m *TLShareThemeBackdrops) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*ShareThemeBackdropOption, l1)
 		for i := int32(0); i < l1; i++ {
@@ -215435,7 +216075,8 @@ func (m *TLShippingOption) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*LabeledPrice, l2)
 		for i := int32(0); i < l2; i++ {
@@ -216851,7 +217492,8 @@ func (m *TLSponsoredMessage) Decode(dBuf *DecodeBuf) error {
 			}
 			l7 := dBuf.Int()
 			if l7 < 0 || l7 > maxVectorLen || !dBuf.vectorFits(l7) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l7)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l7)
+				return dBuf.err
 			}
 			v7 := make([]*MessageEntity, l7)
 			for i := int32(0); i < l7; i++ {
@@ -216914,7 +217556,8 @@ func (m *TLSponsoredMessage) Decode(dBuf *DecodeBuf) error {
 			}
 			l7 := dBuf.Int()
 			if l7 < 0 || l7 > maxVectorLen || !dBuf.vectorFits(l7) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l7)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l7)
+				return dBuf.err
 			}
 			v7 := make([]*MessageEntity, l7)
 			for i := int32(0); i < l7; i++ {
@@ -216969,7 +217612,8 @@ func (m *TLSponsoredMessage) Decode(dBuf *DecodeBuf) error {
 			}
 			l7 := dBuf.Int()
 			if l7 < 0 || l7 > maxVectorLen || !dBuf.vectorFits(l7) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l7)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l7)
+				return dBuf.err
 			}
 			v7 := make([]*MessageEntity, l7)
 			for i := int32(0); i < l7; i++ {
@@ -217052,7 +217696,8 @@ func (m *TLSponsoredMessage) Decode(dBuf *DecodeBuf) error {
 			}
 			l7 := dBuf.Int()
 			if l7 < 0 || l7 > maxVectorLen || !dBuf.vectorFits(l7) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l7)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l7)
+				return dBuf.err
 			}
 			v7 := make([]*MessageEntity, l7)
 			for i := int32(0); i < l7; i++ {
@@ -217120,7 +217765,8 @@ func (m *TLSponsoredMessage) Decode(dBuf *DecodeBuf) error {
 			}
 			l7 := dBuf.Int()
 			if l7 < 0 || l7 > maxVectorLen || !dBuf.vectorFits(l7) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l7)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l7)
+				return dBuf.err
 			}
 			v7 := make([]*MessageEntity, l7)
 			for i := int32(0); i < l7; i++ {
@@ -217179,7 +217825,8 @@ func (m *TLSponsoredMessage) Decode(dBuf *DecodeBuf) error {
 			}
 			l7 := dBuf.Int()
 			if l7 < 0 || l7 > maxVectorLen || !dBuf.vectorFits(l7) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l7)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l7)
+				return dBuf.err
 			}
 			v7 := make([]*MessageEntity, l7)
 			for i := int32(0); i < l7; i++ {
@@ -217238,7 +217885,8 @@ func (m *TLSponsoredMessage) Decode(dBuf *DecodeBuf) error {
 			}
 			l7 := dBuf.Int()
 			if l7 < 0 || l7 > maxVectorLen || !dBuf.vectorFits(l7) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l7)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l7)
+				return dBuf.err
 			}
 			v7 := make([]*MessageEntity, l7)
 			for i := int32(0); i < l7; i++ {
@@ -220737,7 +221385,8 @@ func (m *TLStarGiftUnique) Decode(dBuf *DecodeBuf) error {
 		}
 		l39 := dBuf.Int()
 		if l39 < 0 || l39 > maxVectorLen || !dBuf.vectorFits(l39) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l39)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l39)
+			return dBuf.err
 		}
 		v39 := make([]*StarGiftAttribute, l39)
 		for i := int32(0); i < l39; i++ {
@@ -220760,7 +221409,8 @@ func (m *TLStarGiftUnique) Decode(dBuf *DecodeBuf) error {
 			}
 			l42 := dBuf.Int()
 			if l42 < 0 || l42 > maxVectorLen || !dBuf.vectorFits(l42) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l42)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l42)
+				return dBuf.err
 			}
 			v42 := make([]*StarsAmount, l42)
 			for i := int32(0); i < l42; i++ {
@@ -220847,7 +221497,8 @@ func (m *TLStarGiftUnique) Decode(dBuf *DecodeBuf) error {
 		}
 		l39 := dBuf.Int()
 		if l39 < 0 || l39 > maxVectorLen || !dBuf.vectorFits(l39) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l39)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l39)
+			return dBuf.err
 		}
 		v39 := make([]*StarGiftAttribute, l39)
 		for i := int32(0); i < l39; i++ {
@@ -220870,7 +221521,8 @@ func (m *TLStarGiftUnique) Decode(dBuf *DecodeBuf) error {
 			}
 			l42 := dBuf.Int()
 			if l42 < 0 || l42 > maxVectorLen || !dBuf.vectorFits(l42) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l42)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l42)
+				return dBuf.err
 			}
 			v42 := make([]*StarsAmount, l42)
 			for i := int32(0); i < l42; i++ {
@@ -220953,7 +221605,8 @@ func (m *TLStarGiftUnique) Decode(dBuf *DecodeBuf) error {
 		}
 		l39 := dBuf.Int()
 		if l39 < 0 || l39 > maxVectorLen || !dBuf.vectorFits(l39) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l39)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l39)
+			return dBuf.err
 		}
 		v39 := make([]*StarGiftAttribute, l39)
 		for i := int32(0); i < l39; i++ {
@@ -220976,7 +221629,8 @@ func (m *TLStarGiftUnique) Decode(dBuf *DecodeBuf) error {
 			}
 			l42 := dBuf.Int()
 			if l42 < 0 || l42 > maxVectorLen || !dBuf.vectorFits(l42) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l42)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l42)
+				return dBuf.err
 			}
 			v42 := make([]*StarsAmount, l42)
 			for i := int32(0); i < l42; i++ {
@@ -221051,7 +221705,8 @@ func (m *TLStarGiftUnique) Decode(dBuf *DecodeBuf) error {
 		}
 		l39 := dBuf.Int()
 		if l39 < 0 || l39 > maxVectorLen || !dBuf.vectorFits(l39) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l39)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l39)
+			return dBuf.err
 		}
 		v39 := make([]*StarGiftAttribute, l39)
 		for i := int32(0); i < l39; i++ {
@@ -221074,7 +221729,8 @@ func (m *TLStarGiftUnique) Decode(dBuf *DecodeBuf) error {
 			}
 			l42 := dBuf.Int()
 			if l42 < 0 || l42 > maxVectorLen || !dBuf.vectorFits(l42) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l42)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l42)
+				return dBuf.err
 			}
 			v42 := make([]*StarsAmount, l42)
 			for i := int32(0); i < l42; i++ {
@@ -221136,7 +221792,8 @@ func (m *TLStarGiftUnique) Decode(dBuf *DecodeBuf) error {
 		}
 		l39 := dBuf.Int()
 		if l39 < 0 || l39 > maxVectorLen || !dBuf.vectorFits(l39) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l39)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l39)
+			return dBuf.err
 		}
 		v39 := make([]*StarGiftAttribute, l39)
 		for i := int32(0); i < l39; i++ {
@@ -221159,7 +221816,8 @@ func (m *TLStarGiftUnique) Decode(dBuf *DecodeBuf) error {
 			}
 			l42 := dBuf.Int()
 			if l42 < 0 || l42 > maxVectorLen || !dBuf.vectorFits(l42) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l42)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l42)
+				return dBuf.err
 			}
 			v42 := make([]*StarsAmount, l42)
 			for i := int32(0); i < l42; i++ {
@@ -221215,7 +221873,8 @@ func (m *TLStarGiftUnique) Decode(dBuf *DecodeBuf) error {
 		}
 		l39 := dBuf.Int()
 		if l39 < 0 || l39 > maxVectorLen || !dBuf.vectorFits(l39) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l39)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l39)
+			return dBuf.err
 		}
 		v39 := make([]*StarGiftAttribute, l39)
 		for i := int32(0); i < l39; i++ {
@@ -221238,7 +221897,8 @@ func (m *TLStarGiftUnique) Decode(dBuf *DecodeBuf) error {
 			}
 			l42 := dBuf.Int()
 			if l42 < 0 || l42 > maxVectorLen || !dBuf.vectorFits(l42) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l42)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l42)
+				return dBuf.err
 			}
 			v42 := make([]*StarsAmount, l42)
 			for i := int32(0); i < l42; i++ {
@@ -221283,7 +221943,8 @@ func (m *TLStarGiftUnique) Decode(dBuf *DecodeBuf) error {
 		}
 		l39 := dBuf.Int()
 		if l39 < 0 || l39 > maxVectorLen || !dBuf.vectorFits(l39) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l39)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l39)
+			return dBuf.err
 		}
 		v39 := make([]*StarGiftAttribute, l39)
 		for i := int32(0); i < l39; i++ {
@@ -221335,7 +221996,8 @@ func (m *TLStarGiftUnique) Decode(dBuf *DecodeBuf) error {
 		}
 		l39 := dBuf.Int()
 		if l39 < 0 || l39 > maxVectorLen || !dBuf.vectorFits(l39) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l39)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l39)
+			return dBuf.err
 		}
 		v39 := make([]*StarGiftAttribute, l39)
 		for i := int32(0); i < l39; i++ {
@@ -221382,7 +222044,8 @@ func (m *TLStarGiftUnique) Decode(dBuf *DecodeBuf) error {
 		}
 		l39 := dBuf.Int()
 		if l39 < 0 || l39 > maxVectorLen || !dBuf.vectorFits(l39) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l39)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l39)
+			return dBuf.err
 		}
 		v39 := make([]*StarGiftAttribute, l39)
 		for i := int32(0); i < l39; i++ {
@@ -221425,7 +222088,8 @@ func (m *TLStarGiftUnique) Decode(dBuf *DecodeBuf) error {
 		}
 		l39 := dBuf.Int()
 		if l39 < 0 || l39 > maxVectorLen || !dBuf.vectorFits(l39) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l39)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l39)
+			return dBuf.err
 		}
 		v39 := make([]*StarGiftAttribute, l39)
 		for i := int32(0); i < l39; i++ {
@@ -221459,7 +222123,8 @@ func (m *TLStarGiftUnique) Decode(dBuf *DecodeBuf) error {
 		}
 		l39 := dBuf.Int()
 		if l39 < 0 || l39 > maxVectorLen || !dBuf.vectorFits(l39) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l39)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l39)
+			return dBuf.err
 		}
 		v39 := make([]*StarGiftAttribute, l39)
 		for i := int32(0); i < l39; i++ {
@@ -221483,7 +222148,8 @@ func (m *TLStarGiftUnique) Decode(dBuf *DecodeBuf) error {
 		}
 		l39 := dBuf.Int()
 		if l39 < 0 || l39 > maxVectorLen || !dBuf.vectorFits(l39) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l39)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l39)
+			return dBuf.err
 		}
 		v39 := make([]*StarGiftAttribute, l39)
 		for i := int32(0); i < l39; i++ {
@@ -223828,7 +224494,8 @@ func (m *TLStarGiftAuctionState) Decode(dBuf *DecodeBuf) error {
 		}
 		l4 := dBuf.Int()
 		if l4 < 0 || l4 > maxVectorLen || !dBuf.vectorFits(l4) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l4)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l4)
+			return dBuf.err
 		}
 		v4 := make([]*AuctionBidLevel, l4)
 		for i := int32(0); i < l4; i++ {
@@ -223851,7 +224518,8 @@ func (m *TLStarGiftAuctionState) Decode(dBuf *DecodeBuf) error {
 		}
 		l11 := dBuf.Int()
 		if l11 < 0 || l11 > maxVectorLen || !dBuf.vectorFits(l11) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l11)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l11)
+			return dBuf.err
 		}
 		v11 := make([]*StarGiftAuctionRound, l11)
 		for i := int32(0); i < l11; i++ {
@@ -223873,7 +224541,8 @@ func (m *TLStarGiftAuctionState) Decode(dBuf *DecodeBuf) error {
 		}
 		l4 := dBuf.Int()
 		if l4 < 0 || l4 > maxVectorLen || !dBuf.vectorFits(l4) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l4)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l4)
+			return dBuf.err
 		}
 		v4 := make([]*AuctionBidLevel, l4)
 		for i := int32(0); i < l4; i++ {
@@ -225348,7 +226017,8 @@ func (m *TLStarsGiveawayOption) Decode(dBuf *DecodeBuf) error {
 		}
 		l8 := dBuf.Int()
 		if l8 < 0 || l8 > maxVectorLen || !dBuf.vectorFits(l8) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l8)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l8)
+			return dBuf.err
 		}
 		v8 := make([]*StarsGiveawayWinnersOption, l8)
 		for i := int32(0); i < l8; i++ {
@@ -228092,7 +228762,8 @@ func (m *TLStarsTransaction) Decode(dBuf *DecodeBuf) error {
 			}
 			l26 := dBuf.Int()
 			if l26 < 0 || l26 > maxVectorLen || !dBuf.vectorFits(l26) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l26)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l26)
+				return dBuf.err
 			}
 			v26 := make([]*MessageMedia, l26)
 			for i := int32(0); i < l26; i++ {
@@ -228225,7 +228896,8 @@ func (m *TLStarsTransaction) Decode(dBuf *DecodeBuf) error {
 			}
 			l26 := dBuf.Int()
 			if l26 < 0 || l26 > maxVectorLen || !dBuf.vectorFits(l26) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l26)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l26)
+				return dBuf.err
 			}
 			v26 := make([]*MessageMedia, l26)
 			for i := int32(0); i < l26; i++ {
@@ -228344,7 +229016,8 @@ func (m *TLStarsTransaction) Decode(dBuf *DecodeBuf) error {
 			}
 			l26 := dBuf.Int()
 			if l26 < 0 || l26 > maxVectorLen || !dBuf.vectorFits(l26) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l26)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l26)
+				return dBuf.err
 			}
 			v26 := make([]*MessageMedia, l26)
 			for i := int32(0); i < l26; i++ {
@@ -228448,7 +229121,8 @@ func (m *TLStarsTransaction) Decode(dBuf *DecodeBuf) error {
 			}
 			l26 := dBuf.Int()
 			if l26 < 0 || l26 > maxVectorLen || !dBuf.vectorFits(l26) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l26)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l26)
+				return dBuf.err
 			}
 			v26 := make([]*MessageMedia, l26)
 			for i := int32(0); i < l26; i++ {
@@ -228538,7 +229212,8 @@ func (m *TLStarsTransaction) Decode(dBuf *DecodeBuf) error {
 			}
 			l26 := dBuf.Int()
 			if l26 < 0 || l26 > maxVectorLen || !dBuf.vectorFits(l26) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l26)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l26)
+				return dBuf.err
 			}
 			v26 := make([]*MessageMedia, l26)
 			for i := int32(0); i < l26; i++ {
@@ -228624,7 +229299,8 @@ func (m *TLStarsTransaction) Decode(dBuf *DecodeBuf) error {
 			}
 			l26 := dBuf.Int()
 			if l26 < 0 || l26 > maxVectorLen || !dBuf.vectorFits(l26) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l26)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l26)
+				return dBuf.err
 			}
 			v26 := make([]*MessageMedia, l26)
 			for i := int32(0); i < l26; i++ {
@@ -228705,7 +229381,8 @@ func (m *TLStarsTransaction) Decode(dBuf *DecodeBuf) error {
 			}
 			l26 := dBuf.Int()
 			if l26 < 0 || l26 > maxVectorLen || !dBuf.vectorFits(l26) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l26)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l26)
+				return dBuf.err
 			}
 			v26 := make([]*MessageMedia, l26)
 			for i := int32(0); i < l26; i++ {
@@ -228779,7 +229456,8 @@ func (m *TLStarsTransaction) Decode(dBuf *DecodeBuf) error {
 			}
 			l26 := dBuf.Int()
 			if l26 < 0 || l26 > maxVectorLen || !dBuf.vectorFits(l26) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l26)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l26)
+				return dBuf.err
 			}
 			v26 := make([]*MessageMedia, l26)
 			for i := int32(0); i < l26; i++ {
@@ -230897,7 +231575,8 @@ func (m *TLStatsBroadcastRevenueTransactions) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*BroadcastRevenueTransaction, l1)
 		for i := int32(0); i < l1; i++ {
@@ -231411,7 +232090,8 @@ func (m *TLStatsBroadcastStats) Decode(dBuf *DecodeBuf) error {
 		}
 		l21 := dBuf.Int()
 		if l21 < 0 || l21 > maxVectorLen || !dBuf.vectorFits(l21) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l21)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l21)
+			return dBuf.err
 		}
 		v21 := make([]*PostInteractionCounters, l21)
 		for i := int32(0); i < l21; i++ {
@@ -231486,7 +232166,8 @@ func (m *TLStatsBroadcastStats) Decode(dBuf *DecodeBuf) error {
 		}
 		l22 := dBuf.Int()
 		if l22 < 0 || l22 > maxVectorLen || !dBuf.vectorFits(l22) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l22)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l22)
+			return dBuf.err
 		}
 		v22 := make([]*MessageInteractionCounters, l22)
 		for i := int32(0); i < l22; i++ {
@@ -231797,7 +232478,8 @@ func (m *TLStatsMegagroupStats) Decode(dBuf *DecodeBuf) error {
 		}
 		l13 := dBuf.Int()
 		if l13 < 0 || l13 > maxVectorLen || !dBuf.vectorFits(l13) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l13)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l13)
+			return dBuf.err
 		}
 		v13 := make([]*StatsGroupTopPoster, l13)
 		for i := int32(0); i < l13; i++ {
@@ -231813,7 +232495,8 @@ func (m *TLStatsMegagroupStats) Decode(dBuf *DecodeBuf) error {
 		}
 		l14 := dBuf.Int()
 		if l14 < 0 || l14 > maxVectorLen || !dBuf.vectorFits(l14) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l14)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l14)
+			return dBuf.err
 		}
 		v14 := make([]*StatsGroupTopAdmin, l14)
 		for i := int32(0); i < l14; i++ {
@@ -231829,7 +232512,8 @@ func (m *TLStatsMegagroupStats) Decode(dBuf *DecodeBuf) error {
 		}
 		l15 := dBuf.Int()
 		if l15 < 0 || l15 > maxVectorLen || !dBuf.vectorFits(l15) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l15)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l15)
+			return dBuf.err
 		}
 		v15 := make([]*StatsGroupTopInviter, l15)
 		for i := int32(0); i < l15; i++ {
@@ -231845,7 +232529,8 @@ func (m *TLStatsMegagroupStats) Decode(dBuf *DecodeBuf) error {
 		}
 		l16 := dBuf.Int()
 		if l16 < 0 || l16 > maxVectorLen || !dBuf.vectorFits(l16) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l16)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l16)
+			return dBuf.err
 		}
 		v16 := make([]*User, l16)
 		for i := int32(0); i < l16; i++ {
@@ -232314,7 +232999,8 @@ func (m *TLStatsPublicForwards) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*PublicForward, l2)
 		for i := int32(0); i < l2; i++ {
@@ -232334,7 +233020,8 @@ func (m *TLStatsPublicForwards) Decode(dBuf *DecodeBuf) error {
 		}
 		l4 := dBuf.Int()
 		if l4 < 0 || l4 > maxVectorLen || !dBuf.vectorFits(l4) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l4)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l4)
+			return dBuf.err
 		}
 		v4 := make([]*Chat, l4)
 		for i := int32(0); i < l4; i++ {
@@ -232350,7 +233037,8 @@ func (m *TLStatsPublicForwards) Decode(dBuf *DecodeBuf) error {
 		}
 		l5 := dBuf.Int()
 		if l5 < 0 || l5 > maxVectorLen || !dBuf.vectorFits(l5) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l5)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l5)
+			return dBuf.err
 		}
 		v5 := make([]*User, l5)
 		for i := int32(0); i < l5; i++ {
@@ -233101,7 +233789,8 @@ func (m *TLStickerSet) Decode(dBuf *DecodeBuf) error {
 			}
 			l13 := dBuf.Int()
 			if l13 < 0 || l13 > maxVectorLen || !dBuf.vectorFits(l13) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l13)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l13)
+				return dBuf.err
 			}
 			v13 := make([]*PhotoSize, l13)
 			for i := int32(0); i < l13; i++ {
@@ -233159,7 +233848,8 @@ func (m *TLStickerSet) Decode(dBuf *DecodeBuf) error {
 			}
 			l13 := dBuf.Int()
 			if l13 < 0 || l13 > maxVectorLen || !dBuf.vectorFits(l13) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l13)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l13)
+				return dBuf.err
 			}
 			v13 := make([]*PhotoSize, l13)
 			for i := int32(0); i < l13; i++ {
@@ -233447,7 +234137,8 @@ func (m *TLStickerSetMultiCovered) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*Document, l2)
 		for i := int32(0); i < l2; i++ {
@@ -233625,7 +234316,8 @@ func (m *TLStickerSetFullCovered) Decode(dBuf *DecodeBuf) error {
 		}
 		l3 := dBuf.Int()
 		if l3 < 0 || l3 > maxVectorLen || !dBuf.vectorFits(l3) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l3)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l3)
+			return dBuf.err
 		}
 		v3 := make([]*StickerPack, l3)
 		for i := int32(0); i < l3; i++ {
@@ -233641,7 +234333,8 @@ func (m *TLStickerSetFullCovered) Decode(dBuf *DecodeBuf) error {
 		}
 		l4 := dBuf.Int()
 		if l4 < 0 || l4 > maxVectorLen || !dBuf.vectorFits(l4) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l4)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l4)
+			return dBuf.err
 		}
 		v4 := make([]*StickerKeyword, l4)
 		for i := int32(0); i < l4; i++ {
@@ -233657,7 +234350,8 @@ func (m *TLStickerSetFullCovered) Decode(dBuf *DecodeBuf) error {
 		}
 		l5 := dBuf.Int()
 		if l5 < 0 || l5 > maxVectorLen || !dBuf.vectorFits(l5) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l5)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l5)
+			return dBuf.err
 		}
 		v5 := make([]*Document, l5)
 		for i := int32(0); i < l5; i++ {
@@ -233680,7 +234374,8 @@ func (m *TLStickerSetFullCovered) Decode(dBuf *DecodeBuf) error {
 		}
 		l3 := dBuf.Int()
 		if l3 < 0 || l3 > maxVectorLen || !dBuf.vectorFits(l3) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l3)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l3)
+			return dBuf.err
 		}
 		v3 := make([]*StickerPack, l3)
 		for i := int32(0); i < l3; i++ {
@@ -233696,7 +234391,8 @@ func (m *TLStickerSetFullCovered) Decode(dBuf *DecodeBuf) error {
 		}
 		l5 := dBuf.Int()
 		if l5 < 0 || l5 > maxVectorLen || !dBuf.vectorFits(l5) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l5)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l5)
+			return dBuf.err
 		}
 		v5 := make([]*Document, l5)
 		for i := int32(0); i < l5; i++ {
@@ -234976,7 +235672,8 @@ func (m *TLStoriesAlbums) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*StoryAlbum, l1)
 		for i := int32(0); i < l1; i++ {
@@ -235431,7 +236128,8 @@ func (m *TLStoriesAllStories) Decode(dBuf *DecodeBuf) error {
 		}
 		l5 := dBuf.Int()
 		if l5 < 0 || l5 > maxVectorLen || !dBuf.vectorFits(l5) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l5)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l5)
+			return dBuf.err
 		}
 		v5 := make([]*PeerStories, l5)
 		for i := int32(0); i < l5; i++ {
@@ -235447,7 +236145,8 @@ func (m *TLStoriesAllStories) Decode(dBuf *DecodeBuf) error {
 		}
 		l6 := dBuf.Int()
 		if l6 < 0 || l6 > maxVectorLen || !dBuf.vectorFits(l6) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l6)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l6)
+			return dBuf.err
 		}
 		v6 := make([]*Chat, l6)
 		for i := int32(0); i < l6; i++ {
@@ -235463,7 +236162,8 @@ func (m *TLStoriesAllStories) Decode(dBuf *DecodeBuf) error {
 		}
 		l7 := dBuf.Int()
 		if l7 < 0 || l7 > maxVectorLen || !dBuf.vectorFits(l7) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l7)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l7)
+			return dBuf.err
 		}
 		v7 := make([]*User, l7)
 		for i := int32(0); i < l7; i++ {
@@ -235492,7 +236192,8 @@ func (m *TLStoriesAllStories) Decode(dBuf *DecodeBuf) error {
 		}
 		l8 := dBuf.Int()
 		if l8 < 0 || l8 > maxVectorLen || !dBuf.vectorFits(l8) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l8)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l8)
+			return dBuf.err
 		}
 		v8 := make([]*UserStories, l8)
 		for i := int32(0); i < l8; i++ {
@@ -235508,7 +236209,8 @@ func (m *TLStoriesAllStories) Decode(dBuf *DecodeBuf) error {
 		}
 		l7 := dBuf.Int()
 		if l7 < 0 || l7 > maxVectorLen || !dBuf.vectorFits(l7) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l7)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l7)
+			return dBuf.err
 		}
 		v7 := make([]*User, l7)
 		for i := int32(0); i < l7; i++ {
@@ -235537,7 +236239,8 @@ func (m *TLStoriesAllStories) Decode(dBuf *DecodeBuf) error {
 		}
 		l8 := dBuf.Int()
 		if l8 < 0 || l8 > maxVectorLen || !dBuf.vectorFits(l8) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l8)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l8)
+			return dBuf.err
 		}
 		v8 := make([]*UserStories, l8)
 		for i := int32(0); i < l8; i++ {
@@ -235553,7 +236256,8 @@ func (m *TLStoriesAllStories) Decode(dBuf *DecodeBuf) error {
 		}
 		l7 := dBuf.Int()
 		if l7 < 0 || l7 > maxVectorLen || !dBuf.vectorFits(l7) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l7)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l7)
+			return dBuf.err
 		}
 		v7 := make([]*User, l7)
 		for i := int32(0); i < l7; i++ {
@@ -235744,7 +236448,8 @@ func (m *TLStoriesBoostersList) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*Booster, l2)
 		for i := int32(0); i < l2; i++ {
@@ -235764,7 +236469,8 @@ func (m *TLStoriesBoostersList) Decode(dBuf *DecodeBuf) error {
 		}
 		l4 := dBuf.Int()
 		if l4 < 0 || l4 > maxVectorLen || !dBuf.vectorFits(l4) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l4)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l4)
+			return dBuf.err
 		}
 		v4 := make([]*User, l4)
 		for i := int32(0); i < l4; i++ {
@@ -236228,7 +236934,8 @@ func (m *TLStoriesCanApplyBoostReplace) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*Chat, l1)
 		for i := int32(0); i < l1; i++ {
@@ -236550,7 +237257,8 @@ func (m *TLStoriesFoundStories) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*FoundStory, l2)
 		for i := int32(0); i < l2; i++ {
@@ -236570,7 +237278,8 @@ func (m *TLStoriesFoundStories) Decode(dBuf *DecodeBuf) error {
 		}
 		l4 := dBuf.Int()
 		if l4 < 0 || l4 > maxVectorLen || !dBuf.vectorFits(l4) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l4)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l4)
+			return dBuf.err
 		}
 		v4 := make([]*Chat, l4)
 		for i := int32(0); i < l4; i++ {
@@ -236586,7 +237295,8 @@ func (m *TLStoriesFoundStories) Decode(dBuf *DecodeBuf) error {
 		}
 		l5 := dBuf.Int()
 		if l5 < 0 || l5 > maxVectorLen || !dBuf.vectorFits(l5) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l5)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l5)
+			return dBuf.err
 		}
 		v5 := make([]*User, l5)
 		for i := int32(0); i < l5; i++ {
@@ -236757,7 +237467,8 @@ func (m *TLStoriesPeerStories) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*Chat, l1)
 		for i := int32(0); i < l1; i++ {
@@ -236773,7 +237484,8 @@ func (m *TLStoriesPeerStories) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*User, l2)
 		for i := int32(0); i < l2; i++ {
@@ -237087,7 +237799,8 @@ func (m *TLStoriesStories) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*StoryItem, l2)
 		for i := int32(0); i < l2; i++ {
@@ -237106,7 +237819,8 @@ func (m *TLStoriesStories) Decode(dBuf *DecodeBuf) error {
 		}
 		l4 := dBuf.Int()
 		if l4 < 0 || l4 > maxVectorLen || !dBuf.vectorFits(l4) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l4)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l4)
+			return dBuf.err
 		}
 		v4 := make([]*Chat, l4)
 		for i := int32(0); i < l4; i++ {
@@ -237122,7 +237836,8 @@ func (m *TLStoriesStories) Decode(dBuf *DecodeBuf) error {
 		}
 		l5 := dBuf.Int()
 		if l5 < 0 || l5 > maxVectorLen || !dBuf.vectorFits(l5) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l5)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l5)
+			return dBuf.err
 		}
 		v5 := make([]*User, l5)
 		for i := int32(0); i < l5; i++ {
@@ -237141,7 +237856,8 @@ func (m *TLStoriesStories) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*StoryItem, l2)
 		for i := int32(0); i < l2; i++ {
@@ -237157,7 +237873,8 @@ func (m *TLStoriesStories) Decode(dBuf *DecodeBuf) error {
 		}
 		l4 := dBuf.Int()
 		if l4 < 0 || l4 > maxVectorLen || !dBuf.vectorFits(l4) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l4)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l4)
+			return dBuf.err
 		}
 		v4 := make([]*Chat, l4)
 		for i := int32(0); i < l4; i++ {
@@ -237173,7 +237890,8 @@ func (m *TLStoriesStories) Decode(dBuf *DecodeBuf) error {
 		}
 		l5 := dBuf.Int()
 		if l5 < 0 || l5 > maxVectorLen || !dBuf.vectorFits(l5) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l5)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l5)
+			return dBuf.err
 		}
 		v5 := make([]*User, l5)
 		for i := int32(0); i < l5; i++ {
@@ -237192,7 +237910,8 @@ func (m *TLStoriesStories) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*StoryItem, l2)
 		for i := int32(0); i < l2; i++ {
@@ -237208,7 +237927,8 @@ func (m *TLStoriesStories) Decode(dBuf *DecodeBuf) error {
 		}
 		l5 := dBuf.Int()
 		if l5 < 0 || l5 > maxVectorLen || !dBuf.vectorFits(l5) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l5)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l5)
+			return dBuf.err
 		}
 		v5 := make([]*User, l5)
 		for i := int32(0); i < l5; i++ {
@@ -237423,7 +238143,8 @@ func (m *TLStoriesStoryReactionsList) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*StoryReaction, l2)
 		for i := int32(0); i < l2; i++ {
@@ -237439,7 +238160,8 @@ func (m *TLStoriesStoryReactionsList) Decode(dBuf *DecodeBuf) error {
 		}
 		l3 := dBuf.Int()
 		if l3 < 0 || l3 > maxVectorLen || !dBuf.vectorFits(l3) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l3)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l3)
+			return dBuf.err
 		}
 		v3 := make([]*Chat, l3)
 		for i := int32(0); i < l3; i++ {
@@ -237455,7 +238177,8 @@ func (m *TLStoriesStoryReactionsList) Decode(dBuf *DecodeBuf) error {
 		}
 		l4 := dBuf.Int()
 		if l4 < 0 || l4 > maxVectorLen || !dBuf.vectorFits(l4) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l4)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l4)
+			return dBuf.err
 		}
 		v4 := make([]*User, l4)
 		for i := int32(0); i < l4; i++ {
@@ -237620,7 +238343,8 @@ func (m *TLStoriesStoryViews) Decode(dBuf *DecodeBuf) error {
 		}
 		l0 := dBuf.Int()
 		if l0 < 0 || l0 > maxVectorLen || !dBuf.vectorFits(l0) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l0)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l0)
+			return dBuf.err
 		}
 		v0 := make([]*StoryViews, l0)
 		for i := int32(0); i < l0; i++ {
@@ -237636,7 +238360,8 @@ func (m *TLStoriesStoryViews) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*User, l1)
 		for i := int32(0); i < l1; i++ {
@@ -237967,7 +238692,8 @@ func (m *TLStoriesStoryViewsList) Decode(dBuf *DecodeBuf) error {
 		}
 		l5 := dBuf.Int()
 		if l5 < 0 || l5 > maxVectorLen || !dBuf.vectorFits(l5) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l5)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l5)
+			return dBuf.err
 		}
 		v5 := make([]*StoryView, l5)
 		for i := int32(0); i < l5; i++ {
@@ -237983,7 +238709,8 @@ func (m *TLStoriesStoryViewsList) Decode(dBuf *DecodeBuf) error {
 		}
 		l6 := dBuf.Int()
 		if l6 < 0 || l6 > maxVectorLen || !dBuf.vectorFits(l6) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l6)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l6)
+			return dBuf.err
 		}
 		v6 := make([]*Chat, l6)
 		for i := int32(0); i < l6; i++ {
@@ -237999,7 +238726,8 @@ func (m *TLStoriesStoryViewsList) Decode(dBuf *DecodeBuf) error {
 		}
 		l7 := dBuf.Int()
 		if l7 < 0 || l7 > maxVectorLen || !dBuf.vectorFits(l7) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l7)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l7)
+			return dBuf.err
 		}
 		v7 := make([]*User, l7)
 		for i := int32(0); i < l7; i++ {
@@ -238025,7 +238753,8 @@ func (m *TLStoriesStoryViewsList) Decode(dBuf *DecodeBuf) error {
 		}
 		l5 := dBuf.Int()
 		if l5 < 0 || l5 > maxVectorLen || !dBuf.vectorFits(l5) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l5)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l5)
+			return dBuf.err
 		}
 		v5 := make([]*StoryView, l5)
 		for i := int32(0); i < l5; i++ {
@@ -238041,7 +238770,8 @@ func (m *TLStoriesStoryViewsList) Decode(dBuf *DecodeBuf) error {
 		}
 		l7 := dBuf.Int()
 		if l7 < 0 || l7 > maxVectorLen || !dBuf.vectorFits(l7) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l7)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l7)
+			return dBuf.err
 		}
 		v7 := make([]*User, l7)
 		for i := int32(0); i < l7; i++ {
@@ -238064,7 +238794,8 @@ func (m *TLStoriesStoryViewsList) Decode(dBuf *DecodeBuf) error {
 		}
 		l5 := dBuf.Int()
 		if l5 < 0 || l5 > maxVectorLen || !dBuf.vectorFits(l5) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l5)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l5)
+			return dBuf.err
 		}
 		v5 := make([]*StoryView, l5)
 		for i := int32(0); i < l5; i++ {
@@ -238080,7 +238811,8 @@ func (m *TLStoriesStoryViewsList) Decode(dBuf *DecodeBuf) error {
 		}
 		l7 := dBuf.Int()
 		if l7 < 0 || l7 > maxVectorLen || !dBuf.vectorFits(l7) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l7)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l7)
+			return dBuf.err
 		}
 		v7 := make([]*User, l7)
 		for i := int32(0); i < l7; i++ {
@@ -238231,7 +238963,8 @@ func (m *TLStoriesUserStories) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*User, l1)
 		for i := int32(0); i < l1; i++ {
@@ -239838,7 +240571,8 @@ func (m *TLStoryItem) Decode(dBuf *DecodeBuf) error {
 			}
 			l17 := dBuf.Int()
 			if l17 < 0 || l17 > maxVectorLen || !dBuf.vectorFits(l17) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l17)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l17)
+				return dBuf.err
 			}
 			v17 := make([]*MessageEntity, l17)
 			for i := int32(0); i < l17; i++ {
@@ -239860,7 +240594,8 @@ func (m *TLStoryItem) Decode(dBuf *DecodeBuf) error {
 			}
 			l19 := dBuf.Int()
 			if l19 < 0 || l19 > maxVectorLen || !dBuf.vectorFits(l19) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l19)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l19)
+				return dBuf.err
 			}
 			v19 := make([]*MediaArea, l19)
 			for i := int32(0); i < l19; i++ {
@@ -239877,7 +240612,8 @@ func (m *TLStoryItem) Decode(dBuf *DecodeBuf) error {
 			}
 			l20 := dBuf.Int()
 			if l20 < 0 || l20 > maxVectorLen || !dBuf.vectorFits(l20) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l20)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l20)
+				return dBuf.err
 			}
 			v20 := make([]*PrivacyRule, l20)
 			for i := int32(0); i < l20; i++ {
@@ -239960,7 +240696,8 @@ func (m *TLStoryItem) Decode(dBuf *DecodeBuf) error {
 			}
 			l17 := dBuf.Int()
 			if l17 < 0 || l17 > maxVectorLen || !dBuf.vectorFits(l17) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l17)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l17)
+				return dBuf.err
 			}
 			v17 := make([]*MessageEntity, l17)
 			for i := int32(0); i < l17; i++ {
@@ -239982,7 +240719,8 @@ func (m *TLStoryItem) Decode(dBuf *DecodeBuf) error {
 			}
 			l19 := dBuf.Int()
 			if l19 < 0 || l19 > maxVectorLen || !dBuf.vectorFits(l19) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l19)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l19)
+				return dBuf.err
 			}
 			v19 := make([]*MediaArea, l19)
 			for i := int32(0); i < l19; i++ {
@@ -239999,7 +240737,8 @@ func (m *TLStoryItem) Decode(dBuf *DecodeBuf) error {
 			}
 			l20 := dBuf.Int()
 			if l20 < 0 || l20 > maxVectorLen || !dBuf.vectorFits(l20) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l20)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l20)
+				return dBuf.err
 			}
 			v20 := make([]*PrivacyRule, l20)
 			for i := int32(0); i < l20; i++ {
@@ -240077,7 +240816,8 @@ func (m *TLStoryItem) Decode(dBuf *DecodeBuf) error {
 			}
 			l17 := dBuf.Int()
 			if l17 < 0 || l17 > maxVectorLen || !dBuf.vectorFits(l17) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l17)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l17)
+				return dBuf.err
 			}
 			v17 := make([]*MessageEntity, l17)
 			for i := int32(0); i < l17; i++ {
@@ -240099,7 +240839,8 @@ func (m *TLStoryItem) Decode(dBuf *DecodeBuf) error {
 			}
 			l19 := dBuf.Int()
 			if l19 < 0 || l19 > maxVectorLen || !dBuf.vectorFits(l19) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l19)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l19)
+				return dBuf.err
 			}
 			v19 := make([]*MediaArea, l19)
 			for i := int32(0); i < l19; i++ {
@@ -240116,7 +240857,8 @@ func (m *TLStoryItem) Decode(dBuf *DecodeBuf) error {
 			}
 			l20 := dBuf.Int()
 			if l20 < 0 || l20 > maxVectorLen || !dBuf.vectorFits(l20) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l20)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l20)
+				return dBuf.err
 			}
 			v20 := make([]*PrivacyRule, l20)
 			for i := int32(0); i < l20; i++ {
@@ -240186,7 +240928,8 @@ func (m *TLStoryItem) Decode(dBuf *DecodeBuf) error {
 			}
 			l17 := dBuf.Int()
 			if l17 < 0 || l17 > maxVectorLen || !dBuf.vectorFits(l17) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l17)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l17)
+				return dBuf.err
 			}
 			v17 := make([]*MessageEntity, l17)
 			for i := int32(0); i < l17; i++ {
@@ -240208,7 +240951,8 @@ func (m *TLStoryItem) Decode(dBuf *DecodeBuf) error {
 			}
 			l19 := dBuf.Int()
 			if l19 < 0 || l19 > maxVectorLen || !dBuf.vectorFits(l19) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l19)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l19)
+				return dBuf.err
 			}
 			v19 := make([]*MediaArea, l19)
 			for i := int32(0); i < l19; i++ {
@@ -240225,7 +240969,8 @@ func (m *TLStoryItem) Decode(dBuf *DecodeBuf) error {
 			}
 			l20 := dBuf.Int()
 			if l20 < 0 || l20 > maxVectorLen || !dBuf.vectorFits(l20) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l20)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l20)
+				return dBuf.err
 			}
 			v20 := make([]*PrivacyRule, l20)
 			for i := int32(0); i < l20; i++ {
@@ -240290,7 +241035,8 @@ func (m *TLStoryItem) Decode(dBuf *DecodeBuf) error {
 			}
 			l17 := dBuf.Int()
 			if l17 < 0 || l17 > maxVectorLen || !dBuf.vectorFits(l17) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l17)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l17)
+				return dBuf.err
 			}
 			v17 := make([]*MessageEntity, l17)
 			for i := int32(0); i < l17; i++ {
@@ -240312,7 +241058,8 @@ func (m *TLStoryItem) Decode(dBuf *DecodeBuf) error {
 			}
 			l19 := dBuf.Int()
 			if l19 < 0 || l19 > maxVectorLen || !dBuf.vectorFits(l19) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l19)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l19)
+				return dBuf.err
 			}
 			v19 := make([]*MediaArea, l19)
 			for i := int32(0); i < l19; i++ {
@@ -240329,7 +241076,8 @@ func (m *TLStoryItem) Decode(dBuf *DecodeBuf) error {
 			}
 			l20 := dBuf.Int()
 			if l20 < 0 || l20 > maxVectorLen || !dBuf.vectorFits(l20) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l20)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l20)
+				return dBuf.err
 			}
 			v20 := make([]*PrivacyRule, l20)
 			for i := int32(0); i < l20; i++ {
@@ -240391,7 +241139,8 @@ func (m *TLStoryItem) Decode(dBuf *DecodeBuf) error {
 			}
 			l17 := dBuf.Int()
 			if l17 < 0 || l17 > maxVectorLen || !dBuf.vectorFits(l17) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l17)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l17)
+				return dBuf.err
 			}
 			v17 := make([]*MessageEntity, l17)
 			for i := int32(0); i < l17; i++ {
@@ -240413,7 +241162,8 @@ func (m *TLStoryItem) Decode(dBuf *DecodeBuf) error {
 			}
 			l20 := dBuf.Int()
 			if l20 < 0 || l20 > maxVectorLen || !dBuf.vectorFits(l20) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l20)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l20)
+				return dBuf.err
 			}
 			v20 := make([]*PrivacyRule, l20)
 			for i := int32(0); i < l20; i++ {
@@ -241399,7 +242149,8 @@ func (m *TLStoryViews) Decode(dBuf *DecodeBuf) error {
 			}
 			l4 := dBuf.Int()
 			if l4 < 0 || l4 > maxVectorLen || !dBuf.vectorFits(l4) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l4)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l4)
+				return dBuf.err
 			}
 			v4 := make([]*ReactionCount, l4)
 			for i := int32(0); i < l4; i++ {
@@ -241850,7 +242601,8 @@ func (m *TLTextWithEntities) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*MessageEntity, l1)
 		for i := int32(0); i < l1; i++ {
@@ -242093,7 +242845,8 @@ func (m *TLTheme) Decode(dBuf *DecodeBuf) error {
 			}
 			l9 := dBuf.Int()
 			if l9 < 0 || l9 > maxVectorLen || !dBuf.vectorFits(l9) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l9)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l9)
+				return dBuf.err
 			}
 			v9 := make([]*ThemeSettings, l9)
 			for i := int32(0); i < l9; i++ {
@@ -242857,7 +243610,8 @@ func (m *TLTodoList) Decode(dBuf *DecodeBuf) error {
 		}
 		l4 := dBuf.Int()
 		if l4 < 0 || l4 > maxVectorLen || !dBuf.vectorFits(l4) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l4)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l4)
+			return dBuf.err
 		}
 		v4 := make([]*TodoItem, l4)
 		for i := int32(0); i < l4; i++ {
@@ -244733,7 +245487,8 @@ func (m *TLTopPeerCategoryPeers) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*TopPeer, l2)
 		for i := int32(0); i < l2; i++ {
@@ -248904,7 +249659,8 @@ func (m *TLUpdateUserName) Decode(dBuf *DecodeBuf) error {
 		}
 		l16 := dBuf.Int()
 		if l16 < 0 || l16 > maxVectorLen || !dBuf.vectorFits(l16) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l16)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l16)
+			return dBuf.err
 		}
 		v16 := make([]*Username, l16)
 		for i := int32(0); i < l16; i++ {
@@ -249535,7 +250291,8 @@ func (m *TLUpdateDcOptions) Decode(dBuf *DecodeBuf) error {
 		}
 		l27 := dBuf.Int()
 		if l27 < 0 || l27 > maxVectorLen || !dBuf.vectorFits(l27) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l27)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l27)
+			return dBuf.err
 		}
 		v27 := make([]*DcOption, l27)
 		for i := int32(0); i < l27; i++ {
@@ -249761,7 +250518,8 @@ func (m *TLUpdateServiceNotification) Decode(dBuf *DecodeBuf) error {
 		}
 		l35 := dBuf.Int()
 		if l35 < 0 || l35 > maxVectorLen || !dBuf.vectorFits(l35) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l35)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l35)
+			return dBuf.err
 		}
 		v35 := make([]*MessageEntity, l35)
 		for i := int32(0); i < l35; i++ {
@@ -249859,7 +250617,8 @@ func (m *TLUpdatePrivacy) Decode(dBuf *DecodeBuf) error {
 		}
 		l37 := dBuf.Int()
 		if l37 < 0 || l37 > maxVectorLen || !dBuf.vectorFits(l37) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l37)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l37)
+			return dBuf.err
 		}
 		v37 := make([]*PrivacyRule, l37)
 		for i := int32(0); i < l37; i++ {
@@ -252590,7 +253349,8 @@ func (m *TLUpdatePinnedDialogs) Decode(dBuf *DecodeBuf) error {
 			}
 			l49 := dBuf.Int()
 			if l49 < 0 || l49 > maxVectorLen || !dBuf.vectorFits(l49) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l49)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l49)
+				return dBuf.err
 			}
 			v49 := make([]*DialogPeer, l49)
 			for i := int32(0); i < l49; i++ {
@@ -253937,7 +254697,8 @@ func (m *TLUpdateFolderPeers) Decode(dBuf *DecodeBuf) error {
 		}
 		l78 := dBuf.Int()
 		if l78 < 0 || l78 > maxVectorLen || !dBuf.vectorFits(l78) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l78)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l78)
+			return dBuf.err
 		}
 		v78 := make([]*FolderPeer, l78)
 		for i := int32(0); i < l78; i++ {
@@ -254097,7 +254858,8 @@ func (m *TLUpdatePeerLocated) Decode(dBuf *DecodeBuf) error {
 		}
 		l80 := dBuf.Int()
 		if l80 < 0 || l80 > maxVectorLen || !dBuf.vectorFits(l80) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l80)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l80)
+			return dBuf.err
 		}
 		v80 := make([]*PeerLocated, l80)
 		for i := int32(0); i < l80; i++ {
@@ -255693,7 +256455,8 @@ func (m *TLUpdateGroupCallParticipants) Decode(dBuf *DecodeBuf) error {
 		}
 		l12 := dBuf.Int()
 		if l12 < 0 || l12 > maxVectorLen || !dBuf.vectorFits(l12) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l12)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l12)
+			return dBuf.err
 		}
 		v12 := make([]*GroupCallParticipant, l12)
 		for i := int32(0); i < l12; i++ {
@@ -256509,7 +257272,8 @@ func (m *TLUpdateBotCommands) Decode(dBuf *DecodeBuf) error {
 		}
 		l106 := dBuf.Int()
 		if l106 < 0 || l106 > maxVectorLen || !dBuf.vectorFits(l106) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l106)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l106)
+			return dBuf.err
 		}
 		v106 := make([]*BotCommand, l106)
 		for i := int32(0); i < l106; i++ {
@@ -257689,7 +258453,8 @@ func (m *TLUpdateMessageExtendedMedia) Decode(dBuf *DecodeBuf) error {
 		}
 		l116 := dBuf.Int()
 		if l116 < 0 || l116 > maxVectorLen || !dBuf.vectorFits(l116) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l116)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l116)
+			return dBuf.err
 		}
 		v116 := make([]*MessageExtendedMedia, l116)
 		for i := int32(0); i < l116; i++ {
@@ -258586,7 +259351,8 @@ func (m *TLUpdateBotMessageReaction) Decode(dBuf *DecodeBuf) error {
 		}
 		l126 := dBuf.Int()
 		if l126 < 0 || l126 > maxVectorLen || !dBuf.vectorFits(l126) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l126)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l126)
+			return dBuf.err
 		}
 		v126 := make([]*Reaction, l126)
 		for i := int32(0); i < l126; i++ {
@@ -258602,7 +259368,8 @@ func (m *TLUpdateBotMessageReaction) Decode(dBuf *DecodeBuf) error {
 		}
 		l127 := dBuf.Int()
 		if l127 < 0 || l127 > maxVectorLen || !dBuf.vectorFits(l127) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l127)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l127)
+			return dBuf.err
 		}
 		v127 := make([]*Reaction, l127)
 		for i := int32(0); i < l127; i++ {
@@ -258720,7 +259487,8 @@ func (m *TLUpdateBotMessageReactions) Decode(dBuf *DecodeBuf) error {
 		}
 		l110 := dBuf.Int()
 		if l110 < 0 || l110 > maxVectorLen || !dBuf.vectorFits(l110) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l110)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l110)
+			return dBuf.err
 		}
 		v110 := make([]*ReactionCount, l110)
 		for i := int32(0); i < l110; i++ {
@@ -258918,7 +259686,8 @@ func (m *TLUpdatePinnedSavedDialogs) Decode(dBuf *DecodeBuf) error {
 			}
 			l49 := dBuf.Int()
 			if l49 < 0 || l49 > maxVectorLen || !dBuf.vectorFits(l49) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l49)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l49)
+				return dBuf.err
 			}
 			v49 := make([]*DialogPeer, l49)
 			for i := int32(0); i < l49; i++ {
@@ -259116,7 +259885,8 @@ func (m *TLUpdateQuickReplies) Decode(dBuf *DecodeBuf) error {
 		}
 		l129 := dBuf.Int()
 		if l129 < 0 || l129 > maxVectorLen || !dBuf.vectorFits(l129) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l129)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l129)
+			return dBuf.err
 		}
 		v129 := make([]*QuickReply, l129)
 		for i := int32(0); i < l129; i++ {
@@ -261594,7 +262364,8 @@ func (m *TLUpdateBotGuestChatQuery) Decode(dBuf *DecodeBuf) error {
 			}
 			l148 := dBuf.Int()
 			if l148 < 0 || l148 > maxVectorLen || !dBuf.vectorFits(l148) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l148)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l148)
+				return dBuf.err
 			}
 			v148 := make([]*Message, l148)
 			for i := int32(0); i < l148; i++ {
@@ -264342,7 +265113,8 @@ func (m *TLUpdateList) Decode(dBuf *DecodeBuf) error {
 		}
 		l0 := dBuf.Int()
 		if l0 < 0 || l0 > maxVectorLen || !dBuf.vectorFits(l0) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l0)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l0)
+			return dBuf.err
 		}
 		v0 := make([]*Update, l0)
 		for i := int32(0); i < l0; i++ {
@@ -264801,7 +265573,8 @@ func (m *TLUpdateShortMessage) Decode(dBuf *DecodeBuf) error {
 			}
 			l14 := dBuf.Int()
 			if l14 < 0 || l14 > maxVectorLen || !dBuf.vectorFits(l14) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l14)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l14)
+				return dBuf.err
 			}
 			v14 := make([]*MessageEntity, l14)
 			for i := int32(0); i < l14; i++ {
@@ -265038,7 +265811,8 @@ func (m *TLUpdateShortChatMessage) Decode(dBuf *DecodeBuf) error {
 			}
 			l14 := dBuf.Int()
 			if l14 < 0 || l14 > maxVectorLen || !dBuf.vectorFits(l14) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l14)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l14)
+				return dBuf.err
 			}
 			v14 := make([]*MessageEntity, l14)
 			for i := int32(0); i < l14; i++ {
@@ -265250,7 +266024,8 @@ func (m *TLUpdatesCombined) Decode(dBuf *DecodeBuf) error {
 		}
 		l19 := dBuf.Int()
 		if l19 < 0 || l19 > maxVectorLen || !dBuf.vectorFits(l19) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l19)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l19)
+			return dBuf.err
 		}
 		v19 := make([]*Update, l19)
 		for i := int32(0); i < l19; i++ {
@@ -265266,7 +266041,8 @@ func (m *TLUpdatesCombined) Decode(dBuf *DecodeBuf) error {
 		}
 		l20 := dBuf.Int()
 		if l20 < 0 || l20 > maxVectorLen || !dBuf.vectorFits(l20) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l20)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l20)
+			return dBuf.err
 		}
 		v20 := make([]*User, l20)
 		for i := int32(0); i < l20; i++ {
@@ -265282,7 +266058,8 @@ func (m *TLUpdatesCombined) Decode(dBuf *DecodeBuf) error {
 		}
 		l21 := dBuf.Int()
 		if l21 < 0 || l21 > maxVectorLen || !dBuf.vectorFits(l21) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l21)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l21)
+			return dBuf.err
 		}
 		v21 := make([]*Chat, l21)
 		for i := int32(0); i < l21; i++ {
@@ -265422,7 +266199,8 @@ func (m *TLUpdates) Decode(dBuf *DecodeBuf) error {
 		}
 		l19 := dBuf.Int()
 		if l19 < 0 || l19 > maxVectorLen || !dBuf.vectorFits(l19) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l19)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l19)
+			return dBuf.err
 		}
 		v19 := make([]*Update, l19)
 		for i := int32(0); i < l19; i++ {
@@ -265438,7 +266216,8 @@ func (m *TLUpdates) Decode(dBuf *DecodeBuf) error {
 		}
 		l20 := dBuf.Int()
 		if l20 < 0 || l20 > maxVectorLen || !dBuf.vectorFits(l20) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l20)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l20)
+			return dBuf.err
 		}
 		v20 := make([]*User, l20)
 		for i := int32(0); i < l20; i++ {
@@ -265454,7 +266233,8 @@ func (m *TLUpdates) Decode(dBuf *DecodeBuf) error {
 		}
 		l21 := dBuf.Int()
 		if l21 < 0 || l21 > maxVectorLen || !dBuf.vectorFits(l21) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l21)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l21)
+			return dBuf.err
 		}
 		v21 := make([]*Chat, l21)
 		for i := int32(0); i < l21; i++ {
@@ -265618,7 +266398,8 @@ func (m *TLUpdateShortSentMessage) Decode(dBuf *DecodeBuf) error {
 			}
 			l14 := dBuf.Int()
 			if l14 < 0 || l14 > maxVectorLen || !dBuf.vectorFits(l14) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l14)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l14)
+				return dBuf.err
 			}
 			v14 := make([]*MessageEntity, l14)
 			for i := int32(0); i < l14; i++ {
@@ -266045,7 +266826,8 @@ func (m *TLUpdatesChannelDifferenceTooLong) Decode(dBuf *DecodeBuf) error {
 		}
 		l5 := dBuf.Int()
 		if l5 < 0 || l5 > maxVectorLen || !dBuf.vectorFits(l5) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l5)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l5)
+			return dBuf.err
 		}
 		v5 := make([]*Message, l5)
 		for i := int32(0); i < l5; i++ {
@@ -266061,7 +266843,8 @@ func (m *TLUpdatesChannelDifferenceTooLong) Decode(dBuf *DecodeBuf) error {
 		}
 		l6 := dBuf.Int()
 		if l6 < 0 || l6 > maxVectorLen || !dBuf.vectorFits(l6) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l6)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l6)
+			return dBuf.err
 		}
 		v6 := make([]*Chat, l6)
 		for i := int32(0); i < l6; i++ {
@@ -266077,7 +266860,8 @@ func (m *TLUpdatesChannelDifferenceTooLong) Decode(dBuf *DecodeBuf) error {
 		}
 		l7 := dBuf.Int()
 		if l7 < 0 || l7 > maxVectorLen || !dBuf.vectorFits(l7) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l7)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l7)
+			return dBuf.err
 		}
 		v7 := make([]*User, l7)
 		for i := int32(0); i < l7; i++ {
@@ -266268,7 +267052,8 @@ func (m *TLUpdatesChannelDifference) Decode(dBuf *DecodeBuf) error {
 		}
 		l8 := dBuf.Int()
 		if l8 < 0 || l8 > maxVectorLen || !dBuf.vectorFits(l8) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l8)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l8)
+			return dBuf.err
 		}
 		v8 := make([]*Message, l8)
 		for i := int32(0); i < l8; i++ {
@@ -266284,7 +267069,8 @@ func (m *TLUpdatesChannelDifference) Decode(dBuf *DecodeBuf) error {
 		}
 		l9 := dBuf.Int()
 		if l9 < 0 || l9 > maxVectorLen || !dBuf.vectorFits(l9) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l9)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l9)
+			return dBuf.err
 		}
 		v9 := make([]*Update, l9)
 		for i := int32(0); i < l9; i++ {
@@ -266300,7 +267086,8 @@ func (m *TLUpdatesChannelDifference) Decode(dBuf *DecodeBuf) error {
 		}
 		l6 := dBuf.Int()
 		if l6 < 0 || l6 > maxVectorLen || !dBuf.vectorFits(l6) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l6)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l6)
+			return dBuf.err
 		}
 		v6 := make([]*Chat, l6)
 		for i := int32(0); i < l6; i++ {
@@ -266316,7 +267103,8 @@ func (m *TLUpdatesChannelDifference) Decode(dBuf *DecodeBuf) error {
 		}
 		l7 := dBuf.Int()
 		if l7 < 0 || l7 > maxVectorLen || !dBuf.vectorFits(l7) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l7)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l7)
+			return dBuf.err
 		}
 		v7 := make([]*User, l7)
 		for i := int32(0); i < l7; i++ {
@@ -266663,7 +267451,8 @@ func (m *TLUpdatesDifference) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*Message, l2)
 		for i := int32(0); i < l2; i++ {
@@ -266679,7 +267468,8 @@ func (m *TLUpdatesDifference) Decode(dBuf *DecodeBuf) error {
 		}
 		l3 := dBuf.Int()
 		if l3 < 0 || l3 > maxVectorLen || !dBuf.vectorFits(l3) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l3)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l3)
+			return dBuf.err
 		}
 		v3 := make([]*EncryptedMessage, l3)
 		for i := int32(0); i < l3; i++ {
@@ -266695,7 +267485,8 @@ func (m *TLUpdatesDifference) Decode(dBuf *DecodeBuf) error {
 		}
 		l4 := dBuf.Int()
 		if l4 < 0 || l4 > maxVectorLen || !dBuf.vectorFits(l4) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l4)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l4)
+			return dBuf.err
 		}
 		v4 := make([]*Update, l4)
 		for i := int32(0); i < l4; i++ {
@@ -266711,7 +267502,8 @@ func (m *TLUpdatesDifference) Decode(dBuf *DecodeBuf) error {
 		}
 		l5 := dBuf.Int()
 		if l5 < 0 || l5 > maxVectorLen || !dBuf.vectorFits(l5) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l5)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l5)
+			return dBuf.err
 		}
 		v5 := make([]*Chat, l5)
 		for i := int32(0); i < l5; i++ {
@@ -266727,7 +267519,8 @@ func (m *TLUpdatesDifference) Decode(dBuf *DecodeBuf) error {
 		}
 		l6 := dBuf.Int()
 		if l6 < 0 || l6 > maxVectorLen || !dBuf.vectorFits(l6) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l6)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l6)
+			return dBuf.err
 		}
 		v6 := make([]*User, l6)
 		for i := int32(0); i < l6; i++ {
@@ -266912,7 +267705,8 @@ func (m *TLUpdatesDifferenceSlice) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*Message, l2)
 		for i := int32(0); i < l2; i++ {
@@ -266928,7 +267722,8 @@ func (m *TLUpdatesDifferenceSlice) Decode(dBuf *DecodeBuf) error {
 		}
 		l3 := dBuf.Int()
 		if l3 < 0 || l3 > maxVectorLen || !dBuf.vectorFits(l3) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l3)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l3)
+			return dBuf.err
 		}
 		v3 := make([]*EncryptedMessage, l3)
 		for i := int32(0); i < l3; i++ {
@@ -266944,7 +267739,8 @@ func (m *TLUpdatesDifferenceSlice) Decode(dBuf *DecodeBuf) error {
 		}
 		l4 := dBuf.Int()
 		if l4 < 0 || l4 > maxVectorLen || !dBuf.vectorFits(l4) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l4)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l4)
+			return dBuf.err
 		}
 		v4 := make([]*Update, l4)
 		for i := int32(0); i < l4; i++ {
@@ -266960,7 +267756,8 @@ func (m *TLUpdatesDifferenceSlice) Decode(dBuf *DecodeBuf) error {
 		}
 		l5 := dBuf.Int()
 		if l5 < 0 || l5 > maxVectorLen || !dBuf.vectorFits(l5) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l5)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l5)
+			return dBuf.err
 		}
 		v5 := make([]*Chat, l5)
 		for i := int32(0); i < l5; i++ {
@@ -266976,7 +267773,8 @@ func (m *TLUpdatesDifferenceSlice) Decode(dBuf *DecodeBuf) error {
 		}
 		l6 := dBuf.Int()
 		if l6 < 0 || l6 > maxVectorLen || !dBuf.vectorFits(l6) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l6)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l6)
+			return dBuf.err
 		}
 		v6 := make([]*User, l6)
 		for i := int32(0); i < l6; i++ {
@@ -267608,7 +268406,8 @@ func (m *TLUploadFileCdnRedirect) Decode(dBuf *DecodeBuf) error {
 		}
 		l7 := dBuf.Int()
 		if l7 < 0 || l7 > maxVectorLen || !dBuf.vectorFits(l7) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l7)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l7)
+			return dBuf.err
 		}
 		v7 := make([]*FileHash, l7)
 		for i := int32(0); i < l7; i++ {
@@ -271713,7 +272512,8 @@ func (m *TLUser) Decode(dBuf *DecodeBuf) error {
 			}
 			l42 := dBuf.Int()
 			if l42 < 0 || l42 > maxVectorLen || !dBuf.vectorFits(l42) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l42)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l42)
+				return dBuf.err
 			}
 			v42 := make([]*RestrictionReason, l42)
 			for i := int32(0); i < l42; i++ {
@@ -271743,7 +272543,8 @@ func (m *TLUser) Decode(dBuf *DecodeBuf) error {
 			}
 			l46 := dBuf.Int()
 			if l46 < 0 || l46 > maxVectorLen || !dBuf.vectorFits(l46) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l46)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l46)
+				return dBuf.err
 			}
 			v46 := make([]*Username, l46)
 			for i := int32(0); i < l46; i++ {
@@ -271922,7 +272723,8 @@ func (m *TLUser) Decode(dBuf *DecodeBuf) error {
 			}
 			l42 := dBuf.Int()
 			if l42 < 0 || l42 > maxVectorLen || !dBuf.vectorFits(l42) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l42)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l42)
+				return dBuf.err
 			}
 			v42 := make([]*RestrictionReason, l42)
 			for i := int32(0); i < l42; i++ {
@@ -271952,7 +272754,8 @@ func (m *TLUser) Decode(dBuf *DecodeBuf) error {
 			}
 			l46 := dBuf.Int()
 			if l46 < 0 || l46 > maxVectorLen || !dBuf.vectorFits(l46) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l46)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l46)
+				return dBuf.err
 			}
 			v46 := make([]*Username, l46)
 			for i := int32(0); i < l46; i++ {
@@ -272115,7 +272918,8 @@ func (m *TLUser) Decode(dBuf *DecodeBuf) error {
 			}
 			l42 := dBuf.Int()
 			if l42 < 0 || l42 > maxVectorLen || !dBuf.vectorFits(l42) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l42)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l42)
+				return dBuf.err
 			}
 			v42 := make([]*RestrictionReason, l42)
 			for i := int32(0); i < l42; i++ {
@@ -272145,7 +272949,8 @@ func (m *TLUser) Decode(dBuf *DecodeBuf) error {
 			}
 			l46 := dBuf.Int()
 			if l46 < 0 || l46 > maxVectorLen || !dBuf.vectorFits(l46) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l46)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l46)
+				return dBuf.err
 			}
 			v46 := make([]*Username, l46)
 			for i := int32(0); i < l46; i++ {
@@ -272304,7 +273109,8 @@ func (m *TLUser) Decode(dBuf *DecodeBuf) error {
 			}
 			l42 := dBuf.Int()
 			if l42 < 0 || l42 > maxVectorLen || !dBuf.vectorFits(l42) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l42)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l42)
+				return dBuf.err
 			}
 			v42 := make([]*RestrictionReason, l42)
 			for i := int32(0); i < l42; i++ {
@@ -272334,7 +273140,8 @@ func (m *TLUser) Decode(dBuf *DecodeBuf) error {
 			}
 			l46 := dBuf.Int()
 			if l46 < 0 || l46 > maxVectorLen || !dBuf.vectorFits(l46) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l46)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l46)
+				return dBuf.err
 			}
 			v46 := make([]*Username, l46)
 			for i := int32(0); i < l46; i++ {
@@ -272489,7 +273296,8 @@ func (m *TLUser) Decode(dBuf *DecodeBuf) error {
 			}
 			l42 := dBuf.Int()
 			if l42 < 0 || l42 > maxVectorLen || !dBuf.vectorFits(l42) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l42)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l42)
+				return dBuf.err
 			}
 			v42 := make([]*RestrictionReason, l42)
 			for i := int32(0); i < l42; i++ {
@@ -272519,7 +273327,8 @@ func (m *TLUser) Decode(dBuf *DecodeBuf) error {
 			}
 			l46 := dBuf.Int()
 			if l46 < 0 || l46 > maxVectorLen || !dBuf.vectorFits(l46) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l46)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l46)
+				return dBuf.err
 			}
 			v46 := make([]*Username, l46)
 			for i := int32(0); i < l46; i++ {
@@ -272667,7 +273476,8 @@ func (m *TLUser) Decode(dBuf *DecodeBuf) error {
 			}
 			l42 := dBuf.Int()
 			if l42 < 0 || l42 > maxVectorLen || !dBuf.vectorFits(l42) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l42)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l42)
+				return dBuf.err
 			}
 			v42 := make([]*RestrictionReason, l42)
 			for i := int32(0); i < l42; i++ {
@@ -272697,7 +273507,8 @@ func (m *TLUser) Decode(dBuf *DecodeBuf) error {
 			}
 			l46 := dBuf.Int()
 			if l46 < 0 || l46 > maxVectorLen || !dBuf.vectorFits(l46) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l46)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l46)
+				return dBuf.err
 			}
 			v46 := make([]*Username, l46)
 			for i := int32(0); i < l46; i++ {
@@ -272835,7 +273646,8 @@ func (m *TLUser) Decode(dBuf *DecodeBuf) error {
 			}
 			l42 := dBuf.Int()
 			if l42 < 0 || l42 > maxVectorLen || !dBuf.vectorFits(l42) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l42)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l42)
+				return dBuf.err
 			}
 			v42 := make([]*RestrictionReason, l42)
 			for i := int32(0); i < l42; i++ {
@@ -272865,7 +273677,8 @@ func (m *TLUser) Decode(dBuf *DecodeBuf) error {
 			}
 			l46 := dBuf.Int()
 			if l46 < 0 || l46 > maxVectorLen || !dBuf.vectorFits(l46) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l46)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l46)
+				return dBuf.err
 			}
 			v46 := make([]*Username, l46)
 			for i := int32(0); i < l46; i++ {
@@ -273001,7 +273814,8 @@ func (m *TLUser) Decode(dBuf *DecodeBuf) error {
 			}
 			l42 := dBuf.Int()
 			if l42 < 0 || l42 > maxVectorLen || !dBuf.vectorFits(l42) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l42)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l42)
+				return dBuf.err
 			}
 			v42 := make([]*RestrictionReason, l42)
 			for i := int32(0); i < l42; i++ {
@@ -273031,7 +273845,8 @@ func (m *TLUser) Decode(dBuf *DecodeBuf) error {
 			}
 			l46 := dBuf.Int()
 			if l46 < 0 || l46 > maxVectorLen || !dBuf.vectorFits(l46) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l46)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l46)
+				return dBuf.err
 			}
 			v46 := make([]*Username, l46)
 			for i := int32(0); i < l46; i++ {
@@ -273150,7 +273965,8 @@ func (m *TLUser) Decode(dBuf *DecodeBuf) error {
 			}
 			l42 := dBuf.Int()
 			if l42 < 0 || l42 > maxVectorLen || !dBuf.vectorFits(l42) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l42)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l42)
+				return dBuf.err
 			}
 			v42 := make([]*RestrictionReason, l42)
 			for i := int32(0); i < l42; i++ {
@@ -273180,7 +273996,8 @@ func (m *TLUser) Decode(dBuf *DecodeBuf) error {
 			}
 			l46 := dBuf.Int()
 			if l46 < 0 || l46 > maxVectorLen || !dBuf.vectorFits(l46) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l46)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l46)
+				return dBuf.err
 			}
 			v46 := make([]*Username, l46)
 			for i := int32(0); i < l46; i++ {
@@ -273290,7 +274107,8 @@ func (m *TLUser) Decode(dBuf *DecodeBuf) error {
 			}
 			l42 := dBuf.Int()
 			if l42 < 0 || l42 > maxVectorLen || !dBuf.vectorFits(l42) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l42)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l42)
+				return dBuf.err
 			}
 			v42 := make([]*RestrictionReason, l42)
 			for i := int32(0); i < l42; i++ {
@@ -273413,7 +274231,8 @@ func (m *TLUser) Decode(dBuf *DecodeBuf) error {
 			}
 			l42 := dBuf.Int()
 			if l42 < 0 || l42 > maxVectorLen || !dBuf.vectorFits(l42) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l42)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l42)
+				return dBuf.err
 			}
 			v42 := make([]*RestrictionReason, l42)
 			for i := int32(0); i < l42; i++ {
@@ -273841,7 +274660,8 @@ func (m *TLUserData) Decode(dBuf *DecodeBuf) error {
 			}
 			l18 := dBuf.Int()
 			if l18 < 0 || l18 > maxVectorLen || !dBuf.vectorFits(l18) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l18)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l18)
+				return dBuf.err
 			}
 			v18 := make([]*RestrictionReason, l18)
 			for i := int32(0); i < l18; i++ {
@@ -273901,7 +274721,8 @@ func (m *TLUserData) Decode(dBuf *DecodeBuf) error {
 			}
 			l33 := dBuf.Int()
 			if l33 < 0 || l33 > maxVectorLen || !dBuf.vectorFits(l33) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l33)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l33)
+				return dBuf.err
 			}
 			v33 := make([]*Username, l33)
 			for i := int32(0); i < l33; i++ {
@@ -281368,7 +282189,8 @@ func (m *TLUserFull) Decode(dBuf *DecodeBuf) error {
 			}
 			l63 := dBuf.Int()
 			if l63 < 0 || l63 > maxVectorLen || !dBuf.vectorFits(l63) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l63)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l63)
+				return dBuf.err
 			}
 			v63 := make([]*PremiumGiftOption, l63)
 			for i := int32(0); i < l63; i++ {
@@ -281566,7 +282388,8 @@ func (m *TLUserFull) Decode(dBuf *DecodeBuf) error {
 			}
 			l63 := dBuf.Int()
 			if l63 < 0 || l63 > maxVectorLen || !dBuf.vectorFits(l63) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l63)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l63)
+				return dBuf.err
 			}
 			v63 := make([]*PremiumGiftOption, l63)
 			for i := int32(0); i < l63; i++ {
@@ -281759,7 +282582,8 @@ func (m *TLUserFull) Decode(dBuf *DecodeBuf) error {
 			}
 			l63 := dBuf.Int()
 			if l63 < 0 || l63 > maxVectorLen || !dBuf.vectorFits(l63) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l63)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l63)
+				return dBuf.err
 			}
 			v63 := make([]*PremiumGiftOption, l63)
 			for i := int32(0); i < l63; i++ {
@@ -281941,7 +282765,8 @@ func (m *TLUserFull) Decode(dBuf *DecodeBuf) error {
 			}
 			l63 := dBuf.Int()
 			if l63 < 0 || l63 > maxVectorLen || !dBuf.vectorFits(l63) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l63)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l63)
+				return dBuf.err
 			}
 			v63 := make([]*PremiumGiftOption, l63)
 			for i := int32(0); i < l63; i++ {
@@ -282116,7 +282941,8 @@ func (m *TLUserFull) Decode(dBuf *DecodeBuf) error {
 			}
 			l63 := dBuf.Int()
 			if l63 < 0 || l63 > maxVectorLen || !dBuf.vectorFits(l63) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l63)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l63)
+				return dBuf.err
 			}
 			v63 := make([]*PremiumGiftOption, l63)
 			for i := int32(0); i < l63; i++ {
@@ -282271,7 +283097,8 @@ func (m *TLUserFull) Decode(dBuf *DecodeBuf) error {
 			}
 			l63 := dBuf.Int()
 			if l63 < 0 || l63 > maxVectorLen || !dBuf.vectorFits(l63) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l63)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l63)
+				return dBuf.err
 			}
 			v63 := make([]*PremiumGiftOption, l63)
 			for i := int32(0); i < l63; i++ {
@@ -282397,7 +283224,8 @@ func (m *TLUserFull) Decode(dBuf *DecodeBuf) error {
 			}
 			l63 := dBuf.Int()
 			if l63 < 0 || l63 > maxVectorLen || !dBuf.vectorFits(l63) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l63)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l63)
+				return dBuf.err
 			}
 			v63 := make([]*PremiumGiftOption, l63)
 			for i := int32(0); i < l63; i++ {
@@ -282517,7 +283345,8 @@ func (m *TLUserFull) Decode(dBuf *DecodeBuf) error {
 			}
 			l63 := dBuf.Int()
 			if l63 < 0 || l63 > maxVectorLen || !dBuf.vectorFits(l63) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l63)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l63)
+				return dBuf.err
 			}
 			v63 := make([]*PremiumGiftOption, l63)
 			for i := int32(0); i < l63; i++ {
@@ -282632,7 +283461,8 @@ func (m *TLUserFull) Decode(dBuf *DecodeBuf) error {
 			}
 			l63 := dBuf.Int()
 			if l63 < 0 || l63 > maxVectorLen || !dBuf.vectorFits(l63) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l63)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l63)
+				return dBuf.err
 			}
 			v63 := make([]*PremiumGiftOption, l63)
 			for i := int32(0); i < l63; i++ {
@@ -282729,7 +283559,8 @@ func (m *TLUserFull) Decode(dBuf *DecodeBuf) error {
 			}
 			l63 := dBuf.Int()
 			if l63 < 0 || l63 > maxVectorLen || !dBuf.vectorFits(l63) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l63)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l63)
+				return dBuf.err
 			}
 			v63 := make([]*PremiumGiftOption, l63)
 			for i := int32(0); i < l63; i++ {
@@ -284203,7 +285034,8 @@ func (m *TLUserStories) Decode(dBuf *DecodeBuf) error {
 		}
 		l3 := dBuf.Int()
 		if l3 < 0 || l3 > maxVectorLen || !dBuf.vectorFits(l3) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l3)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l3)
+			return dBuf.err
 		}
 		v3 := make([]*StoryItem, l3)
 		for i := int32(0); i < l3; i++ {
@@ -284744,7 +285576,8 @@ func (m *TLUsersSavedMusic) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*Document, l1)
 		for i := int32(0); i < l1; i++ {
@@ -284915,7 +285748,8 @@ func (m *TLUsersUserFull) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*Chat, l1)
 		for i := int32(0); i < l1; i++ {
@@ -284931,7 +285765,8 @@ func (m *TLUsersUserFull) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*User, l2)
 		for i := int32(0); i < l2; i++ {
@@ -285090,7 +285925,8 @@ func (m *TLUsersUsers) Decode(dBuf *DecodeBuf) error {
 		}
 		l0 := dBuf.Int()
 		if l0 < 0 || l0 > maxVectorLen || !dBuf.vectorFits(l0) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l0)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l0)
+			return dBuf.err
 		}
 		v0 := make([]*User, l0)
 		for i := int32(0); i < l0; i++ {
@@ -285184,7 +286020,8 @@ func (m *TLUsersUsersSlice) Decode(dBuf *DecodeBuf) error {
 		}
 		l0 := dBuf.Int()
 		if l0 < 0 || l0 > maxVectorLen || !dBuf.vectorFits(l0) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l0)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l0)
+			return dBuf.err
 		}
 		v0 := make([]*User, l0)
 		for i := int32(0); i < l0; i++ {
@@ -287846,7 +288683,8 @@ func (m *TLWalletCard) Decode(dBuf *DecodeBuf) error {
 			}
 			l1 := dBuf.Int()
 			if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l1)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+				return dBuf.err
 			}
 			v1 := make([]*Wallet_CardSticker, l1)
 			for i := int32(0); i < l1; i++ {
@@ -288854,7 +289692,8 @@ func (m *TLWalletNftItem) Decode(dBuf *DecodeBuf) error {
 			}
 			l11 := dBuf.Int()
 			if l11 < 0 || l11 > maxVectorLen || !dBuf.vectorFits(l11) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l11)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l11)
+				return dBuf.err
 			}
 			v11 := make([]*Wallet_NftAttribute, l11)
 			for i := int32(0); i < l11; i++ {
@@ -288920,7 +289759,8 @@ func (m *TLWalletNftItem) Decode(dBuf *DecodeBuf) error {
 			}
 			l11 := dBuf.Int()
 			if l11 < 0 || l11 > maxVectorLen || !dBuf.vectorFits(l11) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l11)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l11)
+				return dBuf.err
 			}
 			v11 := make([]*Wallet_NftAttribute, l11)
 			for i := int32(0); i < l11; i++ {
@@ -289091,7 +289931,8 @@ func (m *TLWalletNftItems) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*Wallet_NftItem, l1)
 		for i := int32(0); i < l1; i++ {
@@ -289602,7 +290443,8 @@ func (m *TLWalletTonConnectPending) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*TonConnectRequest, l1)
 		for i := int32(0); i < l1; i++ {
@@ -289743,7 +290585,8 @@ func (m *TLWalletTonConnectSessions) Decode(dBuf *DecodeBuf) error {
 		}
 		l0 := dBuf.Int()
 		if l0 < 0 || l0 > maxVectorLen || !dBuf.vectorFits(l0) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l0)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l0)
+			return dBuf.err
 		}
 		v0 := make([]*TonConnectSession, l0)
 		for i := int32(0); i < l0; i++ {
@@ -289954,7 +290797,8 @@ func (m *TLWalletTransactions) Decode(dBuf *DecodeBuf) error {
 		}
 		l2 := dBuf.Int()
 		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l2)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l2)
+			return dBuf.err
 		}
 		v2 := make([]*WalletTransaction, l2)
 		for i := int32(0); i < l2; i++ {
@@ -289974,7 +290818,8 @@ func (m *TLWalletTransactions) Decode(dBuf *DecodeBuf) error {
 		}
 		l4 := dBuf.Int()
 		if l4 < 0 || l4 > maxVectorLen || !dBuf.vectorFits(l4) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l4)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l4)
+			return dBuf.err
 		}
 		v4 := make([]*Chat, l4)
 		for i := int32(0); i < l4; i++ {
@@ -289990,7 +290835,8 @@ func (m *TLWalletTransactions) Decode(dBuf *DecodeBuf) error {
 		}
 		l5 := dBuf.Int()
 		if l5 < 0 || l5 > maxVectorLen || !dBuf.vectorFits(l5) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l5)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l5)
+			return dBuf.err
 		}
 		v5 := make([]*User, l5)
 		for i := int32(0); i < l5; i++ {
@@ -290151,7 +290997,8 @@ func (m *TLWalletUserAddresses) Decode(dBuf *DecodeBuf) error {
 		}
 		l0 := dBuf.Int()
 		if l0 < 0 || l0 > maxVectorLen || !dBuf.vectorFits(l0) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l0)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l0)
+			return dBuf.err
 		}
 		v0 := make([]*WalletUserAddress, l0)
 		for i := int32(0); i < l0; i++ {
@@ -290167,7 +291014,8 @@ func (m *TLWalletUserAddresses) Decode(dBuf *DecodeBuf) error {
 		}
 		l1 := dBuf.Int()
 		if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l1)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+			return dBuf.err
 		}
 		v1 := make([]*User, l1)
 		for i := int32(0); i < l1; i++ {
@@ -290498,7 +291346,8 @@ func (m *TLWebDocument) Decode(dBuf *DecodeBuf) error {
 		}
 		l4 := dBuf.Int()
 		if l4 < 0 || l4 > maxVectorLen || !dBuf.vectorFits(l4) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l4)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l4)
+			return dBuf.err
 		}
 		v4 := make([]*DocumentAttribute, l4)
 		for i := int32(0); i < l4; i++ {
@@ -290602,7 +291451,8 @@ func (m *TLWebDocumentNoProxy) Decode(dBuf *DecodeBuf) error {
 		}
 		l4 := dBuf.Int()
 		if l4 < 0 || l4 > maxVectorLen || !dBuf.vectorFits(l4) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l4)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l4)
+			return dBuf.err
 		}
 		v4 := make([]*DocumentAttribute, l4)
 		for i := int32(0); i < l4; i++ {
@@ -291391,7 +292241,8 @@ func (m *TLWebPage) Decode(dBuf *DecodeBuf) error {
 			}
 			l21 := dBuf.Int()
 			if l21 < 0 || l21 > maxVectorLen || !dBuf.vectorFits(l21) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l21)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l21)
+				return dBuf.err
 			}
 			v21 := make([]*WebPageAttribute, l21)
 			for i := int32(0); i < l21; i++ {
@@ -291759,7 +292610,8 @@ func (m *TLWebPageAttributeTheme) Decode(dBuf *DecodeBuf) error {
 			}
 			l1 := dBuf.Int()
 			if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-				return fmt.Errorf("invalid vector length: %d", l1)
+				dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+				return dBuf.err
 			}
 			v1 := make([]*Document, l1)
 			for i := int32(0); i < l1; i++ {
@@ -292022,7 +292874,8 @@ func (m *TLWebPageAttributeStickerSet) Decode(dBuf *DecodeBuf) error {
 		}
 		l8 := dBuf.Int()
 		if l8 < 0 || l8 > maxVectorLen || !dBuf.vectorFits(l8) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l8)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l8)
+			return dBuf.err
 		}
 		v8 := make([]*Document, l8)
 		for i := int32(0); i < l8; i++ {
@@ -292172,7 +293025,8 @@ func (m *TLWebPageAttributeStarGiftCollection) Decode(dBuf *DecodeBuf) error {
 		}
 		l10 := dBuf.Int()
 		if l10 < 0 || l10 > maxVectorLen || !dBuf.vectorFits(l10) { // ice9: a count no larger than the bytes left can hold (#340)
-			return fmt.Errorf("invalid vector length: %d", l10)
+			dBuf.err = fmt.Errorf("invalid vector length: %d", l10)
+			return dBuf.err
 		}
 		v10 := make([]*Document, l10)
 		for i := int32(0); i < l10; i++ {
@@ -360698,7 +361552,8 @@ func (m *Vector_SecureValue) Decode(dBuf *DecodeBuf) error {
 	dBuf.Int() // TODO(@benqi): Check crc32 invalid
 	l1 := dBuf.Int()
 	if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-		return fmt.Errorf("invalid vector length: %d", l1)
+		dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+		return dBuf.err
 	}
 	m.Datas = make([]*SecureValue, l1)
 	for i := int32(0); i < l1; i++ {
@@ -360739,7 +361594,8 @@ func (m *Vector_WallPaper) Decode(dBuf *DecodeBuf) error {
 	dBuf.Int() // TODO(@benqi): Check crc32 invalid
 	l1 := dBuf.Int()
 	if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-		return fmt.Errorf("invalid vector length: %d", l1)
+		dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+		return dBuf.err
 	}
 	m.Datas = make([]*WallPaper, l1)
 	for i := int32(0); i < l1; i++ {
@@ -360780,7 +361636,8 @@ func (m *Vector_User) Decode(dBuf *DecodeBuf) error {
 	dBuf.Int() // TODO(@benqi): Check crc32 invalid
 	l1 := dBuf.Int()
 	if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-		return fmt.Errorf("invalid vector length: %d", l1)
+		dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+		return dBuf.err
 	}
 	m.Datas = make([]*User, l1)
 	for i := int32(0); i < l1; i++ {
@@ -360821,7 +361678,8 @@ func (m *Vector_RequirementToContact) Decode(dBuf *DecodeBuf) error {
 	dBuf.Int() // TODO(@benqi): Check crc32 invalid
 	l1 := dBuf.Int()
 	if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-		return fmt.Errorf("invalid vector length: %d", l1)
+		dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+		return dBuf.err
 	}
 	m.Datas = make([]*RequirementToContact, l1)
 	for i := int32(0); i < l1; i++ {
@@ -360880,7 +361738,8 @@ func (m *Vector_ContactStatus) Decode(dBuf *DecodeBuf) error {
 	dBuf.Int() // TODO(@benqi): Check crc32 invalid
 	l1 := dBuf.Int()
 	if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-		return fmt.Errorf("invalid vector length: %d", l1)
+		dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+		return dBuf.err
 	}
 	m.Datas = make([]*ContactStatus, l1)
 	for i := int32(0); i < l1; i++ {
@@ -360921,7 +361780,8 @@ func (m *Vector_SavedContact) Decode(dBuf *DecodeBuf) error {
 	dBuf.Int() // TODO(@benqi): Check crc32 invalid
 	l1 := dBuf.Int()
 	if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-		return fmt.Errorf("invalid vector length: %d", l1)
+		dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+		return dBuf.err
 	}
 	m.Datas = make([]*SavedContact, l1)
 	for i := int32(0); i < l1; i++ {
@@ -360962,7 +361822,8 @@ func (m *Vector_ReceivedNotifyMessage) Decode(dBuf *DecodeBuf) error {
 	dBuf.Int() // TODO(@benqi): Check crc32 invalid
 	l1 := dBuf.Int()
 	if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-		return fmt.Errorf("invalid vector length: %d", l1)
+		dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+		return dBuf.err
 	}
 	m.Datas = make([]*ReceivedNotifyMessage, l1)
 	for i := int32(0); i < l1; i++ {
@@ -361021,7 +361882,8 @@ func (m *Vector_StickerSetCovered) Decode(dBuf *DecodeBuf) error {
 	dBuf.Int() // TODO(@benqi): Check crc32 invalid
 	l1 := dBuf.Int()
 	if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-		return fmt.Errorf("invalid vector length: %d", l1)
+		dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+		return dBuf.err
 	}
 	m.Datas = make([]*StickerSetCovered, l1)
 	for i := int32(0); i < l1; i++ {
@@ -361062,7 +361924,8 @@ func (m *Vector_MessageRange) Decode(dBuf *DecodeBuf) error {
 	dBuf.Int() // TODO(@benqi): Check crc32 invalid
 	l1 := dBuf.Int()
 	if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-		return fmt.Errorf("invalid vector length: %d", l1)
+		dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+		return dBuf.err
 	}
 	m.Datas = make([]*MessageRange, l1)
 	for i := int32(0); i < l1; i++ {
@@ -361103,7 +361966,8 @@ func (m *Vector_DialogPeer) Decode(dBuf *DecodeBuf) error {
 	dBuf.Int() // TODO(@benqi): Check crc32 invalid
 	l1 := dBuf.Int()
 	if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-		return fmt.Errorf("invalid vector length: %d", l1)
+		dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+		return dBuf.err
 	}
 	m.Datas = make([]*DialogPeer, l1)
 	for i := int32(0); i < l1; i++ {
@@ -361144,7 +362008,8 @@ func (m *Vector_EmojiLanguage) Decode(dBuf *DecodeBuf) error {
 	dBuf.Int() // TODO(@benqi): Check crc32 invalid
 	l1 := dBuf.Int()
 	if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-		return fmt.Errorf("invalid vector length: %d", l1)
+		dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+		return dBuf.err
 	}
 	m.Datas = make([]*EmojiLanguage, l1)
 	for i := int32(0); i < l1; i++ {
@@ -361185,7 +362050,8 @@ func (m *Vector_Messages_SearchCounter) Decode(dBuf *DecodeBuf) error {
 	dBuf.Int() // TODO(@benqi): Check crc32 invalid
 	l1 := dBuf.Int()
 	if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-		return fmt.Errorf("invalid vector length: %d", l1)
+		dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+		return dBuf.err
 	}
 	m.Datas = make([]*Messages_SearchCounter, l1)
 	for i := int32(0); i < l1; i++ {
@@ -361226,7 +362092,8 @@ func (m *Vector_DialogFilterSuggested) Decode(dBuf *DecodeBuf) error {
 	dBuf.Int() // TODO(@benqi): Check crc32 invalid
 	l1 := dBuf.Int()
 	if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-		return fmt.Errorf("invalid vector length: %d", l1)
+		dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+		return dBuf.err
 	}
 	m.Datas = make([]*DialogFilterSuggested, l1)
 	for i := int32(0); i < l1; i++ {
@@ -361267,7 +362134,8 @@ func (m *Vector_ReadParticipantDate) Decode(dBuf *DecodeBuf) error {
 	dBuf.Int() // TODO(@benqi): Check crc32 invalid
 	l1 := dBuf.Int()
 	if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-		return fmt.Errorf("invalid vector length: %d", l1)
+		dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+		return dBuf.err
 	}
 	m.Datas = make([]*ReadParticipantDate, l1)
 	for i := int32(0); i < l1; i++ {
@@ -361308,7 +362176,8 @@ func (m *Vector_Document) Decode(dBuf *DecodeBuf) error {
 	dBuf.Int() // TODO(@benqi): Check crc32 invalid
 	l1 := dBuf.Int()
 	if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-		return fmt.Errorf("invalid vector length: %d", l1)
+		dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+		return dBuf.err
 	}
 	m.Datas = make([]*Document, l1)
 	for i := int32(0); i < l1; i++ {
@@ -361349,7 +362218,8 @@ func (m *Vector_FactCheck) Decode(dBuf *DecodeBuf) error {
 	dBuf.Int() // TODO(@benqi): Check crc32 invalid
 	l1 := dBuf.Int()
 	if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-		return fmt.Errorf("invalid vector length: %d", l1)
+		dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+		return dBuf.err
 	}
 	m.Datas = make([]*FactCheck, l1)
 	for i := int32(0); i < l1; i++ {
@@ -361408,7 +362278,8 @@ func (m *Vector_OnrampProviderInfo) Decode(dBuf *DecodeBuf) error {
 	dBuf.Int() // TODO(@benqi): Check crc32 invalid
 	l1 := dBuf.Int()
 	if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-		return fmt.Errorf("invalid vector length: %d", l1)
+		dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+		return dBuf.err
 	}
 	m.Datas = make([]*OnrampProviderInfo, l1)
 	for i := int32(0); i < l1; i++ {
@@ -361449,7 +362320,8 @@ func (m *Vector_Wallet_HolderDc) Decode(dBuf *DecodeBuf) error {
 	dBuf.Int() // TODO(@benqi): Check crc32 invalid
 	l1 := dBuf.Int()
 	if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-		return fmt.Errorf("invalid vector length: %d", l1)
+		dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+		return dBuf.err
 	}
 	m.Datas = make([]*Wallet_HolderDc, l1)
 	for i := int32(0); i < l1; i++ {
@@ -361490,7 +362362,8 @@ func (m *Vector_FileHash) Decode(dBuf *DecodeBuf) error {
 	dBuf.Int() // TODO(@benqi): Check crc32 invalid
 	l1 := dBuf.Int()
 	if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-		return fmt.Errorf("invalid vector length: %d", l1)
+		dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+		return dBuf.err
 	}
 	m.Datas = make([]*FileHash, l1)
 	for i := int32(0); i < l1; i++ {
@@ -361531,7 +362404,8 @@ func (m *Vector_BotCommand) Decode(dBuf *DecodeBuf) error {
 	dBuf.Int() // TODO(@benqi): Check crc32 invalid
 	l1 := dBuf.Int()
 	if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-		return fmt.Errorf("invalid vector length: %d", l1)
+		dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+		return dBuf.err
 	}
 	m.Datas = make([]*BotCommand, l1)
 	for i := int32(0); i < l1; i++ {
@@ -361572,7 +362446,8 @@ func (m *Vector_BotPreviewMedia) Decode(dBuf *DecodeBuf) error {
 	dBuf.Int() // TODO(@benqi): Check crc32 invalid
 	l1 := dBuf.Int()
 	if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-		return fmt.Errorf("invalid vector length: %d", l1)
+		dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+		return dBuf.err
 	}
 	m.Datas = make([]*BotPreviewMedia, l1)
 	for i := int32(0); i < l1; i++ {
@@ -361613,7 +362488,8 @@ func (m *Vector_PremiumGiftCodeOption) Decode(dBuf *DecodeBuf) error {
 	dBuf.Int() // TODO(@benqi): Check crc32 invalid
 	l1 := dBuf.Int()
 	if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-		return fmt.Errorf("invalid vector length: %d", l1)
+		dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+		return dBuf.err
 	}
 	m.Datas = make([]*PremiumGiftCodeOption, l1)
 	for i := int32(0); i < l1; i++ {
@@ -361654,7 +362530,8 @@ func (m *Vector_StarsTopupOption) Decode(dBuf *DecodeBuf) error {
 	dBuf.Int() // TODO(@benqi): Check crc32 invalid
 	l1 := dBuf.Int()
 	if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-		return fmt.Errorf("invalid vector length: %d", l1)
+		dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+		return dBuf.err
 	}
 	m.Datas = make([]*StarsTopupOption, l1)
 	for i := int32(0); i < l1; i++ {
@@ -361695,7 +362572,8 @@ func (m *Vector_StarsGiftOption) Decode(dBuf *DecodeBuf) error {
 	dBuf.Int() // TODO(@benqi): Check crc32 invalid
 	l1 := dBuf.Int()
 	if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-		return fmt.Errorf("invalid vector length: %d", l1)
+		dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+		return dBuf.err
 	}
 	m.Datas = make([]*StarsGiftOption, l1)
 	for i := int32(0); i < l1; i++ {
@@ -361736,7 +362614,8 @@ func (m *Vector_StarsGiveawayOption) Decode(dBuf *DecodeBuf) error {
 	dBuf.Int() // TODO(@benqi): Check crc32 invalid
 	l1 := dBuf.Int()
 	if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-		return fmt.Errorf("invalid vector length: %d", l1)
+		dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+		return dBuf.err
 	}
 	m.Datas = make([]*StarsGiveawayOption, l1)
 	for i := int32(0); i < l1; i++ {
@@ -361777,7 +362656,8 @@ func (m *Vector_LangPackString) Decode(dBuf *DecodeBuf) error {
 	dBuf.Int() // TODO(@benqi): Check crc32 invalid
 	l1 := dBuf.Int()
 	if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-		return fmt.Errorf("invalid vector length: %d", l1)
+		dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+		return dBuf.err
 	}
 	m.Datas = make([]*LangPackString, l1)
 	for i := int32(0); i < l1; i++ {
@@ -361818,7 +362698,8 @@ func (m *Vector_LangPackLanguage) Decode(dBuf *DecodeBuf) error {
 	dBuf.Int() // TODO(@benqi): Check crc32 invalid
 	l1 := dBuf.Int()
 	if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-		return fmt.Errorf("invalid vector length: %d", l1)
+		dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+		return dBuf.err
 	}
 	m.Datas = make([]*LangPackLanguage, l1)
 	for i := int32(0); i < l1; i++ {
@@ -361859,7 +362740,8 @@ func (m *Vector_Peer) Decode(dBuf *DecodeBuf) error {
 	dBuf.Int() // TODO(@benqi): Check crc32 invalid
 	l1 := dBuf.Int()
 	if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-		return fmt.Errorf("invalid vector length: %d", l1)
+		dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+		return dBuf.err
 	}
 	m.Datas = make([]*Peer, l1)
 	for i := int32(0); i < l1; i++ {
@@ -361900,7 +362782,8 @@ func (m *Vector_RecentStory) Decode(dBuf *DecodeBuf) error {
 	dBuf.Int() // TODO(@benqi): Check crc32 invalid
 	l1 := dBuf.Int()
 	if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-		return fmt.Errorf("invalid vector length: %d", l1)
+		dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+		return dBuf.err
 	}
 	m.Datas = make([]*RecentStory, l1)
 	for i := int32(0); i < l1; i++ {
@@ -361941,7 +362824,8 @@ func (m *Vector_Bool) Decode(dBuf *DecodeBuf) error {
 	dBuf.Int() // TODO(@benqi): Check crc32 invalid
 	l1 := dBuf.Int()
 	if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-		return fmt.Errorf("invalid vector length: %d", l1)
+		dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+		return dBuf.err
 	}
 	m.Datas = make([]*Bool, l1)
 	for i := int32(0); i < l1; i++ {
@@ -361982,7 +362866,8 @@ func (m *Vector_DialogFilter) Decode(dBuf *DecodeBuf) error {
 	dBuf.Int() // TODO(@benqi): Check crc32 invalid
 	l1 := dBuf.Int()
 	if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-		return fmt.Errorf("invalid vector length: %d", l1)
+		dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+		return dBuf.err
 	}
 	m.Datas = make([]*DialogFilter, l1)
 	for i := int32(0); i < l1; i++ {
@@ -362023,7 +362908,8 @@ func (m *Vector_PredefinedUser) Decode(dBuf *DecodeBuf) error {
 	dBuf.Int() // TODO(@benqi): Check crc32 invalid
 	l1 := dBuf.Int()
 	if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
-		return fmt.Errorf("invalid vector length: %d", l1)
+		dBuf.err = fmt.Errorf("invalid vector length: %d", l1)
+		return dBuf.err
 	}
 	m.Datas = make([]*PredefinedUser, l1)
 	for i := int32(0); i < l1; i++ {

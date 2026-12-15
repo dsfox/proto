@@ -375,12 +375,10 @@ func (w *codecWriter) decodeField(f *codecField, set string, method bool) {
 		}
 		w.line("l%d := dBuf.Int()", n)
 		w.line("if l%d < 0 || l%d > maxVectorLen || !dBuf.vectorFits(l%d) { // ice9: a count no larger than the bytes left can hold (#340)", n, n, n)
-		if method {
-			w.line("\tdBuf.err = fmt.Errorf(\"invalid vector length: %%d\", l%d)", n)
-			w.line("\treturn dBuf.err")
-		} else {
-			w.line("\treturn fmt.Errorf(\"invalid vector length: %%d\", l%d)", n)
-		}
+		// ice9: set dBuf.err, not only return it: a constructor's Decode is called
+		// as v.Decode(dBuf) with the return discarded, so only dBuf.err propagates (#339).
+		w.line("\tdBuf.err = fmt.Errorf(\"invalid vector length: %%d\", l%d)", n)
+		w.line("\treturn dBuf.err")
 		w.line("}")
 		w.line("v%d := make([]*%s, l%d)", n, f.elementGo(), n)
 		w.line("for i := int32(0); i < l%d; i++ {", n)
@@ -794,7 +792,8 @@ func (m *Model) writeVector(w *codecWriter, name, elem string) {
 		w.line("\tdBuf.Int() // TODO(@benqi): Check crc32 invalid")
 		w.line("\tl1 := dBuf.Int()")
 		w.line("\tif l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)")
-		w.line("\t\treturn fmt.Errorf(\"invalid vector length: %%d\", l1)")
+		w.line("\t\tdBuf.err = fmt.Errorf(\"invalid vector length: %%d\", l1)") // ice9: propagate via dBuf.err (#339)
+		w.line("\t\treturn dBuf.err")
 		w.line("\t}")
 		w.line("\tm.Datas = make([]*%s, l1)", f.elementGo())
 		w.line("\tfor i := int32(0); i < l1; i++ {")

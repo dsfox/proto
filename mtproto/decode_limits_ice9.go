@@ -21,11 +21,25 @@ const (
 	// The most gzip_packed may unpack under one message: the largest frame
 	// the gateway accepts.
 	maxUnpacked = 16 << 20
+	// The most objects one message may decode into. maxUnpacked bounds the
+	// bytes, but a four-byte object on the wire becomes a struct many times
+	// larger on the heap, so 16 MB of min-size objects inside gzip_packed
+	// allocated hundreds of megabytes. No real message holds anywhere near a
+	// million objects; a count past this is an amplification attempt (#340).
+	maxObjects = 1 << 20
 )
 
 // enter starts decoding one more level of objects, or refuses one too deep.
 func (m *DecodeBuf) enter() bool {
 	if m.err != nil {
+		return false
+	}
+	if m.objects == nil {
+		m.objects = new(int)
+	}
+	*m.objects++
+	if *m.objects > maxObjects {
+		m.err = fmt.Errorf("more than %d objects decoded under one message", maxObjects)
 		return false
 	}
 	if m.depth >= maxObjectDepth {
@@ -53,7 +67,7 @@ func (m *DecodeBuf) nested(b []byte) *DecodeBuf {
 	if m.unpacked == nil {
 		m.unpacked = new(int)
 	}
-	return &DecodeBuf{buf: b, size: len(b), depth: m.depth, unpacked: m.unpacked}
+	return &DecodeBuf{buf: b, size: len(b), depth: m.depth, unpacked: m.unpacked, objects: m.objects}
 }
 
 // unpack copies what gz holds into out, refusing to unpack more than is left

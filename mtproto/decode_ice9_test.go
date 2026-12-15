@@ -186,3 +186,38 @@ func TestTypedVectorCountIsBoundedByBytesLeft(t *testing.T) {
 	frame := append(words(jsonArray), words(uint32(CRC32_vector), 1000000)...)
 	lying(t, "jsonArray claiming a million elements", frame, decodeObject)
 }
+
+// The vector-length refusal has to set dBuf.err, not only return it: a
+// constructor's Decode is called as v.Decode(dBuf) with the return discarded,
+// so a lie one level below the top - which Object does not guard - would
+// otherwise pass as an empty vector and the parent read on from a shifted
+// offset (#339, found reviewing #340).
+func TestANestedVectorLieIsRefused(t *testing.T) {
+	const jsonArray = 0xf7444763
+	inner := append(words(jsonArray), words(uint32(CRC32_vector), 1000000)...)
+	frame := append(words(jsonArray), words(uint32(CRC32_vector), 1)...)
+	frame = append(frame, inner...)
+	lying(t, "a jsonArray holding a jsonArray that claims a million", frame, decodeObject)
+}
+
+// Bytes bound the count of one vector, but a four-byte object on the wire
+// becomes a far larger struct on the heap, so gzip_packed full of honest,
+// min-size objects still amplified. One message decodes into no more than
+// maxObjects objects, across its nested buffers (#340). enter counts every
+// object and leave does not give the count back, so a wide flat vector hits
+// the bound as surely as deep nesting does.
+func TestObjectCountIsBoundedPerMessage(t *testing.T) {
+	d := NewDecodeBuf(nil)
+	for i := 0; i < maxObjects; i++ {
+		if !d.enter() {
+			t.Fatalf("refused object %d, below the bound of %d", i, maxObjects)
+		}
+		d.leave() // keep depth low, so this tests the object bound, not the depth bound
+	}
+	if d.enter() {
+		t.Errorf("allowed object %d, past the bound of %d", maxObjects+1, maxObjects)
+	}
+	if d.GetError() == nil {
+		t.Errorf("past the bound, no error was set")
+	}
+}
