@@ -40,6 +40,14 @@ func (m *DecodeBuf) leave() {
 	m.depth--
 }
 
+// vectorFits says whether a vector of n objects can fit in the bytes left:
+// every element is at least a 4-byte constructor, so a count larger than a
+// quarter of what remains is a lie that would allocate far beyond the frame
+// (a 12-byte frame claimed a million elements and allocated 200 MB) (#340).
+func (m *DecodeBuf) vectorFits(n int32) bool {
+	return n >= 0 && int(n) <= (m.size-m.off)/4
+}
+
 // nested is a buffer for b, an object inside the one being decoded.
 func (m *DecodeBuf) nested(b []byte) *DecodeBuf {
 	if m.unpacked == nil {

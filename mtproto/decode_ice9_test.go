@@ -153,3 +153,36 @@ func TestHonestNestingStillDecodes(t *testing.T) {
 		t.Errorf("a packed ping: %v", err)
 	}
 }
+
+// A boxed type can recurse into itself through the typed decode path, which
+// never goes through Object: jsonArray holds Vector<JSONValue>, and a
+// JSONValue is a jsonArray again. #315 bounded only Object, so a gzip_packed
+// frame of a few KB unpacking to millions of these levels ran the decoder out
+// of stack on the typed path - "fatal error: stack overflow", beyond any
+// recover, from anybody before any key (#339).
+func nestedJSONArray(levels int) []byte {
+	const jsonArray, jsonNull = 0xf7444763, 0x3f6d7b68
+	b := words(jsonArray) // Object reads this first classId
+	for i := 0; i < levels; i++ {
+		next := uint32(jsonArray)
+		if i == levels-1 {
+			next = jsonNull // innermost element has no fields: terminates
+		}
+		b = append(b, words(uint32(CRC32_vector), 1, next)...)
+	}
+	return b
+}
+
+func TestTypedNestingIsBounded(t *testing.T) {
+	lying(t, "300 nested jsonArrays", nestedJSONArray(300), decodeObject)
+}
+
+// A Vector<Object> count is believed only as far as the bytes left can hold:
+// each element is at least a 4-byte constructor, so a count of a million in a
+// few-byte frame is a lie that allocated a million pointers before the first
+// element was read (#340).
+func TestTypedVectorCountIsBoundedByBytesLeft(t *testing.T) {
+	const jsonArray = 0xf7444763
+	frame := append(words(jsonArray), words(uint32(CRC32_vector), 1000000)...)
+	lying(t, "jsonArray claiming a million elements", frame, decodeObject)
+}

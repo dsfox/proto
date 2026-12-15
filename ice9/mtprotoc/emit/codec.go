@@ -374,7 +374,7 @@ func (w *codecWriter) decodeField(f *codecField, set string, method bool) {
 			w.line("}")
 		}
 		w.line("l%d := dBuf.Int()", n)
-		w.line("if l%d < 0 || l%d > maxVectorLen {", n, n)
+		w.line("if l%d < 0 || l%d > maxVectorLen || !dBuf.vectorFits(l%d) { // ice9: a count no larger than the bytes left can hold (#340)", n, n, n)
 		if method {
 			w.line("\tdBuf.err = fmt.Errorf(\"invalid vector length: %%d\", l%d)", n)
 			w.line("\treturn dBuf.err")
@@ -635,6 +635,10 @@ func (m *Model) writeConstructor(w *codecWriter, t *protoType, typeName string, 
 	w.line("}")
 	w.line("")
 	w.line("func (m *TL%s) Decode(dBuf *DecodeBuf) error {", name)
+	w.line("\tif !dBuf.enter() { // ice9: bound nesting on the typed decode path too (#339)")
+	w.line("\t\treturn dBuf.GetError()")
+	w.line("\t}")
+	w.line("\tdefer dBuf.leave() // ice9: (#339)")
 	w.line("\tswitch uint32(m.Data2.Constructor) {")
 	for _, id := range e.IDs() {
 		v := e.Version(id)
@@ -712,6 +716,10 @@ func (m *Model) writeMethod(w *codecWriter, e *schema.Entity) {
 	w.line("}")
 	w.line("")
 	w.line("func (m *%s) Decode(dBuf *DecodeBuf) error {", name)
+	w.line("\tif !dBuf.enter() { // ice9: bound nesting on the typed decode path too (#339)")
+	w.line("\t\treturn dBuf.GetError()")
+	w.line("\t}")
+	w.line("\tdefer dBuf.leave() // ice9: (#339)")
 	w.line("\tswitch uint32(m.Constructor) {")
 	for _, id := range e.IDs() {
 		v := e.Version(id)
@@ -785,7 +793,7 @@ func (m *Model) writeVector(w *codecWriter, name, elem string) {
 		w.line("func (m *%s) Decode(dBuf *DecodeBuf) error {", name)
 		w.line("\tdBuf.Int() // TODO(@benqi): Check crc32 invalid")
 		w.line("\tl1 := dBuf.Int()")
-		w.line("\tif l1 < 0 || l1 > maxVectorLen {")
+		w.line("\tif l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)")
 		w.line("\t\treturn fmt.Errorf(\"invalid vector length: %%d\", l1)")
 		w.line("\t}")
 		w.line("\tm.Datas = make([]*%s, l1)", f.elementGo())

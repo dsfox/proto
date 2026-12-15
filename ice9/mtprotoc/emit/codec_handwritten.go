@@ -129,7 +129,7 @@ func (m *TLFutureSalts) Decode(dBuf *DecodeBuf) error {
 		//     return dBuf.err
 		// }
 		l2 := dBuf.Int()
-		if l2 < 0 || l2 > maxVectorLen {
+		if l2 < 0 || l2 > maxVectorLen || !dBuf.vectorFits(l2) { // ice9: a count no larger than the bytes left can hold (#340)
 			return fmt.Errorf("invalid vector length: %d", l2)
 		}
 		v2 := make([]*TLFutureSalt, l2)
