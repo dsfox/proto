@@ -14,16 +14,23 @@ import (
 // fat struct it allocated; the dynamic Object() path let the registry factory
 // allocate the fat union while only the wrapper's Decode ran. The charge is now
 // flat per object, so "this Decode calls enter on its buffer" is exactly "this
-// Decode charges the budget": the gate below makes a Decode that does not a test
-// failure here, not the next review's finding (#340).
+// Decode charges the budget" - for the files below. The list is not the whole
+// package: a new hand-written decoder file would go unchecked until added here,
+// the same class of gap that once hid mls.go. Making the gate discover decoders
+// package-wide is tracked in #349; it needs to tell a leaf decoder (must enter)
+// from a delegating wrapper (must not - see below) before it can require enter
+// everywhere (#340).
 func TestEveryDecodeChargesTheBudget(t *testing.T) {
 	// Every decoder that allocates a bare struct must charge: the generated
 	// codec and our hand-written MLS and invite methods. parsed_manually_types
-	// is out of scope on purpose - its containers (msg_container, message,
-	// gzip_packed, rpc_result) allocate no bare union; they bound their own
-	// element count against the bytes left and decode each element through
-	// Object() or a typed Decode, which charge. Charging them too would only
-	// inflate the nesting depth they pass through (#340).
+	// is out of scope on purpose. Its reachable containers (msg_container,
+	// message - registered, decoded from the wire) bound their element count
+	// against the bytes left (#315) and decode each element through Object() or
+	// a typed Decode, which charge; entering them too would double-count the
+	// nesting depth Object() already bounds per level. msg_raw_data and its
+	// element are encode-only (not registered, no decode caller), so their
+	// Decode is on no untrusted path - its unbounded make is latent, tracked in
+	// #349, not a live budget escape.
 	files := []string{
 		"codec_schema.tl.pb.go",
 		"mls.go",
