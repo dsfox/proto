@@ -47,17 +47,9 @@ type DecodeBuf struct {
 	size int
 	err  error
 
-	// ice9: the decode budget for one message off the wire. Every Decode
-	// funnels through enter (TestEveryDecodeChargesTheBudget is the gate), so a
-	// hostile frame cannot nest, unpack or allocate past these bounds whatever
-	// type or path it takes (#315, #339, #340). depth is per nesting chain
-	// (copied into nested, incremented and given back); unpacked and heapBytes
-	// are shared across the message's nested buffers by pointer. Primitive
-	// vectors and strings allocate linearly in the frame's bytes (count bounded
-	// by the bytes left, content by the buffer), so the buffer bounds them.
-	depth    int  // how deep Object() is, nested buffers included
-	unpacked *int // what gzip_packed has unpacked under this message
-	heapBytes *int // struct-heap bytes this message has decoded into; a count bounds objects but not memory, since one small wire object becomes a large struct
+	depth    int  // ice9: how deep Object() is, nested buffers included (#315)
+	unpacked *int // ice9: what gzip_packed has unpacked under this message (#315)
+	heapBytes *int // ice9: struct-heap bytes decoded under this message, the memory a count cannot bound; every Decode charges it via enter, TestEveryDecodeChargesTheBudget is the gate (#340)
 }
 
 var decodeBufPool = sync.Pool{
