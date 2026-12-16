@@ -5,10 +5,19 @@ import (
 	"compress/gzip"
 	"encoding/binary"
 	"errors"
+	"os"
 	"runtime"
 	"strings"
 	"testing"
 )
+
+// TestMain measures the heap cap once before any test runs, so its one-time
+// walk of the registry is not charged to whichever test first decodes an object
+// (the allocation-sensitive tests below measure per-decode bytes).
+func TestMain(m *testing.M) {
+	maxObjectHeapOnce.Do(measureMaxObjectHeap)
+	os.Exit(m.Run())
+}
 
 // A count or a length read off the wire is believed only as far as the bytes
 // that follow it can hold (#315). The gateway decodes handshake messages from

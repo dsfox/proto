@@ -25,6 +25,10 @@ func (m *TLInviteMint) Encode(x *EncodeBuf, layer int32) error {
 }
 
 func (m *TLInviteMint) Decode(dBuf *DecodeBuf) error {
+	if !dBuf.enter() {
+		return dBuf.GetError()
+	}
+	defer dBuf.leave()
 	m.Phone = dBuf.String()
 	return dBuf.err
 }
@@ -37,6 +41,10 @@ func (m *TLInviteMintForChat) Encode(x *EncodeBuf, layer int32) error {
 }
 
 func (m *TLInviteMintForChat) Decode(dBuf *DecodeBuf) error {
+	if !dBuf.enter() {
+		return dBuf.GetError()
+	}
+	defer dBuf.leave()
 	m.ChatId = dBuf.Long()
 	m.Phone = dBuf.String()
 	return dBuf.err
@@ -50,6 +58,10 @@ func (m *Invite_Minted) Encode(x *EncodeBuf, layer int32) error {
 }
 
 func (m *Invite_Minted) Decode(dBuf *DecodeBuf) error {
+	if !dBuf.enter() {
+		return dBuf.GetError()
+	}
+	defer dBuf.leave()
 	m.Code = dBuf.String()
 	m.Expires = dBuf.Int()
 	return dBuf.err

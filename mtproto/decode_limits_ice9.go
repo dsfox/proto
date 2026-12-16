@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"io"
 	"reflect"
+	"sync"
 )
 
 // What one message off the wire may cost to decode (#315). Containers,
@@ -44,18 +45,26 @@ const (
 // maxObjectHeap is the most heap one decoded object retains: the largest, over
 // every registered type, of the concrete struct plus the bare union it points
 // to (mtproto.Update and its kin are one wide struct holding every
-// constructor's fields). It is measured from the registry at init, not guessed,
-// so it tracks the schema. The charge is flat and per object because the size
-// an object retains must not depend on which path decoded it: the typed vector
+// constructor's fields). It is measured from the registry, not guessed, so it
+// tracks the schema. The charge is flat and per object because the size an
+// object retains must not depend on which path decoded it: the typed vector
 // loop, the dynamic Object() dispatch and the registry factory each allocate
 // the same object, and charging unsafe.Sizeof of whichever struct that path
 // happened to hold let the dynamic path (which allocates the fat union in the
 // factory but runs only the thin wrapper's Decode) undercharge and amplify.
 // Deeper objects decode through their own enter, so one level per charge is the
 // whole footprint (#340).
-var maxObjectHeap int
+//
+// It is measured once on the first decode, not in init: the registry is filled
+// by init functions across the package's files (mls.go, invite.go,
+// mls_update.go register last), and a measurement in this file's init would run
+// before theirs and miss their types.
+var (
+	maxObjectHeap     int
+	maxObjectHeapOnce sync.Once
+)
 
-func init() {
+func measureMaxObjectHeap() {
 	for _, newObject := range clazzIdRegisters2 {
 		if newObject == nil {
 			continue
@@ -94,6 +103,7 @@ func (m *DecodeBuf) enter() bool {
 	if m.err != nil {
 		return false
 	}
+	maxObjectHeapOnce.Do(measureMaxObjectHeap)
 	if m.heapBytes == nil {
 		m.heapBytes = new(int)
 	}
@@ -122,10 +132,17 @@ func (m *DecodeBuf) vectorFits(n int32) bool {
 	return n >= 0 && int(n) <= (m.size-m.off)/4
 }
 
-// nested is a buffer for b, an object inside the one being decoded.
+// nested is a buffer for b, an object inside the one being decoded. The child
+// shares the parent's unpacked and heap counters, so the budget covers the
+// whole message. Both are allocated here if the parent has not entered yet (a
+// container decoded straight onto a fresh buffer), so a child never starts its
+// own counter and escapes the shared budget.
 func (m *DecodeBuf) nested(b []byte) *DecodeBuf {
 	if m.unpacked == nil {
 		m.unpacked = new(int)
+	}
+	if m.heapBytes == nil {
+		m.heapBytes = new(int)
 	}
 	return &DecodeBuf{buf: b, size: len(b), depth: m.depth, unpacked: m.unpacked, heapBytes: m.heapBytes}
 }

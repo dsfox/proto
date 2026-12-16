@@ -55,6 +55,10 @@ func (m *TLUpdateMlsMailbox) CalcByteSize(layer int32) int {
 }
 
 func (m *TLUpdateMlsMailbox) Decode(dBuf *DecodeBuf) error {
+	if !dBuf.enter() {
+		return dBuf.GetError()
+	}
+	defer dBuf.leave()
 	return dBuf.GetError()
 }
 

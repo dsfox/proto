@@ -17,28 +17,42 @@ import (
 // Decode charges the budget": the gate below makes a Decode that does not a test
 // failure here, not the next review's finding (#340).
 func TestEveryDecodeChargesTheBudget(t *testing.T) {
-	const file = "codec_schema.tl.pb.go"
-	fset := token.NewFileSet()
-	f, err := parser.ParseFile(fset, file, nil, 0)
-	if err != nil {
-		t.Fatal(err)
+	// Every decoder that allocates a bare struct must charge: the generated
+	// codec and our hand-written MLS and invite methods. parsed_manually_types
+	// is out of scope on purpose - its containers (msg_container, message,
+	// gzip_packed, rpc_result) allocate no bare union; they bound their own
+	// element count against the bytes left and decode each element through
+	// Object() or a typed Decode, which charge. Charging them too would only
+	// inflate the nesting depth they pass through (#340).
+	files := []string{
+		"codec_schema.tl.pb.go",
+		"mls.go",
+		"invite.go",
+		"mls_update.go",
 	}
 	seen := 0
-	for _, decl := range f.Decls {
-		fn, ok := decl.(*ast.FuncDecl)
-		if !ok || fn.Name.Name != "Decode" || fn.Recv == nil || fn.Body == nil {
-			continue
+	for _, file := range files {
+		fset := token.NewFileSet()
+		f, err := parser.ParseFile(fset, file, nil, 0)
+		if err != nil {
+			t.Fatal(err)
 		}
-		if !decodesABuffer(fn) {
-			continue
-		}
-		seen++
-		if !callsEnterOn(fn.Body, bufferParamName(fn)) {
-			t.Errorf("(*%s).Decode does not call <buffer>.enter; it decodes untrusted input without charging the budget (#340)", receiverName(fn))
+		for _, decl := range f.Decls {
+			fn, ok := decl.(*ast.FuncDecl)
+			if !ok || fn.Name.Name != "Decode" || fn.Recv == nil || fn.Body == nil {
+				continue
+			}
+			if !decodesABuffer(fn) {
+				continue
+			}
+			seen++
+			if !callsEnterOn(fn.Body, bufferParamName(fn)) {
+				t.Errorf("(*%s).Decode in %s does not call <buffer>.enter; it decodes untrusted input without charging the budget (#340)", receiverName(fn), file)
+			}
 		}
 	}
 	if seen == 0 {
-		t.Fatalf("no Decode(dBuf *DecodeBuf) methods found in %s; did the generated file move or change shape?", file)
+		t.Fatalf("no Decode(dBuf *DecodeBuf) methods found; did the generated file move or change shape?")
 	}
 }
 

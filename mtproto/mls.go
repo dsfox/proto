@@ -105,6 +105,10 @@ func (m *TLMlsSendWelcome) Encode(x *EncodeBuf, layer int32) error {
 }
 
 func (m *TLMlsSendWelcome) Decode(dBuf *DecodeBuf) error {
+	if !dBuf.enter() {
+		return dBuf.GetError()
+	}
+	defer dBuf.leave()
 	m.UserId = dBuf.Long()
 	m.PeerId = dBuf.Long()
 	m.Welcome = dBuf.StringBytes()
@@ -120,6 +124,10 @@ func (m *TLMlsSetRecoverySecret) Encode(x *EncodeBuf, layer int32) error {
 }
 
 func (m *TLMlsSetRecoverySecret) Decode(dBuf *DecodeBuf) error {
+	if !dBuf.enter() {
+		return dBuf.GetError()
+	}
+	defer dBuf.leave()
 	m.Secret = dBuf.String()
 	return dBuf.err
 }
@@ -135,6 +143,10 @@ func (m *Mls_Ok) Encode(x *EncodeBuf, layer int32) error {
 }
 
 func (m *Mls_Ok) Decode(dBuf *DecodeBuf) error {
+	if !dBuf.enter() {
+		return dBuf.GetError()
+	}
+	defer dBuf.leave()
 	m.Ok = dBuf.Int() == int32(-1720552011)
 	return dBuf.err
 }
@@ -145,6 +157,10 @@ func (m *TLMlsGetWelcomes) Encode(x *EncodeBuf, layer int32) error {
 }
 
 func (m *TLMlsGetWelcomes) Decode(dBuf *DecodeBuf) error {
+	if !dBuf.enter() {
+		return dBuf.GetError()
+	}
+	defer dBuf.leave()
 	return dBuf.err
 }
 
@@ -158,6 +174,10 @@ func (m *Mls_Welcome) Encode(x *EncodeBuf, layer int32) error {
 }
 
 func (m *Mls_Welcome) Decode(dBuf *DecodeBuf) error {
+	if !dBuf.enter() {
+		return dBuf.GetError()
+	}
+	defer dBuf.leave()
 	m.Id = dBuf.Long()
 	m.FromId = dBuf.Long()
 	m.PeerId = dBuf.Long()
@@ -178,6 +198,10 @@ func (m *Mls_Welcomes) Encode(x *EncodeBuf, layer int32) error {
 }
 
 func (m *Mls_Welcomes) Decode(dBuf *DecodeBuf) error {
+	if !dBuf.enter() {
+		return dBuf.GetError()
+	}
+	defer dBuf.leave()
 	if v := dBuf.Int(); v != int32(0x1cb5c415) {
 		return fmt.Errorf("mls.welcomes: expected a vector, got %d", v)
 	}
@@ -208,6 +232,10 @@ func (m *TLMlsClaimConversation) Encode(x *EncodeBuf, layer int32) error {
 }
 
 func (m *TLMlsClaimConversation) Decode(dBuf *DecodeBuf) error {
+	if !dBuf.enter() {
+		return dBuf.GetError()
+	}
+	defer dBuf.leave()
 	m.PeerId = dBuf.Long()
 	m.GroupId = dBuf.StringBytes()
 	holds, err := decodeHolds(dBuf, "mls.claimConversation")
@@ -258,6 +286,10 @@ func (m *Mls_Conversation) Encode(x *EncodeBuf, layer int32) error {
 }
 
 func (m *Mls_Conversation) Decode(dBuf *DecodeBuf) error {
+	if !dBuf.enter() {
+		return dBuf.GetError()
+	}
+	defer dBuf.leave()
 	m.PeerId = dBuf.Long()
 	m.GroupId = dBuf.StringBytes()
 	return dBuf.err
@@ -271,6 +303,10 @@ func (m *TLMlsMembersOf) Encode(x *EncodeBuf, layer int32) error {
 }
 
 func (m *TLMlsMembersOf) Decode(dBuf *DecodeBuf) error {
+	if !dBuf.enter() {
+		return dBuf.GetError()
+	}
+	defer dBuf.leave()
 	m.PeerId = dBuf.Long()
 	m.GroupId = dBuf.StringBytes()
 	return dBuf.err
@@ -289,6 +325,10 @@ func (m *Mls_Leaf) Encode(x *EncodeBuf, layer int32) error {
 }
 
 func (m *Mls_Leaf) Decode(dBuf *DecodeBuf) error {
+	if !dBuf.enter() {
+		return dBuf.GetError()
+	}
+	defer dBuf.leave()
 	m.Name = dBuf.StringBytes()
 	m.UserId = dBuf.Long()
 	m.Alive = dBuf.Int() == int32(-1720552011)
@@ -314,6 +354,10 @@ func (m *Mls_Members) Encode(x *EncodeBuf, layer int32) error {
 }
 
 func (m *Mls_Members) Decode(dBuf *DecodeBuf) error {
+	if !dBuf.enter() {
+		return dBuf.GetError()
+	}
+	defer dBuf.leave()
 	m.Epoch = dBuf.Long()
 	if v := dBuf.Int(); v != int32(0x1cb5c415) {
 		return fmt.Errorf("mls.members: expected a vector of leaves, got %d", v)
@@ -358,6 +402,10 @@ func (m *TLMlsConfirmWelcomes) Encode(x *EncodeBuf, layer int32) error {
 }
 
 func (m *TLMlsConfirmWelcomes) Decode(dBuf *DecodeBuf) error {
+	if !dBuf.enter() {
+		return dBuf.GetError()
+	}
+	defer dBuf.leave()
 	if v := dBuf.Int(); v != int32(0x1cb5c415) {
 		return fmt.Errorf("mls.confirmWelcomes: expected a vector, got %d", v)
 	}
@@ -385,6 +433,10 @@ func (m *TLMlsPublishKeyPackages) Encode(x *EncodeBuf, layer int32) error {
 }
 
 func (m *TLMlsPublishKeyPackages) Decode(dBuf *DecodeBuf) error {
+	if !dBuf.enter() {
+		return dBuf.GetError()
+	}
+	defer dBuf.leave()
 	if v := dBuf.Int(); v != int32(0x1cb5c415) {
 		return fmt.Errorf("mls.publishKeyPackages: expected a vector, got %d", v)
 	}
@@ -420,6 +472,10 @@ func (m *Mls_PublishResult) Encode(x *EncodeBuf, layer int32) error {
 }
 
 func (m *Mls_PublishResult) Decode(dBuf *DecodeBuf) error {
+	if !dBuf.enter() {
+		return dBuf.GetError()
+	}
+	defer dBuf.leave()
 	m.Added = dBuf.Int()
 	m.Available = dBuf.Int()
 	m.ShouldRefill = dBuf.Int() == int32(-1720552011)
@@ -434,6 +490,10 @@ func (m *TLMlsClaimKeyPackages) Encode(x *EncodeBuf, layer int32) error {
 }
 
 func (m *TLMlsClaimKeyPackages) Decode(dBuf *DecodeBuf) error {
+	if !dBuf.enter() {
+		return dBuf.GetError()
+	}
+	defer dBuf.leave()
 	m.UserId = dBuf.Long()
 	return dBuf.err
 }
@@ -449,6 +509,10 @@ func (m *Mls_KeyPackages) Encode(x *EncodeBuf, layer int32) error {
 }
 
 func (m *Mls_KeyPackages) Decode(dBuf *DecodeBuf) error {
+	if !dBuf.enter() {
+		return dBuf.GetError()
+	}
+	defer dBuf.leave()
 	if v := dBuf.Int(); v != int32(0x1cb5c415) {
 		return fmt.Errorf("mls.keyPackages: expected a vector, got %d", v)
 	}
@@ -471,6 +535,10 @@ func (m *TLMlsGetKeyLog) Encode(x *EncodeBuf, layer int32) error {
 }
 
 func (m *TLMlsGetKeyLog) Decode(dBuf *DecodeBuf) error {
+	if !dBuf.enter() {
+		return dBuf.GetError()
+	}
+	defer dBuf.leave()
 	m.UserId = dBuf.Long()
 	m.KnownSize = dBuf.Long()
 	return dBuf.err
@@ -487,6 +555,10 @@ func (m *Mls_KeyLogHead) Encode(x *EncodeBuf, layer int32) error {
 }
 
 func (m *Mls_KeyLogHead) Decode(dBuf *DecodeBuf) error {
+	if !dBuf.enter() {
+		return dBuf.GetError()
+	}
+	defer dBuf.leave()
 	m.Size = dBuf.Long()
 	m.Root = dBuf.StringBytes()
 	m.Date = dBuf.Int()
@@ -529,6 +601,10 @@ func (m *Mls_KeyLogEntry) Encode(x *EncodeBuf, layer int32) error {
 }
 
 func (m *Mls_KeyLogEntry) Decode(dBuf *DecodeBuf) error {
+	if !dBuf.enter() {
+		return dBuf.GetError()
+	}
+	defer dBuf.leave()
 	m.Index = dBuf.Long()
 	m.Name = dBuf.StringBytes()
 	m.SignatureKey = dBuf.StringBytes()
@@ -561,6 +637,10 @@ func (m *Mls_KeyLog) Encode(x *EncodeBuf, layer int32) error {
 }
 
 func (m *Mls_KeyLog) Decode(dBuf *DecodeBuf) error {
+	if !dBuf.enter() {
+		return dBuf.GetError()
+	}
+	defer dBuf.leave()
 	if v := dBuf.Int(); v != CRC32_mls_keyLogHead {
 		return fmt.Errorf("mls.keyLog: expected a head, got %d", v)
 	}
@@ -615,6 +695,10 @@ func (m *TLMlsSendCommit) Encode(x *EncodeBuf, layer int32) error {
 }
 
 func (m *TLMlsSendCommit) Decode(dBuf *DecodeBuf) error {
+	if !dBuf.enter() {
+		return dBuf.GetError()
+	}
+	defer dBuf.leave()
 	m.GroupId = dBuf.StringBytes()
 	m.Epoch = dBuf.Long()
 	if v := dBuf.Int(); v != int32(0x1cb5c415) {
@@ -649,6 +733,10 @@ func (m *Mls_CommitResult) Encode(x *EncodeBuf, layer int32) error {
 }
 
 func (m *Mls_CommitResult) Decode(dBuf *DecodeBuf) error {
+	if !dBuf.enter() {
+		return dBuf.GetError()
+	}
+	defer dBuf.leave()
 	m.Accepted = dBuf.Int() == int32(-1720552011)
 	m.Epoch = dBuf.Long()
 	return dBuf.err
@@ -660,6 +748,10 @@ func (m *TLMlsGetCommits) Encode(x *EncodeBuf, layer int32) error {
 }
 
 func (m *TLMlsGetCommits) Decode(dBuf *DecodeBuf) error {
+	if !dBuf.enter() {
+		return dBuf.GetError()
+	}
+	defer dBuf.leave()
 	return dBuf.err
 }
 
@@ -674,6 +766,10 @@ func (m *Mls_Commit) Encode(x *EncodeBuf, layer int32) error {
 }
 
 func (m *Mls_Commit) Decode(dBuf *DecodeBuf) error {
+	if !dBuf.enter() {
+		return dBuf.GetError()
+	}
+	defer dBuf.leave()
 	m.Id = dBuf.Long()
 	m.FromId = dBuf.Long()
 	m.GroupId = dBuf.StringBytes()
@@ -695,6 +791,10 @@ func (m *Mls_Commits) Encode(x *EncodeBuf, layer int32) error {
 }
 
 func (m *Mls_Commits) Decode(dBuf *DecodeBuf) error {
+	if !dBuf.enter() {
+		return dBuf.GetError()
+	}
+	defer dBuf.leave()
 	if v := dBuf.Int(); v != int32(0x1cb5c415) {
 		return fmt.Errorf("mls.commits: expected a vector, got %d", v)
 	}
@@ -727,6 +827,10 @@ func (m *TLMlsConfirmCommits) Encode(x *EncodeBuf, layer int32) error {
 }
 
 func (m *TLMlsConfirmCommits) Decode(dBuf *DecodeBuf) error {
+	if !dBuf.enter() {
+		return dBuf.GetError()
+	}
+	defer dBuf.leave()
 	if v := dBuf.Int(); v != int32(0x1cb5c415) {
 		return fmt.Errorf("mls.confirmCommits: expected a vector, got %d", v)
 	}
