@@ -52,6 +52,10 @@ func (m *FutureSalts) CalcByteSize(layer int32) int {
 }
 
 func (m *FutureSalts) Decode(dBuf *DecodeBuf) error {
+	if !dBuf.enter(unsafe.Sizeof(*m)) { // ice9: charge the struct, bound nesting; every Decode charges the budget (#339, #340)
+		return dBuf.GetError()
+	}
+	defer dBuf.leave()
 	m.Constructor = TLConstructor(dBuf.Int())
 	switch uint32(m.Constructor) {
 	case 0xae500895:
@@ -134,6 +138,10 @@ func (m *TLFutureSalts) CalcByteSize(layer int32) int {
 }
 
 func (m *TLFutureSalts) Decode(dBuf *DecodeBuf) error {
+	if !dBuf.enter(unsafe.Sizeof(*m)) { // ice9: charge the struct, bound nesting; every Decode charges the budget (#339, #340)
+		return dBuf.GetError()
+	}
+	defer dBuf.leave()
 	switch uint32(m.Data2.Constructor) {
 	case 0xae500895:
 		// future_salts#ae500895 req_msg_id:long now:int salts:vector<future_salt> = FutureSalts;
@@ -196,6 +204,10 @@ func (m *FutureSalt) CalcByteSize(layer int32) int {
 }
 
 func (m *FutureSalt) Decode(dBuf *DecodeBuf) error {
+	if !dBuf.enter(unsafe.Sizeof(*m)) { // ice9: charge the struct, bound nesting; every Decode charges the budget (#339, #340)
+		return dBuf.GetError()
+	}
+	defer dBuf.leave()
 	m.Constructor = TLConstructor(dBuf.Int())
 	switch uint32(m.Constructor) {
 	case 0x949d9dc:
@@ -272,6 +284,10 @@ func (m *TLFutureSalt) CalcByteSize(layer int32) int {
 }
 
 func (m *TLFutureSalt) Decode(dBuf *DecodeBuf) error {
+	if !dBuf.enter(unsafe.Sizeof(*m)) { // ice9: charge the struct, bound nesting; every Decode charges the budget (#339, #340)
+		return dBuf.GetError()
+	}
+	defer dBuf.leave()
 	switch uint32(m.Data2.Constructor) {
 	case 0x949d9dc:
 		// future_salt#0949d9dc valid_since:int valid_until:int salt:long = FutureSalt;
@@ -368065,6 +368081,10 @@ func (m *Vector_SecureValue) Encode(x *EncodeBuf, layer int32) error {
 }
 
 func (m *Vector_SecureValue) Decode(dBuf *DecodeBuf) error {
+	if !dBuf.enter(unsafe.Sizeof(*m)) { // ice9: every Decode charges the budget (#340)
+		return dBuf.GetError()
+	}
+	defer dBuf.leave()
 	dBuf.Int() // TODO(@benqi): Check crc32 invalid
 	l1 := dBuf.Int()
 	if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
@@ -368108,6 +368128,10 @@ func (m *Vector_WallPaper) Encode(x *EncodeBuf, layer int32) error {
 }
 
 func (m *Vector_WallPaper) Decode(dBuf *DecodeBuf) error {
+	if !dBuf.enter(unsafe.Sizeof(*m)) { // ice9: every Decode charges the budget (#340)
+		return dBuf.GetError()
+	}
+	defer dBuf.leave()
 	dBuf.Int() // TODO(@benqi): Check crc32 invalid
 	l1 := dBuf.Int()
 	if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
@@ -368151,6 +368175,10 @@ func (m *Vector_User) Encode(x *EncodeBuf, layer int32) error {
 }
 
 func (m *Vector_User) Decode(dBuf *DecodeBuf) error {
+	if !dBuf.enter(unsafe.Sizeof(*m)) { // ice9: every Decode charges the budget (#340)
+		return dBuf.GetError()
+	}
+	defer dBuf.leave()
 	dBuf.Int() // TODO(@benqi): Check crc32 invalid
 	l1 := dBuf.Int()
 	if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
@@ -368194,6 +368222,10 @@ func (m *Vector_RequirementToContact) Encode(x *EncodeBuf, layer int32) error {
 }
 
 func (m *Vector_RequirementToContact) Decode(dBuf *DecodeBuf) error {
+	if !dBuf.enter(unsafe.Sizeof(*m)) { // ice9: every Decode charges the budget (#340)
+		return dBuf.GetError()
+	}
+	defer dBuf.leave()
 	dBuf.Int() // TODO(@benqi): Check crc32 invalid
 	l1 := dBuf.Int()
 	if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
@@ -368223,6 +368255,10 @@ func (m *Vector_Int) Encode(x *EncodeBuf, layer int32) error {
 }
 
 func (m *Vector_Int) Decode(dBuf *DecodeBuf) error {
+	if !dBuf.enter(unsafe.Sizeof(*m)) { // ice9: every Decode charges the budget (#340)
+		return dBuf.GetError()
+	}
+	defer dBuf.leave()
 	m.Datas = dBuf.VectorInt()
 
 	return dBuf.GetError()
@@ -368255,6 +368291,10 @@ func (m *Vector_ContactStatus) Encode(x *EncodeBuf, layer int32) error {
 }
 
 func (m *Vector_ContactStatus) Decode(dBuf *DecodeBuf) error {
+	if !dBuf.enter(unsafe.Sizeof(*m)) { // ice9: every Decode charges the budget (#340)
+		return dBuf.GetError()
+	}
+	defer dBuf.leave()
 	dBuf.Int() // TODO(@benqi): Check crc32 invalid
 	l1 := dBuf.Int()
 	if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
@@ -368298,6 +368338,10 @@ func (m *Vector_SavedContact) Encode(x *EncodeBuf, layer int32) error {
 }
 
 func (m *Vector_SavedContact) Decode(dBuf *DecodeBuf) error {
+	if !dBuf.enter(unsafe.Sizeof(*m)) { // ice9: every Decode charges the budget (#340)
+		return dBuf.GetError()
+	}
+	defer dBuf.leave()
 	dBuf.Int() // TODO(@benqi): Check crc32 invalid
 	l1 := dBuf.Int()
 	if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
@@ -368341,6 +368385,10 @@ func (m *Vector_ReceivedNotifyMessage) Encode(x *EncodeBuf, layer int32) error {
 }
 
 func (m *Vector_ReceivedNotifyMessage) Decode(dBuf *DecodeBuf) error {
+	if !dBuf.enter(unsafe.Sizeof(*m)) { // ice9: every Decode charges the budget (#340)
+		return dBuf.GetError()
+	}
+	defer dBuf.leave()
 	dBuf.Int() // TODO(@benqi): Check crc32 invalid
 	l1 := dBuf.Int()
 	if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
@@ -368370,6 +368418,10 @@ func (m *Vector_Long) Encode(x *EncodeBuf, layer int32) error {
 }
 
 func (m *Vector_Long) Decode(dBuf *DecodeBuf) error {
+	if !dBuf.enter(unsafe.Sizeof(*m)) { // ice9: every Decode charges the budget (#340)
+		return dBuf.GetError()
+	}
+	defer dBuf.leave()
 	m.Datas = dBuf.VectorLong()
 
 	return dBuf.GetError()
@@ -368402,6 +368454,10 @@ func (m *Vector_StickerSetCovered) Encode(x *EncodeBuf, layer int32) error {
 }
 
 func (m *Vector_StickerSetCovered) Decode(dBuf *DecodeBuf) error {
+	if !dBuf.enter(unsafe.Sizeof(*m)) { // ice9: every Decode charges the budget (#340)
+		return dBuf.GetError()
+	}
+	defer dBuf.leave()
 	dBuf.Int() // TODO(@benqi): Check crc32 invalid
 	l1 := dBuf.Int()
 	if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
@@ -368445,6 +368501,10 @@ func (m *Vector_MessageRange) Encode(x *EncodeBuf, layer int32) error {
 }
 
 func (m *Vector_MessageRange) Decode(dBuf *DecodeBuf) error {
+	if !dBuf.enter(unsafe.Sizeof(*m)) { // ice9: every Decode charges the budget (#340)
+		return dBuf.GetError()
+	}
+	defer dBuf.leave()
 	dBuf.Int() // TODO(@benqi): Check crc32 invalid
 	l1 := dBuf.Int()
 	if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
@@ -368488,6 +368548,10 @@ func (m *Vector_DialogPeer) Encode(x *EncodeBuf, layer int32) error {
 }
 
 func (m *Vector_DialogPeer) Decode(dBuf *DecodeBuf) error {
+	if !dBuf.enter(unsafe.Sizeof(*m)) { // ice9: every Decode charges the budget (#340)
+		return dBuf.GetError()
+	}
+	defer dBuf.leave()
 	dBuf.Int() // TODO(@benqi): Check crc32 invalid
 	l1 := dBuf.Int()
 	if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
@@ -368531,6 +368595,10 @@ func (m *Vector_EmojiLanguage) Encode(x *EncodeBuf, layer int32) error {
 }
 
 func (m *Vector_EmojiLanguage) Decode(dBuf *DecodeBuf) error {
+	if !dBuf.enter(unsafe.Sizeof(*m)) { // ice9: every Decode charges the budget (#340)
+		return dBuf.GetError()
+	}
+	defer dBuf.leave()
 	dBuf.Int() // TODO(@benqi): Check crc32 invalid
 	l1 := dBuf.Int()
 	if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
@@ -368574,6 +368642,10 @@ func (m *Vector_Messages_SearchCounter) Encode(x *EncodeBuf, layer int32) error 
 }
 
 func (m *Vector_Messages_SearchCounter) Decode(dBuf *DecodeBuf) error {
+	if !dBuf.enter(unsafe.Sizeof(*m)) { // ice9: every Decode charges the budget (#340)
+		return dBuf.GetError()
+	}
+	defer dBuf.leave()
 	dBuf.Int() // TODO(@benqi): Check crc32 invalid
 	l1 := dBuf.Int()
 	if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
@@ -368617,6 +368689,10 @@ func (m *Vector_DialogFilterSuggested) Encode(x *EncodeBuf, layer int32) error {
 }
 
 func (m *Vector_DialogFilterSuggested) Decode(dBuf *DecodeBuf) error {
+	if !dBuf.enter(unsafe.Sizeof(*m)) { // ice9: every Decode charges the budget (#340)
+		return dBuf.GetError()
+	}
+	defer dBuf.leave()
 	dBuf.Int() // TODO(@benqi): Check crc32 invalid
 	l1 := dBuf.Int()
 	if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
@@ -368660,6 +368736,10 @@ func (m *Vector_ReadParticipantDate) Encode(x *EncodeBuf, layer int32) error {
 }
 
 func (m *Vector_ReadParticipantDate) Decode(dBuf *DecodeBuf) error {
+	if !dBuf.enter(unsafe.Sizeof(*m)) { // ice9: every Decode charges the budget (#340)
+		return dBuf.GetError()
+	}
+	defer dBuf.leave()
 	dBuf.Int() // TODO(@benqi): Check crc32 invalid
 	l1 := dBuf.Int()
 	if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
@@ -368703,6 +368783,10 @@ func (m *Vector_Document) Encode(x *EncodeBuf, layer int32) error {
 }
 
 func (m *Vector_Document) Decode(dBuf *DecodeBuf) error {
+	if !dBuf.enter(unsafe.Sizeof(*m)) { // ice9: every Decode charges the budget (#340)
+		return dBuf.GetError()
+	}
+	defer dBuf.leave()
 	dBuf.Int() // TODO(@benqi): Check crc32 invalid
 	l1 := dBuf.Int()
 	if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
@@ -368746,6 +368830,10 @@ func (m *Vector_FactCheck) Encode(x *EncodeBuf, layer int32) error {
 }
 
 func (m *Vector_FactCheck) Decode(dBuf *DecodeBuf) error {
+	if !dBuf.enter(unsafe.Sizeof(*m)) { // ice9: every Decode charges the budget (#340)
+		return dBuf.GetError()
+	}
+	defer dBuf.leave()
 	dBuf.Int() // TODO(@benqi): Check crc32 invalid
 	l1 := dBuf.Int()
 	if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
@@ -368775,6 +368863,10 @@ func (m *Vector_String) Encode(x *EncodeBuf, layer int32) error {
 }
 
 func (m *Vector_String) Decode(dBuf *DecodeBuf) error {
+	if !dBuf.enter(unsafe.Sizeof(*m)) { // ice9: every Decode charges the budget (#340)
+		return dBuf.GetError()
+	}
+	defer dBuf.leave()
 	m.Datas = dBuf.VectorString()
 
 	return dBuf.GetError()
@@ -368807,6 +368899,10 @@ func (m *Vector_OnrampProviderInfo) Encode(x *EncodeBuf, layer int32) error {
 }
 
 func (m *Vector_OnrampProviderInfo) Decode(dBuf *DecodeBuf) error {
+	if !dBuf.enter(unsafe.Sizeof(*m)) { // ice9: every Decode charges the budget (#340)
+		return dBuf.GetError()
+	}
+	defer dBuf.leave()
 	dBuf.Int() // TODO(@benqi): Check crc32 invalid
 	l1 := dBuf.Int()
 	if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
@@ -368850,6 +368946,10 @@ func (m *Vector_Wallet_HolderDc) Encode(x *EncodeBuf, layer int32) error {
 }
 
 func (m *Vector_Wallet_HolderDc) Decode(dBuf *DecodeBuf) error {
+	if !dBuf.enter(unsafe.Sizeof(*m)) { // ice9: every Decode charges the budget (#340)
+		return dBuf.GetError()
+	}
+	defer dBuf.leave()
 	dBuf.Int() // TODO(@benqi): Check crc32 invalid
 	l1 := dBuf.Int()
 	if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
@@ -368893,6 +368993,10 @@ func (m *Vector_FileHash) Encode(x *EncodeBuf, layer int32) error {
 }
 
 func (m *Vector_FileHash) Decode(dBuf *DecodeBuf) error {
+	if !dBuf.enter(unsafe.Sizeof(*m)) { // ice9: every Decode charges the budget (#340)
+		return dBuf.GetError()
+	}
+	defer dBuf.leave()
 	dBuf.Int() // TODO(@benqi): Check crc32 invalid
 	l1 := dBuf.Int()
 	if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
@@ -368936,6 +369040,10 @@ func (m *Vector_BotCommand) Encode(x *EncodeBuf, layer int32) error {
 }
 
 func (m *Vector_BotCommand) Decode(dBuf *DecodeBuf) error {
+	if !dBuf.enter(unsafe.Sizeof(*m)) { // ice9: every Decode charges the budget (#340)
+		return dBuf.GetError()
+	}
+	defer dBuf.leave()
 	dBuf.Int() // TODO(@benqi): Check crc32 invalid
 	l1 := dBuf.Int()
 	if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
@@ -368979,6 +369087,10 @@ func (m *Vector_BotPreviewMedia) Encode(x *EncodeBuf, layer int32) error {
 }
 
 func (m *Vector_BotPreviewMedia) Decode(dBuf *DecodeBuf) error {
+	if !dBuf.enter(unsafe.Sizeof(*m)) { // ice9: every Decode charges the budget (#340)
+		return dBuf.GetError()
+	}
+	defer dBuf.leave()
 	dBuf.Int() // TODO(@benqi): Check crc32 invalid
 	l1 := dBuf.Int()
 	if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
@@ -369022,6 +369134,10 @@ func (m *Vector_PremiumGiftCodeOption) Encode(x *EncodeBuf, layer int32) error {
 }
 
 func (m *Vector_PremiumGiftCodeOption) Decode(dBuf *DecodeBuf) error {
+	if !dBuf.enter(unsafe.Sizeof(*m)) { // ice9: every Decode charges the budget (#340)
+		return dBuf.GetError()
+	}
+	defer dBuf.leave()
 	dBuf.Int() // TODO(@benqi): Check crc32 invalid
 	l1 := dBuf.Int()
 	if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
@@ -369065,6 +369181,10 @@ func (m *Vector_StarsTopupOption) Encode(x *EncodeBuf, layer int32) error {
 }
 
 func (m *Vector_StarsTopupOption) Decode(dBuf *DecodeBuf) error {
+	if !dBuf.enter(unsafe.Sizeof(*m)) { // ice9: every Decode charges the budget (#340)
+		return dBuf.GetError()
+	}
+	defer dBuf.leave()
 	dBuf.Int() // TODO(@benqi): Check crc32 invalid
 	l1 := dBuf.Int()
 	if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
@@ -369108,6 +369228,10 @@ func (m *Vector_StarsGiftOption) Encode(x *EncodeBuf, layer int32) error {
 }
 
 func (m *Vector_StarsGiftOption) Decode(dBuf *DecodeBuf) error {
+	if !dBuf.enter(unsafe.Sizeof(*m)) { // ice9: every Decode charges the budget (#340)
+		return dBuf.GetError()
+	}
+	defer dBuf.leave()
 	dBuf.Int() // TODO(@benqi): Check crc32 invalid
 	l1 := dBuf.Int()
 	if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
@@ -369151,6 +369275,10 @@ func (m *Vector_StarsGiveawayOption) Encode(x *EncodeBuf, layer int32) error {
 }
 
 func (m *Vector_StarsGiveawayOption) Decode(dBuf *DecodeBuf) error {
+	if !dBuf.enter(unsafe.Sizeof(*m)) { // ice9: every Decode charges the budget (#340)
+		return dBuf.GetError()
+	}
+	defer dBuf.leave()
 	dBuf.Int() // TODO(@benqi): Check crc32 invalid
 	l1 := dBuf.Int()
 	if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
@@ -369194,6 +369322,10 @@ func (m *Vector_LangPackString) Encode(x *EncodeBuf, layer int32) error {
 }
 
 func (m *Vector_LangPackString) Decode(dBuf *DecodeBuf) error {
+	if !dBuf.enter(unsafe.Sizeof(*m)) { // ice9: every Decode charges the budget (#340)
+		return dBuf.GetError()
+	}
+	defer dBuf.leave()
 	dBuf.Int() // TODO(@benqi): Check crc32 invalid
 	l1 := dBuf.Int()
 	if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
@@ -369237,6 +369369,10 @@ func (m *Vector_LangPackLanguage) Encode(x *EncodeBuf, layer int32) error {
 }
 
 func (m *Vector_LangPackLanguage) Decode(dBuf *DecodeBuf) error {
+	if !dBuf.enter(unsafe.Sizeof(*m)) { // ice9: every Decode charges the budget (#340)
+		return dBuf.GetError()
+	}
+	defer dBuf.leave()
 	dBuf.Int() // TODO(@benqi): Check crc32 invalid
 	l1 := dBuf.Int()
 	if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
@@ -369280,6 +369416,10 @@ func (m *Vector_Peer) Encode(x *EncodeBuf, layer int32) error {
 }
 
 func (m *Vector_Peer) Decode(dBuf *DecodeBuf) error {
+	if !dBuf.enter(unsafe.Sizeof(*m)) { // ice9: every Decode charges the budget (#340)
+		return dBuf.GetError()
+	}
+	defer dBuf.leave()
 	dBuf.Int() // TODO(@benqi): Check crc32 invalid
 	l1 := dBuf.Int()
 	if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
@@ -369323,6 +369463,10 @@ func (m *Vector_RecentStory) Encode(x *EncodeBuf, layer int32) error {
 }
 
 func (m *Vector_RecentStory) Decode(dBuf *DecodeBuf) error {
+	if !dBuf.enter(unsafe.Sizeof(*m)) { // ice9: every Decode charges the budget (#340)
+		return dBuf.GetError()
+	}
+	defer dBuf.leave()
 	dBuf.Int() // TODO(@benqi): Check crc32 invalid
 	l1 := dBuf.Int()
 	if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
@@ -369366,6 +369510,10 @@ func (m *Vector_Bool) Encode(x *EncodeBuf, layer int32) error {
 }
 
 func (m *Vector_Bool) Decode(dBuf *DecodeBuf) error {
+	if !dBuf.enter(unsafe.Sizeof(*m)) { // ice9: every Decode charges the budget (#340)
+		return dBuf.GetError()
+	}
+	defer dBuf.leave()
 	dBuf.Int() // TODO(@benqi): Check crc32 invalid
 	l1 := dBuf.Int()
 	if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
@@ -369409,6 +369557,10 @@ func (m *Vector_DialogFilter) Encode(x *EncodeBuf, layer int32) error {
 }
 
 func (m *Vector_DialogFilter) Decode(dBuf *DecodeBuf) error {
+	if !dBuf.enter(unsafe.Sizeof(*m)) { // ice9: every Decode charges the budget (#340)
+		return dBuf.GetError()
+	}
+	defer dBuf.leave()
 	dBuf.Int() // TODO(@benqi): Check crc32 invalid
 	l1 := dBuf.Int()
 	if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)
@@ -369452,6 +369604,10 @@ func (m *Vector_PredefinedUser) Encode(x *EncodeBuf, layer int32) error {
 }
 
 func (m *Vector_PredefinedUser) Decode(dBuf *DecodeBuf) error {
+	if !dBuf.enter(unsafe.Sizeof(*m)) { // ice9: every Decode charges the budget (#340)
+		return dBuf.GetError()
+	}
+	defer dBuf.leave()
 	dBuf.Int() // TODO(@benqi): Check crc32 invalid
 	l1 := dBuf.Int()
 	if l1 < 0 || l1 > maxVectorLen || !dBuf.vectorFits(l1) { // ice9: a count no larger than the bytes left can hold (#340)

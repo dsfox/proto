@@ -47,9 +47,17 @@ type DecodeBuf struct {
 	size int
 	err  error
 
-	depth    int  // ice9: how deep Object() is, nested buffers included (#315)
-	unpacked *int // ice9: what gzip_packed has unpacked under this message (#315)
-	heapBytes *int // ice9: struct-heap bytes this message has decoded into; a count bounds objects but not memory, since one small wire object becomes a large struct (#340)
+	// ice9: the decode budget for one message off the wire. Every Decode
+	// funnels through enter (TestEveryDecodeChargesTheBudget is the gate), so a
+	// hostile frame cannot nest, unpack or allocate past these bounds whatever
+	// type or path it takes (#315, #339, #340). depth is per nesting chain
+	// (copied into nested, incremented and given back); unpacked and heapBytes
+	// are shared across the message's nested buffers by pointer. Primitive
+	// vectors and strings allocate linearly in the frame's bytes (count bounded
+	// by the bytes left, content by the buffer), so the buffer bounds them.
+	depth    int  // how deep Object() is, nested buffers included
+	unpacked *int // what gzip_packed has unpacked under this message
+	heapBytes *int // struct-heap bytes this message has decoded into; a count bounds objects but not memory, since one small wire object becomes a large struct
 }
 
 var decodeBufPool = sync.Pool{
@@ -444,38 +452,6 @@ func (m *DecodeBuf) Bool() bool {
 	}
 	return false
 }
-
-/*
-func (m *DecodeBuf) Vector() []TLObject {
-	constructor := m.Int()
-	if m.err != nil {
-		return nil
-	}
-	if constructor != int32(TLConstructor_CRC32_vector) {
-		m.err = fmt.Errorf("DecodeVector: Wrong constructor (0x%08x)", constructor)
-		return nil
-	}
-	size := m.Int()
-	if m.err != nil {
-		return nil
-	}
-	if size < 0 {
-		m.err = errors.New("DecodeVector: Wrong size")
-		return nil
-	}
-	x := make([]TLObject, size)
-	i := int32(0)
-	for i < size {
-		y := m.Object()
-		if m.err != nil {
-			return nil
-		}
-		x[i] = y
-		i++
-	}
-	return x
-}
-*/
 
 func (m *DecodeBuf) Object() (r TLObject) {
 	if !m.enter(0) { // ice9: nesting is bounded; the object itself charges its size in its own Decode (#315, #340)

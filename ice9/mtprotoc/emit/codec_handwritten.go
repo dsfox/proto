@@ -35,6 +35,10 @@ func (m *FutureSalts) CalcByteSize(layer int32) int {
 }
 
 func (m *FutureSalts) Decode(dBuf *DecodeBuf) error {
+	if !dBuf.enter(unsafe.Sizeof(*m)) { // ice9: charge the struct, bound nesting; every Decode charges the budget (#339, #340)
+		return dBuf.GetError()
+	}
+	defer dBuf.leave()
 	m.Constructor = TLConstructor(dBuf.Int())
 	switch uint32(m.Constructor) {
 	case 0xae500895:
@@ -117,6 +121,10 @@ func (m *TLFutureSalts) CalcByteSize(layer int32) int {
 }
 
 func (m *TLFutureSalts) Decode(dBuf *DecodeBuf) error {
+	if !dBuf.enter(unsafe.Sizeof(*m)) { // ice9: charge the struct, bound nesting; every Decode charges the budget (#339, #340)
+		return dBuf.GetError()
+	}
+	defer dBuf.leave()
 	switch uint32(m.Data2.Constructor) {
 	case 0xae500895:
 		// future_salts#ae500895 req_msg_id:long now:int salts:vector<future_salt> = FutureSalts;
@@ -179,6 +187,10 @@ func (m *FutureSalt) CalcByteSize(layer int32) int {
 }
 
 func (m *FutureSalt) Decode(dBuf *DecodeBuf) error {
+	if !dBuf.enter(unsafe.Sizeof(*m)) { // ice9: charge the struct, bound nesting; every Decode charges the budget (#339, #340)
+		return dBuf.GetError()
+	}
+	defer dBuf.leave()
 	m.Constructor = TLConstructor(dBuf.Int())
 	switch uint32(m.Constructor) {
 	case 0x949d9dc:
@@ -255,6 +267,10 @@ func (m *TLFutureSalt) CalcByteSize(layer int32) int {
 }
 
 func (m *TLFutureSalt) Decode(dBuf *DecodeBuf) error {
+	if !dBuf.enter(unsafe.Sizeof(*m)) { // ice9: charge the struct, bound nesting; every Decode charges the budget (#339, #340)
+		return dBuf.GetError()
+	}
+	defer dBuf.leave()
 	switch uint32(m.Data2.Constructor) {
 	case 0x949d9dc:
 		// future_salt#0949d9dc valid_since:int valid_until:int salt:long = FutureSalt;
