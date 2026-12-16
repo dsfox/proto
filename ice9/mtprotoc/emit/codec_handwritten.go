@@ -35,7 +35,7 @@ func (m *FutureSalts) CalcByteSize(layer int32) int {
 }
 
 func (m *FutureSalts) Decode(dBuf *DecodeBuf) error {
-	if !dBuf.enter(unsafe.Sizeof(*m)) { // ice9: charge the struct, bound nesting; every Decode charges the budget (#339, #340)
+	if !dBuf.enter() { // ice9: bound nesting; every Decode charges the heap budget (#339, #340)
 		return dBuf.GetError()
 	}
 	defer dBuf.leave()
@@ -121,7 +121,7 @@ func (m *TLFutureSalts) CalcByteSize(layer int32) int {
 }
 
 func (m *TLFutureSalts) Decode(dBuf *DecodeBuf) error {
-	if !dBuf.enter(unsafe.Sizeof(*m)) { // ice9: charge the struct, bound nesting; every Decode charges the budget (#339, #340)
+	if !dBuf.enter() { // ice9: bound nesting; every Decode charges the heap budget (#339, #340)
 		return dBuf.GetError()
 	}
 	defer dBuf.leave()
@@ -187,7 +187,7 @@ func (m *FutureSalt) CalcByteSize(layer int32) int {
 }
 
 func (m *FutureSalt) Decode(dBuf *DecodeBuf) error {
-	if !dBuf.enter(unsafe.Sizeof(*m)) { // ice9: charge the struct, bound nesting; every Decode charges the budget (#339, #340)
+	if !dBuf.enter() { // ice9: bound nesting; every Decode charges the heap budget (#339, #340)
 		return dBuf.GetError()
 	}
 	defer dBuf.leave()
@@ -267,7 +267,7 @@ func (m *TLFutureSalt) CalcByteSize(layer int32) int {
 }
 
 func (m *TLFutureSalt) Decode(dBuf *DecodeBuf) error {
-	if !dBuf.enter(unsafe.Sizeof(*m)) { // ice9: charge the struct, bound nesting; every Decode charges the budget (#339, #340)
+	if !dBuf.enter() { // ice9: bound nesting; every Decode charges the heap budget (#339, #340)
 		return dBuf.GetError()
 	}
 	defer dBuf.leave()

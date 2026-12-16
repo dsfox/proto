@@ -499,11 +499,10 @@ func (m *Model) writeType(w *codecWriter, t *protoType) {
 	w.line("}")
 	w.line("")
 	w.line("func (m *%s) Decode(dBuf *DecodeBuf) error {", typeName)
-	// ice9: this dispatcher is where the abstract struct is allocated (the
-	// vector loop does e := &<abstract>{}), and that struct, not the thin
-	// concrete wrapper it dispatches to, is the heap cost a lie amplifies
-	// (mtproto.Update is 2344 bytes), so charge its size here (#339, #340).
-	w.line("\tif !dBuf.enter(unsafe.Sizeof(*m)) {")
+	// ice9: the dispatcher charges the heap budget and bounds nesting like every
+	// Decode; the charge is flat per object, so it holds whichever path - typed
+	// loop, Object(), registry factory - allocated this one (#339, #340).
+	w.line("\tif !dBuf.enter() {")
 	w.line("\t\treturn dBuf.GetError()")
 	w.line("\t}")
 	w.line("\tdefer dBuf.leave()")
@@ -651,7 +650,7 @@ func (m *Model) writeConstructor(w *codecWriter, t *protoType, typeName string, 
 	w.line("}")
 	w.line("")
 	w.line("func (m *TL%s) Decode(dBuf *DecodeBuf) error {", name)
-	w.line("\tif !dBuf.enter(unsafe.Sizeof(*m)) { // ice9: charge the struct size, bound nesting, on the typed decode path too (#339, #340)")
+	w.line("\tif !dBuf.enter() { // ice9: bound nesting and charge the heap budget on the typed decode path too (#339, #340)")
 	w.line("\t\treturn dBuf.GetError()")
 	w.line("\t}")
 	w.line("\tdefer dBuf.leave() // ice9: (#339)")
@@ -734,7 +733,7 @@ func (m *Model) writeMethod(w *codecWriter, e *schema.Entity) {
 	w.line("}")
 	w.line("")
 	w.line("func (m *%s) Decode(dBuf *DecodeBuf) error {", name)
-	w.line("\tif !dBuf.enter(unsafe.Sizeof(*m)) { // ice9: charge the struct size, bound nesting, on the typed decode path too (#339, #340)")
+	w.line("\tif !dBuf.enter() { // ice9: bound nesting and charge the heap budget on the typed decode path too (#339, #340)")
 	w.line("\t\treturn dBuf.GetError()")
 	w.line("\t}")
 	w.line("\tdefer dBuf.leave() // ice9: (#339)")
@@ -784,7 +783,7 @@ func (m *Model) writeVector(w *codecWriter, name, elem string) {
 		w.line("}")
 		w.line("")
 		w.line("func (m *%s) Decode(dBuf *DecodeBuf) error {", name)
-		w.line("\tif !dBuf.enter(unsafe.Sizeof(*m)) { // ice9: every Decode charges the budget (#340)")
+		w.line("\tif !dBuf.enter() { // ice9: every Decode charges the budget (#340)")
 		w.line("\t\treturn dBuf.GetError()")
 		w.line("\t}")
 		w.line("\tdefer dBuf.leave()")
@@ -813,7 +812,7 @@ func (m *Model) writeVector(w *codecWriter, name, elem string) {
 		w.line("}")
 		w.line("")
 		w.line("func (m *%s) Decode(dBuf *DecodeBuf) error {", name)
-		w.line("\tif !dBuf.enter(unsafe.Sizeof(*m)) { // ice9: every Decode charges the budget (#340)")
+		w.line("\tif !dBuf.enter() { // ice9: every Decode charges the budget (#340)")
 		w.line("\t\treturn dBuf.GetError()")
 		w.line("\t}")
 		w.line("\tdefer dBuf.leave()")
@@ -858,7 +857,6 @@ package mtproto
 
 import (
 	"fmt"
-	"unsafe"
 
 	"google.golang.org/protobuf/types/known/wrapperspb"
 )

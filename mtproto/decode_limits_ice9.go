@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"fmt"
 	"io"
+	"reflect"
 )
 
 // What one message off the wire may cost to decode (#315). Containers,
@@ -25,10 +26,11 @@ const (
 	// does not bound memory: a four-byte object on the wire becomes a struct
 	// many times larger on the heap (mtproto.Update is one 2344-byte struct for
 	// every update constructor), so a vector of a million min-size objects that
-	// passes maxVectorLen and vectorFits still allocates gigabytes. Each object
-	// charges its own struct size as it decodes, and a message past this budget
-	// is an amplification attempt. The budget leaves a single message's decode
-	// inside the container's memory limit with the rest of the server (#340).
+	// passes maxVectorLen and vectorFits still allocates gigabytes. Every object
+	// charges maxObjectHeap as it decodes, whatever path allocated it, so a
+	// message past this budget is an amplification attempt. The budget leaves a
+	// single message's decode inside the container's memory limit with the rest
+	// of the server (#340).
 	maxHeapBytes = 512 << 20
 	// The capacity a vector of objects starts with, before appending what it
 	// actually decodes. Pre-sizing to the claimed count let a nested lie
@@ -39,19 +41,63 @@ const (
 	initialVectorCap = 64
 )
 
-// enter starts decoding one more level of objects, charging size for the
-// struct this object will occupy on the heap, or refuses one too deep or past
-// the heap budget. size is the object's own struct size (unsafe.Sizeof of the
-// concrete type on the typed path); the dynamic Object() path passes 0, since
-// the object it dispatches to charges its real size in its own Decode.
-func (m *DecodeBuf) enter(size uintptr) bool {
+// maxObjectHeap is the most heap one decoded object retains: the largest, over
+// every registered type, of the concrete struct plus the bare union it points
+// to (mtproto.Update and its kin are one wide struct holding every
+// constructor's fields). It is measured from the registry at init, not guessed,
+// so it tracks the schema. The charge is flat and per object because the size
+// an object retains must not depend on which path decoded it: the typed vector
+// loop, the dynamic Object() dispatch and the registry factory each allocate
+// the same object, and charging unsafe.Sizeof of whichever struct that path
+// happened to hold let the dynamic path (which allocates the fat union in the
+// factory but runs only the thin wrapper's Decode) undercharge and amplify.
+// Deeper objects decode through their own enter, so one level per charge is the
+// whole footprint (#340).
+var maxObjectHeap int
+
+func init() {
+	for _, newObject := range clazzIdRegisters2 {
+		if newObject == nil {
+			continue
+		}
+		if n := retainedHeap(newObject()); n > maxObjectHeap {
+			maxObjectHeap = n
+		}
+	}
+	if maxObjectHeap == 0 {
+		// The registry is generated and never empty; a zero here would make the
+		// budget count nothing. Fail loud rather than decode unbounded.
+		panic("mtproto: maxObjectHeap is zero; the class-id registry is empty")
+	}
+}
+
+// retainedHeap is the concrete struct's own size plus, if it points to a bare
+// union through Data2, that union's size - the heap one such object holds at
+// one level of decode.
+func retainedHeap(o TLObject) int {
+	v := reflect.ValueOf(o)
+	if v.Kind() != reflect.Ptr || v.IsNil() {
+		return 0
+	}
+	v = v.Elem()
+	size := int(v.Type().Size())
+	if data2 := v.FieldByName("Data2"); data2.IsValid() && data2.Kind() == reflect.Ptr {
+		size += int(data2.Type().Elem().Size())
+	}
+	return size
+}
+
+// enter starts decoding one more object, charging maxObjectHeap for the heap it
+// will retain, or refuses one too deep or past the heap budget. The charge is
+// flat so no decode path can undercharge (see maxObjectHeap) (#340).
+func (m *DecodeBuf) enter() bool {
 	if m.err != nil {
 		return false
 	}
 	if m.heapBytes == nil {
 		m.heapBytes = new(int)
 	}
-	*m.heapBytes += int(size)
+	*m.heapBytes += maxObjectHeap
 	if *m.heapBytes > maxHeapBytes {
 		m.err = fmt.Errorf("more than %d bytes of objects decoded under one message", maxHeapBytes)
 		return false

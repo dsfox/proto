@@ -11,9 +11,11 @@ import (
 // way a type's Decode can escape the budget is to not call DecodeBuf.enter.
 // Bounds were added one dimension at a time, and each new attack found a path
 // that skipped one - the abstract dispatcher charged the thin wrapper, not the
-// fat struct it allocated; the dynamic Vector made its slice before any bound.
-// This gate makes "a Decode that does not charge the budget" a test failure
-// here, not the next review's finding (#340).
+// fat struct it allocated; the dynamic Object() path let the registry factory
+// allocate the fat union while only the wrapper's Decode ran. The charge is now
+// flat per object, so "this Decode calls enter on its buffer" is exactly "this
+// Decode charges the budget": the gate below makes a Decode that does not a test
+// failure here, not the next review's finding (#340).
 func TestEveryDecodeChargesTheBudget(t *testing.T) {
 	const file = "codec_schema.tl.pb.go"
 	fset := token.NewFileSet()
@@ -31,8 +33,8 @@ func TestEveryDecodeChargesTheBudget(t *testing.T) {
 			continue
 		}
 		seen++
-		if !callsEnter(fn.Body) {
-			t.Errorf("(*%s).Decode does not call dBuf.enter; it decodes untrusted input without charging the budget (#340)", receiverName(fn))
+		if !callsEnterOn(fn.Body, bufferParamName(fn)) {
+			t.Errorf("(*%s).Decode does not call <buffer>.enter; it decodes untrusted input without charging the budget (#340)", receiverName(fn))
 		}
 	}
 	if seen == 0 {
@@ -53,14 +55,33 @@ func decodesABuffer(fn *ast.FuncDecl) bool {
 	return ok && id.Name == "DecodeBuf"
 }
 
-func callsEnter(body *ast.BlockStmt) bool {
+// bufferParamName is the name of the Decode's *DecodeBuf parameter, or "" if it
+// is unnamed. callsEnterOn requires enter to be called on exactly this receiver,
+// so a Decode cannot pass the gate by calling some other value's enter.
+func bufferParamName(fn *ast.FuncDecl) string {
+	if fn.Type.Params == nil || len(fn.Type.Params.List) != 1 {
+		return ""
+	}
+	if names := fn.Type.Params.List[0].Names; len(names) == 1 {
+		return names[0].Name
+	}
+	return ""
+}
+
+func callsEnterOn(body *ast.BlockStmt, buffer string) bool {
 	found := false
 	ast.Inspect(body, func(n ast.Node) bool {
 		call, ok := n.(*ast.CallExpr)
 		if !ok {
 			return true
 		}
-		if sel, ok := call.Fun.(*ast.SelectorExpr); ok && sel.Sel.Name == "enter" {
+		sel, ok := call.Fun.(*ast.SelectorExpr)
+		if !ok || sel.Sel.Name != "enter" {
+			return true
+		}
+		// The call must be on the buffer parameter itself (dBuf.enter), not on
+		// some helper that happens to have an enter method.
+		if id, ok := sel.X.(*ast.Ident); ok && (buffer == "" || id.Name == buffer) {
 			found = true
 			return false
 		}

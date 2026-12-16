@@ -47,8 +47,8 @@ type DecodeBuf struct {
 	size int
 	err  error
 
-	depth    int  // ice9: how deep Object() is, nested buffers included (#315)
-	unpacked *int // ice9: what gzip_packed has unpacked under this message (#315)
+	depth     int  // ice9: how deep Object() is, nested buffers included (#315)
+	unpacked  *int // ice9: what gzip_packed has unpacked under this message (#315)
 	heapBytes *int // ice9: struct-heap bytes decoded under this message, the memory a count cannot bound; every Decode charges it via enter, TestEveryDecodeChargesTheBudget is the gate (#340)
 }
 
@@ -446,7 +446,7 @@ func (m *DecodeBuf) Bool() bool {
 }
 
 func (m *DecodeBuf) Object() (r TLObject) {
-	if !m.enter(0) { // ice9: nesting is bounded; the object itself charges its size in its own Decode (#315, #340)
+	if !m.enter() { // ice9: nesting is bounded and the object charges the heap budget (#315, #340)
 		return nil
 	}
 	defer m.leave() // ice9: (#315)

@@ -254,26 +254,58 @@ func TestAFatStructVectorStaysWithinTheHeapBudget(t *testing.T) {
 	}
 }
 
+// The dynamic path amplifies the same way and must be bounded the same way. A
+// msg_container of small bodies dispatches each through the class-id registry:
+// NewTLObjectByClassID runs the factory, which allocates the fat union
+// (MakeTLUpdateConfig(nil) builds a 2344-byte Update) before the thin wrapper's
+// Decode runs, so charging that wrapper's size undercounted and a container of
+// four-byte bodies ran to gigabytes. The flat per-object charge closes it
+// whatever path allocated the object - this is the case the typed-vector test
+// above did not cover (#340).
+func TestAMsgContainerOfFatObjectsStaysWithinTheHeapBudget(t *testing.T) {
+	const updateConfig = 0xa229dd06
+	const count = 300000 // past maxHeapBytes/maxObjectHeap, a 20-byte message each
+	frame := words(uint32(CRC32_msg_container), uint32(count))
+	msg := message2(words(uint32(updateConfig)))
+	for i := 0; i < count; i++ {
+		frame = append(frame, msg...)
+	}
+	d := NewDecodeBuf(frame)
+	// The container stops partway, not at the claimed count. A charge that
+	// missed the dynamic path would dispatch all of them and only then fail.
+	if container, ok := d.Object().(*TLMsgContainer); ok && container != nil {
+		if got := len(container.Messages); got >= count {
+			t.Fatalf("dispatched all %d messages; the heap budget did not stop the container", got)
+		}
+	}
+	if d.GetError() == nil || !strings.Contains(d.GetError().Error(), "bytes of objects") {
+		t.Errorf("want a heap-budget refusal, got %v", d.GetError())
+	}
+}
+
 // A count of objects does not bound memory: a four-byte object on the wire
 // becomes a far larger struct on the heap (mtproto.Update is one 2344-byte
 // struct for every update constructor), so a vector of a million min-size
 // objects that passes maxVectorLen and vectorFits still allocates gigabytes.
-// One message charges each object its struct size and decodes into no more
-// than maxHeapBytes of them, across its nested buffers (#340). enter adds the
-// size and leave does not give it back, so a wide flat vector of large structs
-// hits the budget as surely as deep nesting does.
+// One message charges each object maxObjectHeap - the widest struct any type
+// retains, measured from the registry - and decodes into no more than
+// maxHeapBytes of them, across its nested buffers (#340). enter adds the charge
+// and leave does not give it back, so a wide flat vector hits the budget as
+// surely as deep nesting does.
 func TestHeapBytesAreBoundedPerMessage(t *testing.T) {
-	const size = 2344 // one mtproto.Update struct
+	if maxObjectHeap <= 0 {
+		t.Fatalf("maxObjectHeap must be measured positive from the registry, got %d", maxObjectHeap)
+	}
 	d := NewDecodeBuf(nil)
-	allowed := maxHeapBytes / size
+	allowed := maxHeapBytes / maxObjectHeap
 	for i := 0; i < allowed; i++ {
-		if !d.enter(size) {
-			t.Fatalf("refused object %d at %d bytes, below the budget of %d", i, i*size, maxHeapBytes)
+		if !d.enter() {
+			t.Fatalf("refused object %d at %d bytes, below the budget of %d", i, i*maxObjectHeap, maxHeapBytes)
 		}
 		d.leave() // keep depth low, so this tests the byte budget, not the depth bound
 	}
-	if d.enter(size) {
-		t.Errorf("allowed a %d-byte object past the budget of %d bytes", size, maxHeapBytes)
+	if d.enter() {
+		t.Errorf("allowed an object past the budget of %d bytes", maxHeapBytes)
 	}
 	if d.GetError() == nil {
 		t.Errorf("past the budget, no error was set")
