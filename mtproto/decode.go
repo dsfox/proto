@@ -154,7 +154,7 @@ func (m *DecodeBuf) Bytes(size int) []byte {
 		m.err = errDecodeBytes
 		return nil
 	}
-	if !m.charge(size) { // ice9: byte and string payloads charge the budget too (#340)
+	if !m.charge(size) { // ice9: a byte payload charges the heap budget (#340)
 		return nil
 	}
 	x := make([]byte, size)
@@ -238,7 +238,7 @@ func (m *DecodeBuf) StringBytes() []byte {
 		m.err = fmt.Errorf("DecodeStringBytes - Wrong size, (%d, %d, %d)", m.off, size, m.size)
 		return nil
 	}
-	if !m.charge(size) { // ice9: byte and string payloads charge the budget too (#340)
+	if !m.charge(size) { // ice9: a string payload charges the heap budget (#340)
 		return nil
 	}
 	x := make([]byte, size)

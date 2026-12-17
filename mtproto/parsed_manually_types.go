@@ -117,7 +117,13 @@ func (m *TLMsgRawDataContainer) Encode(x *EncodeBuf, layer int32) error {
 
 func (m *TLMsgRawDataContainer) Decode(dbuf *DecodeBuf) error {
 	n := dbuf.Int()
+	if n < 0 || int(n) > (dbuf.size-dbuf.off)/16 { // ice9: no more messages than the bytes left can hold (#315, #340)
+		return fmt.Errorf("msg_raw_data_container: %d messages in %d bytes", n, dbuf.size-dbuf.off)
+	}
 	if n > 0 {
+		if !dbuf.charge(int(n) * 8) { // ice9: the backing array charges the heap budget (#340)
+			return dbuf.err
+		}
 		m.Messages = make([]*TLMessageRawData, 0, int(n))
 	}
 	for i := 0; i < int(n); i++ {
@@ -217,6 +223,9 @@ func (m *TLMsgContainer) Decode(dbuf *DecodeBuf) error {
 		return fmt.Errorf("msg_container: %d messages in %d bytes", n, dbuf.size-dbuf.off)
 	}
 	if n > 0 {
+		if !dbuf.charge(int(n) * 8) { // ice9: the backing array charges the heap budget; nested containers cannot stack past it (#340)
+			return dbuf.err
+		}
 		m.Messages = make([]*TLMessage2, 0, int(n))
 	}
 	for i := 0; i < int(n); i++ {

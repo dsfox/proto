@@ -4,6 +4,8 @@ import (
 	"go/ast"
 	"go/parser"
 	"go/token"
+	"os"
+	"strings"
 	"testing"
 )
 
@@ -111,20 +113,33 @@ func callsEnterOn(body *ast.BlockStmt, buffer string) bool {
 	return found
 }
 
-// TestEveryWireSizedMakeCharges guards the hand-written decoders, where the
-// amplification kept hiding: a make([]T, 0, n) whose n is a count read from the
-// wire allocates a backing array the flat object charge does not cover (a
-// vector of 1000 empty strings is 24000 bytes for 4000 on the wire). Three
-// reviews each found one more such make. Here the rule is structural: a
-// function in these files that makes a slice sized by anything but a constant
-// must also call charge, so a fourth that forgets is a failure here, not the
-// next review's finding (#340).
+// TestEveryWireSizedMakeCharges is the completeness guard the recurrence needed.
+// Five reviews each found one more make([]T, ..., n) whose n is a count read from
+// the wire: the typed path, the MLS decoders, the primitive vectors, the MLS
+// backing arrays, the msg_container. The flat object charge does not cover a
+// backing array (a vector of 1000 empty strings is 24000 bytes for 4000 on the
+// wire), and the earlier gate only looked at a hand-picked file list, so each
+// review found the next file it did not scan.
+//
+// Here the rule is structural and scans EVERY non-test file in the package: a
+// function that makes a slice whose capacity is a raw wire value - not a
+// constant, not min(_, cap) clamped to a constant, not len(alreadyMaterialized)
+// - must call charge at least as many times as it has such makes. A sixth
+// uncharged make, in any file, is a failure here, not the next review's finding
+// (#340).
 func TestEveryWireSizedMakeCharges(t *testing.T) {
-	files := []string{"mls.go", "invite.go", "mls_update.go"}
+	entries, err := os.ReadDir(".")
+	if err != nil {
+		t.Fatal(err)
+	}
 	checked := 0
-	for _, file := range files {
+	for _, e := range entries {
+		name := e.Name()
+		if !strings.HasSuffix(name, ".go") || strings.HasSuffix(name, "_test.go") {
+			continue
+		}
 		fset := token.NewFileSet()
-		f, err := parser.ParseFile(fset, file, nil, 0)
+		f, err := parser.ParseFile(fset, name, nil, 0)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -133,25 +148,32 @@ func TestEveryWireSizedMakeCharges(t *testing.T) {
 			if !ok || fn.Body == nil {
 				continue
 			}
-			if !makesAWireSizedSlice(fn.Body) {
+			if !usesDecodeBuf(fn) {
+				continue // only a function that reads a *DecodeBuf sizes a make from the wire
+			}
+			makes := rawWireMakeCount(fn.Body)
+			if makes == 0 {
 				continue
 			}
-			checked++
-			if !callsCharge(fn.Body) {
-				t.Errorf("%s in %s makes a slice sized from the wire but never calls charge; its backing array escapes the heap budget (#340)", fn.Name.Name, file)
+			checked += makes
+			if charges := chargeCount(fn.Body); charges < makes {
+				t.Errorf("%s in %s has %d make(s) sized from the wire but only %d charge call(s); a backing array escapes the heap budget (#340)", fn.Name.Name, name, makes, charges)
 			}
 		}
 	}
 	if checked == 0 {
-		t.Fatalf("no wire-sized make found in the hand-written decoders; did they move or change shape?")
+		t.Fatalf("no wire-sized make found anywhere in the package; did the decoders move or change shape?")
 	}
 }
 
-// makesAWireSizedSlice reports whether body contains make([]T, ...) whose last
-// argument is not a constant literal - i.e. a length or capacity taken from the
-// input rather than fixed in the code.
-func makesAWireSizedSlice(body *ast.BlockStmt) bool {
-	found := false
+// rawWireMakeCount counts make([]T, ..., cap) calls in body whose capacity is a
+// raw value read from the wire. A capacity is NOT raw, and so does not need a
+// charge, when it is a constant literal, a min(_, _) expression (the lazy-grow
+// pattern clamps the pre-allocation to a constant and append charges the rest),
+// or any expression mentioning len (bounded by an already-materialized slice,
+// itself charged where it was read).
+func rawWireMakeCount(body *ast.BlockStmt) int {
+	count := 0
 	ast.Inspect(body, func(n ast.Node) bool {
 		call, ok := n.(*ast.CallExpr)
 		if !ok {
@@ -163,29 +185,72 @@ func makesAWireSizedSlice(body *ast.BlockStmt) bool {
 		if _, ok := call.Args[0].(*ast.ArrayType); !ok {
 			return true
 		}
-		if _, ok := call.Args[len(call.Args)-1].(*ast.BasicLit); ok {
-			return true // a fixed size is bounded by the code, not the wire
+		if capIsBounded(call.Args[len(call.Args)-1]) {
+			return true
 		}
-		found = true
-		return false
+		count++
+		return true
 	})
-	return found
+	return count
 }
 
-func callsCharge(body *ast.BlockStmt) bool {
-	found := false
+// capIsBounded reports whether a make capacity is bounded by the code rather
+// than by a raw wire count: a constant literal, a min(...) clamp, or any
+// subexpression that is a len(...) call.
+func capIsBounded(expr ast.Expr) bool {
+	if _, ok := expr.(*ast.BasicLit); ok {
+		return true
+	}
+	bounded := false
+	ast.Inspect(expr, func(n ast.Node) bool {
+		if call, ok := n.(*ast.CallExpr); ok {
+			if id, ok := call.Fun.(*ast.Ident); ok && (id.Name == "min" || id.Name == "len") {
+				bounded = true
+				return false
+			}
+		}
+		return true
+	})
+	return bounded
+}
+
+// usesDecodeBuf reports whether fn takes or receives a *DecodeBuf, the only
+// source of a wire-read count. A constructor or file reader whose size is a
+// trusted parameter (NewEncodeBuf, MakeInputFileByLocal) has none and is not a
+// decode path.
+func usesDecodeBuf(fn *ast.FuncDecl) bool {
+	fields := []*ast.Field{}
+	if fn.Recv != nil {
+		fields = append(fields, fn.Recv.List...)
+	}
+	if fn.Type.Params != nil {
+		fields = append(fields, fn.Type.Params.List...)
+	}
+	for _, field := range fields {
+		star, ok := field.Type.(*ast.StarExpr)
+		if !ok {
+			continue
+		}
+		if id, ok := star.X.(*ast.Ident); ok && id.Name == "DecodeBuf" {
+			return true
+		}
+	}
+	return false
+}
+
+func chargeCount(body *ast.BlockStmt) int {
+	count := 0
 	ast.Inspect(body, func(n ast.Node) bool {
 		call, ok := n.(*ast.CallExpr)
 		if !ok {
 			return true
 		}
 		if sel, ok := call.Fun.(*ast.SelectorExpr); ok && sel.Sel.Name == "charge" {
-			found = true
-			return false
+			count++
 		}
 		return true
 	})
-	return found
+	return count
 }
 
 func receiverName(fn *ast.FuncDecl) string {
