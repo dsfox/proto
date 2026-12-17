@@ -209,6 +209,9 @@ func (m *Mls_Welcomes) Decode(dBuf *DecodeBuf) error {
 	if count < 0 || count > 1000 {
 		return fmt.Errorf("mls.welcomes: %d welcomes is not a number of welcomes", count)
 	}
+	if !dBuf.charge(int(count) * 8) { // ice9: a decoder's backing array charges the heap budget (#340)
+		return dBuf.GetError()
+	}
 	m.Welcomes = make([]*Mls_Welcome, 0, count)
 	for i := int32(0); i < count; i++ {
 		if id := dBuf.Int(); id != CRC32_mls_welcome {
@@ -270,6 +273,9 @@ func decodeHolds(dBuf *DecodeBuf, method string) ([][]byte, error) {
 	// allocated.
 	if count < 0 || count > 1000 {
 		return nil, fmt.Errorf("%s: %d is not a number of leaves", method, count)
+	}
+	if !dBuf.charge(int(count) * 24) { // ice9: a decoder's backing array charges the heap budget (#340)
+		return nil, dBuf.GetError()
 	}
 	holds := make([][]byte, 0, count)
 	for i := int32(0); i < count; i++ {
@@ -366,6 +372,9 @@ func (m *Mls_Members) Decode(dBuf *DecodeBuf) error {
 	if held < 0 || held > 1000 {
 		return fmt.Errorf("mls.members: %d is not a number of leaves", held)
 	}
+	if !dBuf.charge(int(held) * 8) { // ice9: a decoder's backing array charges the heap budget (#340)
+		return dBuf.GetError()
+	}
 	m.Holds = make([]*Mls_Leaf, 0, held)
 	for i := int32(0); i < held; i++ {
 		if v := dBuf.Int(); v != CRC32_mls_leaf {
@@ -383,6 +392,9 @@ func (m *Mls_Members) Decode(dBuf *DecodeBuf) error {
 	wanted := dBuf.Int()
 	if wanted < 0 || wanted > 1000 {
 		return fmt.Errorf("mls.members: %d is not a number of people", wanted)
+	}
+	if !dBuf.charge(int(wanted) * 8) { // ice9: a decoder's backing array charges the heap budget (#340)
+		return dBuf.GetError()
 	}
 	m.Wanting = make([]int64, 0, wanted)
 	for i := int32(0); i < wanted; i++ {
@@ -412,6 +424,9 @@ func (m *TLMlsConfirmWelcomes) Decode(dBuf *DecodeBuf) error {
 	count := dBuf.Int()
 	if count < 0 || count > 1000 {
 		return fmt.Errorf("mls.confirmWelcomes: %d ids is not a number of ids", count)
+	}
+	if !dBuf.charge(int(count) * 8) { // ice9: a decoder's backing array charges the heap budget (#340)
+		return dBuf.GetError()
 	}
 	m.Ids = make([]int64, 0, count)
 	for i := int32(0); i < count; i++ {
@@ -444,6 +459,9 @@ func (m *TLMlsPublishKeyPackages) Decode(dBuf *DecodeBuf) error {
 	if count < 0 || count > 1000 {
 		// A length is attacker-controlled until it has been looked at.
 		return fmt.Errorf("mls.publishKeyPackages: %d key packages is not a number of key packages", count)
+	}
+	if !dBuf.charge(int(count) * 24) { // ice9: a decoder's backing array charges the heap budget (#340)
+		return dBuf.GetError()
 	}
 	m.KeyPackages = make([][]byte, 0, count)
 	for i := int32(0); i < count; i++ {
@@ -520,6 +538,9 @@ func (m *Mls_KeyPackages) Decode(dBuf *DecodeBuf) error {
 	if count < 0 || count > 1000 {
 		return fmt.Errorf("mls.keyPackages: %d packages is not a number of packages", count)
 	}
+	if !dBuf.charge(int(count) * 24) { // ice9: a decoder's backing array charges the heap budget (#340)
+		return dBuf.GetError()
+	}
 	m.Packages = make([][]byte, 0, count)
 	for i := int32(0); i < count; i++ {
 		m.Packages = append(m.Packages, dBuf.StringBytes())
@@ -583,6 +604,9 @@ func decodeHashes(dBuf *DecodeBuf, what string) ([][]byte, error) {
 	count := dBuf.Int()
 	if count < 0 || count > 128 {
 		return nil, fmt.Errorf("%s: %d is not a number of hashes in a proof", what, count)
+	}
+	if !dBuf.charge(int(count) * 24) { // ice9: a decoder's backing array charges the heap budget (#340)
+		return nil, dBuf.GetError()
 	}
 	hashes := make([][]byte, 0, count)
 	for i := int32(0); i < count; i++ {
@@ -655,6 +679,9 @@ func (m *Mls_KeyLog) Decode(dBuf *DecodeBuf) error {
 	if count < 0 || count > 1000 {
 		return fmt.Errorf("mls.keyLog: %d is not a number of entries", count)
 	}
+	if !dBuf.charge(int(count) * 8) { // ice9: a decoder's backing array charges the heap budget (#340)
+		return dBuf.GetError()
+	}
 	m.Entries = make([]*Mls_KeyLogEntry, 0, count)
 	for i := int32(0); i < count; i++ {
 		if v := dBuf.Int(); v != CRC32_mls_keyLogEntry {
@@ -707,6 +734,9 @@ func (m *TLMlsSendCommit) Decode(dBuf *DecodeBuf) error {
 	count := dBuf.Int()
 	if count < 0 || count > 1000 {
 		return fmt.Errorf("mls.sendCommit: %d members is not a number of members", count)
+	}
+	if !dBuf.charge(int(count) * 8) { // ice9: a decoder's backing array charges the heap budget (#340)
+		return dBuf.GetError()
 	}
 	m.Members = make([]int64, 0, count)
 	for i := int32(0); i < count; i++ {
@@ -802,6 +832,9 @@ func (m *Mls_Commits) Decode(dBuf *DecodeBuf) error {
 	if count < 0 || count > 1000 {
 		return fmt.Errorf("mls.commits: %d commits is not a number of commits", count)
 	}
+	if !dBuf.charge(int(count) * 8) { // ice9: a decoder's backing array charges the heap budget (#340)
+		return dBuf.GetError()
+	}
 	m.Commits = make([]*Mls_Commit, 0, count)
 	for i := int32(0); i < count; i++ {
 		if id := dBuf.Int(); id != CRC32_mls_commit {
@@ -837,6 +870,9 @@ func (m *TLMlsConfirmCommits) Decode(dBuf *DecodeBuf) error {
 	count := dBuf.Int()
 	if count < 0 || count > 1000 {
 		return fmt.Errorf("mls.confirmCommits: %d ids is not a number of ids", count)
+	}
+	if !dBuf.charge(int(count) * 8) { // ice9: a decoder's backing array charges the heap budget (#340)
+		return dBuf.GetError()
 	}
 	m.Ids = make([]int64, 0, count)
 	for i := int32(0); i < count; i++ {

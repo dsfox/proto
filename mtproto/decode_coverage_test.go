@@ -111,6 +111,83 @@ func callsEnterOn(body *ast.BlockStmt, buffer string) bool {
 	return found
 }
 
+// TestEveryWireSizedMakeCharges guards the hand-written decoders, where the
+// amplification kept hiding: a make([]T, 0, n) whose n is a count read from the
+// wire allocates a backing array the flat object charge does not cover (a
+// vector of 1000 empty strings is 24000 bytes for 4000 on the wire). Three
+// reviews each found one more such make. Here the rule is structural: a
+// function in these files that makes a slice sized by anything but a constant
+// must also call charge, so a fourth that forgets is a failure here, not the
+// next review's finding (#340).
+func TestEveryWireSizedMakeCharges(t *testing.T) {
+	files := []string{"mls.go", "invite.go", "mls_update.go"}
+	checked := 0
+	for _, file := range files {
+		fset := token.NewFileSet()
+		f, err := parser.ParseFile(fset, file, nil, 0)
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, decl := range f.Decls {
+			fn, ok := decl.(*ast.FuncDecl)
+			if !ok || fn.Body == nil {
+				continue
+			}
+			if !makesAWireSizedSlice(fn.Body) {
+				continue
+			}
+			checked++
+			if !callsCharge(fn.Body) {
+				t.Errorf("%s in %s makes a slice sized from the wire but never calls charge; its backing array escapes the heap budget (#340)", fn.Name.Name, file)
+			}
+		}
+	}
+	if checked == 0 {
+		t.Fatalf("no wire-sized make found in the hand-written decoders; did they move or change shape?")
+	}
+}
+
+// makesAWireSizedSlice reports whether body contains make([]T, ...) whose last
+// argument is not a constant literal - i.e. a length or capacity taken from the
+// input rather than fixed in the code.
+func makesAWireSizedSlice(body *ast.BlockStmt) bool {
+	found := false
+	ast.Inspect(body, func(n ast.Node) bool {
+		call, ok := n.(*ast.CallExpr)
+		if !ok {
+			return true
+		}
+		if id, ok := call.Fun.(*ast.Ident); !ok || id.Name != "make" || len(call.Args) < 2 {
+			return true
+		}
+		if _, ok := call.Args[0].(*ast.ArrayType); !ok {
+			return true
+		}
+		if _, ok := call.Args[len(call.Args)-1].(*ast.BasicLit); ok {
+			return true // a fixed size is bounded by the code, not the wire
+		}
+		found = true
+		return false
+	})
+	return found
+}
+
+func callsCharge(body *ast.BlockStmt) bool {
+	found := false
+	ast.Inspect(body, func(n ast.Node) bool {
+		call, ok := n.(*ast.CallExpr)
+		if !ok {
+			return true
+		}
+		if sel, ok := call.Fun.(*ast.SelectorExpr); ok && sel.Sel.Name == "charge" {
+			found = true
+			return false
+		}
+		return true
+	})
+	return found
+}
+
 func receiverName(fn *ast.FuncDecl) string {
 	if fn.Recv == nil || len(fn.Recv.List) == 0 {
 		return "?"
