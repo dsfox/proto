@@ -154,6 +154,9 @@ func (m *DecodeBuf) Bytes(size int) []byte {
 		m.err = errDecodeBytes
 		return nil
 	}
+	if !m.charge(size) { // ice9: byte and string payloads charge the budget too (#340)
+		return nil
+	}
 	x := make([]byte, size)
 	copy(x, m.buf[m.off:m.off+size])
 	m.off += size
@@ -233,6 +236,9 @@ func (m *DecodeBuf) StringBytes() []byte {
 
 	if m.off+size > m.size {
 		m.err = fmt.Errorf("DecodeStringBytes - Wrong size, (%d, %d, %d)", m.off, size, m.size)
+		return nil
+	}
+	if !m.charge(size) { // ice9: byte and string payloads charge the budget too (#340)
 		return nil
 	}
 	x := make([]byte, size)
@@ -328,6 +334,9 @@ func (m *DecodeBuf) VectorInt() []int32 {
 		m.err = errDecodeVectorInt
 		return nil
 	}
+	if !m.charge(int(size) * 4) { // ice9: a vector's backing array charges the budget (#340)
+		return nil
+	}
 	x := make([]int32, size)
 	i := int32(0)
 	for i < size {
@@ -356,6 +365,9 @@ func (m *DecodeBuf) VectorLong() []int64 {
 	}
 	if size < 0 || int(size) > (m.size-m.off)/4 { // ice9: no more elements than the bytes left can hold (#315)
 		m.err = errDecodeVectorLong
+		return nil
+	}
+	if !m.charge(int(size) * 8) { // ice9: a vector's backing array charges the budget (#340)
 		return nil
 	}
 	x := make([]int64, size)
@@ -388,6 +400,9 @@ func (m *DecodeBuf) VectorString() []string {
 		m.err = errDecodeVectorStr
 		return nil
 	}
+	if !m.charge(int(size) * 16) { // ice9: a vector's backing array charges the budget (#340)
+		return nil
+	}
 	x := make([]string, size)
 	i := int32(0)
 	for i < size {
@@ -416,6 +431,9 @@ func (m *DecodeBuf) VectorBytes() [][]byte {
 	}
 	if size < 0 || int(size) > (m.size-m.off)/4 { // ice9: no more elements than the bytes left can hold (#315)
 		m.err = errDecodeVectorBytes
+		return nil
+	}
+	if !m.charge(int(size) * 24) { // ice9: a vector's backing array charges the budget (#340)
 		return nil
 	}
 	x := make([][]byte, size)

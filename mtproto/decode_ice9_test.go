@@ -258,7 +258,7 @@ func TestAFatStructVectorStaysWithinTheHeapBudget(t *testing.T) {
 	if got := len(obj.GetUpdates()); got >= count {
 		t.Fatalf("decoded all %d elements; the heap budget did not stop the vector", got)
 	}
-	if err == nil || !strings.Contains(err.Error(), "bytes of objects") {
+	if err == nil || !strings.Contains(err.Error(), "bytes decoded") {
 		t.Errorf("want a heap-budget refusal, got %v", err)
 	}
 }
@@ -287,8 +287,25 @@ func TestAMsgContainerOfFatObjectsStaysWithinTheHeapBudget(t *testing.T) {
 			t.Fatalf("dispatched all %d messages; the heap budget did not stop the container", got)
 		}
 	}
-	if d.GetError() == nil || !strings.Contains(d.GetError().Error(), "bytes of objects") {
+	if d.GetError() == nil || !strings.Contains(d.GetError().Error(), "bytes decoded") {
 		t.Errorf("want a heap-budget refusal, got %v", d.GetError())
+	}
+}
+
+// A vector of primitives amplifies through its backing array, not the object
+// path: VectorBytes pre-sizes make([][]byte, n) to a claimed count of up to a
+// quarter of the bytes left, and a 24-byte slice header per element turns a
+// 16 MiB frame into a 96 MiB allocation that no enter charges. charge() on the
+// backing array refuses it before the make, so the primitive path is bounded
+// like the object path (#340).
+func TestAPrimitiveVectorBackingArrayChargesTheBudget(t *testing.T) {
+	const count = 4 << 20 // 24 bytes each is past maxHeapBytes; count*4 wire bytes keep the count honest
+	frame := words(uint32(CRC32_vector), uint32(count))
+	frame = append(frame, make([]byte, count*4)...)
+	d := NewDecodeBuf(frame)
+	x := d.VectorBytes()
+	if d.GetError() == nil || !strings.Contains(d.GetError().Error(), "bytes decoded") {
+		t.Fatalf("want a heap-budget refusal of the backing array, got %v (len %d)", d.GetError(), len(x))
 	}
 }
 

@@ -103,6 +103,28 @@ func retainedHeap(o TLObject) int {
 	return size
 }
 
+// charge adds n bytes to this message's heap budget and reports whether it
+// stayed within it. Every allocation the decoder makes charges here - an object
+// in enter, and the backing array of a vector of primitives (VectorBytes and
+// its kin pre-size that array to a claimed count, up to a quarter of the bytes
+// left, so a 24-byte slice header per element amplifies the wire six-fold).
+// Charging all of them, not only objects, is what bounds one message's heap
+// whatever path the input took (#340).
+func (m *DecodeBuf) charge(n int) bool {
+	if m.err != nil {
+		return false
+	}
+	if m.heapBytes == nil {
+		m.heapBytes = new(int)
+	}
+	*m.heapBytes += n
+	if *m.heapBytes > maxHeapBytes {
+		m.err = fmt.Errorf("more than %d bytes decoded under one message", maxHeapBytes)
+		return false
+	}
+	return true
+}
+
 // enter starts decoding one more object, charging maxObjectHeap for the heap it
 // will retain, or refuses one too deep or past the heap budget. The charge is
 // flat so no decode path can undercharge (see maxObjectHeap) (#340).
@@ -111,12 +133,7 @@ func (m *DecodeBuf) enter() bool {
 		return false
 	}
 	maxObjectHeapOnce.Do(measureMaxObjectHeap)
-	if m.heapBytes == nil {
-		m.heapBytes = new(int)
-	}
-	*m.heapBytes += maxObjectHeap
-	if *m.heapBytes > maxHeapBytes {
-		m.err = fmt.Errorf("more than %d bytes of objects decoded under one message", maxHeapBytes)
+	if !m.charge(maxObjectHeap) {
 		return false
 	}
 	if m.depth >= maxObjectDepth {
