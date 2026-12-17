@@ -29,10 +29,17 @@ const (
 	// every update constructor), so a vector of a million min-size objects that
 	// passes maxVectorLen and vectorFits still allocates gigabytes. Every object
 	// charges maxObjectHeap as it decodes, whatever path allocated it, so a
-	// message past this budget is an amplification attempt. The budget leaves a
-	// single message's decode inside the container's memory limit with the rest
-	// of the server (#340).
-	maxHeapBytes = 512 << 20
+	// message past this budget is an amplification attempt. The budget binds one
+	// message, but the session decodes many at once (a goroutine per auth key,
+	// and an auth key needs no login), so this cap times the concurrent decodes
+	// must stay inside the container's memory limit (2 GiB), not just one decode.
+	// 64 MiB is far above any honest message (a frame is capped at 16 MiB on the
+	// wire, and an honest decode holds about what it reads - amplification is the
+	// server-only fat unions a client never sends), and it holds tens of
+	// concurrent amplification attempts under the limit where 512 MiB held three.
+	// A process-wide budget that removes the dependence on concurrency is #349
+	// (#340).
+	maxHeapBytes = 64 << 20
 	// The capacity a vector of objects starts with, before appending what it
 	// actually decodes. Pre-sizing to the claimed count let a nested lie
 	// allocate the backing array for millions of pointers at every level
